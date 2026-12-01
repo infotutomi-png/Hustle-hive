@@ -64,7 +64,7 @@
 									style="clip-path: {HEX};"
 								>
 									<span class="absolute inset-0 transition-colors duration-200 {isOpen ? 'bg-brand-orange' : 'bg-brand-orange/50 group-hover:bg-brand-orange group-focus-visible:bg-white'}"></span>
-									<span class="absolute inset-[3px] flex items-center justify-center p-[18%] {!s.anonymous && s.logo ? 'bg-white' : isOpen ? 'bg-stone-800' : 'bg-stone-900'}" style="clip-path: {HEX};">
+									<span class="absolute inset-[3px] flex items-center justify-center {!s.anonymous && s.logo ? 'px-[7%] bg-white' : isOpen ? 'p-[18%] bg-stone-800' : 'p-[18%] bg-stone-900'}" style="clip-path: {HEX};">
 										{#if s.anonymous}
 											<span class="flex flex-col items-center gap-1 text-center">
 												<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" class="w-8 h-auto opacity-80" />
