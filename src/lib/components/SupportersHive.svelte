@@ -64,14 +64,14 @@
 									style="clip-path: {HEX};"
 								>
 									<span class="absolute inset-0 transition-colors duration-200 {isOpen ? 'bg-brand-orange' : 'bg-brand-orange/50 group-hover:bg-brand-orange group-focus-visible:bg-white'}"></span>
-									<span class="absolute inset-[3px] flex items-center justify-center p-[18%] {isOpen ? 'bg-stone-800' : 'bg-stone-900'}" style="clip-path: {HEX};">
+									<span class="absolute inset-[3px] flex items-center justify-center {!s.anonymous && s.logo ? 'px-[7%] bg-white' : isOpen ? 'p-[18%] bg-stone-800' : 'p-[18%] bg-stone-900'}" style="clip-path: {HEX};">
 										{#if s.anonymous}
 											<span class="flex flex-col items-center gap-1 text-center">
 												<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" class="w-8 h-auto opacity-80" />
 												<span class="text-[11px] leading-tight text-gray-300">{displayName(s)}</span>
 											</span>
 										{:else if s.logo}
-											<img src={s.logo} alt={s.name} loading="lazy" class="max-w-full max-h-full object-contain" />
+											<img src={s.logo} alt={s.name} loading="lazy" class="w-full h-auto max-h-full object-contain" />
 										{:else}
 											<span class="text-white font-bold text-sm leading-tight text-center break-words">{s.name}</span>
 										{/if}
@@ -100,9 +100,9 @@
 				<button type="button" onclick={() => (selected = null)} class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-stone-800" aria-label="Close">
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
 				</button>
-				<div class="flex items-center gap-4 mb-5 pr-10">
+				<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5 pr-10">
 					{#if !current.anonymous && current.logo}
-						<img src={current.logo} alt="" class="h-12 w-auto max-w-[140px] object-contain flex-shrink-0" />
+						<span class="flex-shrink-0 rounded-xl bg-white px-3 py-2"><img src={current.logo} alt="" class="h-10 w-auto max-w-[160px] object-contain" /></span>
 					{/if}
 					<div>
 						<h3 class="text-2xl font-bold text-white">{displayName(current)}</h3>

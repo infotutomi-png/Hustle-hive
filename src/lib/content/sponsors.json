@@ -153,7 +153,19 @@
     }
   ],
   "sponsorsHeading": "Thank you to our sponsors",
-  "sponsors": [],
+  "sponsors": [
+    {
+      "name": "Recognition PR",
+      "anonymous": false,
+      "anonymousLabel": "",
+      "logo": "/images/recognition-pr-logo.webp",
+      "url": "https://www.recognitionpr.co.uk/",
+      "programme": "general",
+      "supported": "Free, dedicated PR support when we were just starting out: a press release about Hustle Hive, a professional photo shoot, and introductions to key people who could help us grow.",
+      "quote": "",
+      "when": "Our very first supporters"
+    }
+  ],
   "thanks": "",
   "ctaHeading": "Want to make a real difference?",
   "ctaText": "Send us a message and we'll send over our sponsor briefing."
