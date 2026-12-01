@@ -100,7 +100,7 @@
 				<button type="button" onclick={() => (selected = null)} class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-stone-800" aria-label="Close">
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
 				</button>
-				<div class="flex items-center gap-4 mb-5 pr-10">
+				<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5 pr-10">
 					{#if !current.anonymous && current.logo}
 						<span class="flex-shrink-0 rounded-xl bg-white px-3 py-2"><img src={current.logo} alt="" class="h-10 w-auto max-w-[160px] object-contain" /></span>
 					{/if}
