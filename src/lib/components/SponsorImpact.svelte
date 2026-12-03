@@ -7,9 +7,11 @@
 		funding: ProgrammeFunding;
 		/** Benefits for sponsors of this programme */
 		benefits: string[];
+		/** What else businesses could give, e.g. "materials, prizes or equipment" */
+		inKind?: string;
 	}
 
-	let { funding, benefits }: Props = $props();
+	let { funding, benefits, inKind = 'materials or equipment' }: Props = $props();
 
 	const c = $derived(funding.active);
 	const amounts = $derived((funding.exampleAmounts ?? []).filter((a) => a > 0));
@@ -61,7 +63,7 @@
 					{/each}
 				</ul>
 				<p class="text-gray-300 mb-6">
-					<strong class="text-white">Not a cash gift?</strong> We'd also love to hear from businesses who can donate materials or equipment, or share professional expertise with learners.
+					<strong class="text-white">Not a cash gift?</strong> We'd also love to hear from businesses who can donate {inKind}, or share professional expertise with learners.
 				</p>
 				<div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
 					<a href={fundHref} class="inline-flex justify-center items-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">

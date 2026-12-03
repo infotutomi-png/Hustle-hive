@@ -38,6 +38,43 @@
         "Share your industry expertise with learners",
         "An invitation to the final showcase (subject to approval)"
       ]
+    },
+    {
+      "id": "creatureverse",
+      "name": "Creatureverse",
+      "pageHref": "/programmes/creatureverse",
+      "image": "/images/creatureverse-collectibles.webp",
+      "weeks": 8,
+      "majorSponsorAmount": 1000,
+      "exampleAmounts": [
+        50,
+        100,
+        250,
+        500,
+        1250,
+        2500
+      ],
+      "benefits": [
+        "Recognition on the Creatureverse page",
+        "A place in our Hive Heroes honeycomb",
+        "A thank-you on our social media",
+        "Your brand on course materials, such as posters, cards and packaging",
+        "Recognition at the final tournament, including judging and the award presentation",
+        "Show your community impact, with a short summary of what learners made",
+        "Share your industry expertise with learners"
+      ],
+      "cohorts": [
+        {
+          "name": "Cohort 1",
+          "approved": true,
+          "target": 2500,
+          "learners": 10,
+          "dates": "",
+          "finalPrice": null,
+          "bookingUrl": "",
+          "contributions": []
+        }
+      ]
     }
   ]
 }
