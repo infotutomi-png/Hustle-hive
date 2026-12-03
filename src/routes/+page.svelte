@@ -22,8 +22,8 @@
 	<Hero />
 	<HappeningSoon />
 	<APHomeSection />
+	<GoogleReviews />
 	<InsideTheHive />
 	<AboutIntro />
-	<GoogleReviews />
 	<EmailSignup />
 </main>

@@ -8,6 +8,7 @@
 	const line2Words = hero.headingLine2.trim().split(/\s+/);
 	const line2Last = line2Words.pop() ?? '';
 	const line2Start = line2Words.join(' ');
+	// "Book a course" lives in the header on every page, so the hero only adds a small "See what's on" link.
 	// "See what's on" scrolls to Happening Soon, so hide it when that section has no cards left
 	const showButton = !hero.buttonHref.startsWith('#happening-soon') || activeCards().length > 0;
 </script>
@@ -84,36 +85,19 @@
 			{/each}
 		</div>
 
-		<!-- Quick route for schools straight to a referral -->
-		<p class="text-gray-300 mb-8">
+		<!-- Quick route for schools straight to a referral, and a gentle nudge down the page -->
+		<p class="text-gray-300">
 			School or local authority?
 			<a href={contactHref('school-referral')} class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Make a referral <span aria-hidden="true">&rarr;</span></a>
 		</p>
-
-		<div class="flex flex-col sm:flex-row justify-center gap-3">
-			<a
-				href={hero.bookHref}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex justify-center items-center gap-2 px-8 py-3 bg-brand-orange text-black font-semibold rounded-md hover:bg-brand-orange-dark transition-colors duration-200"
-			>
-				{hero.bookLabel}
+		{#if showButton}
+			<a href={hero.buttonHref} class="inline-flex items-center gap-2 mt-5 text-white font-semibold hover:text-brand-orange transition-colors duration-200">
+				{hero.buttonLabel}
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
 				</svg>
 			</a>
-			{#if showButton}
-				<a
-					href={hero.buttonHref}
-					class="inline-flex justify-center items-center gap-2 px-8 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-md transition-colors duration-200"
-				>
-					{hero.buttonLabel}
-					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-					</svg>
-				</a>
-			{/if}
-		</div>
+		{/if}
 	</div>
 </section>
 
