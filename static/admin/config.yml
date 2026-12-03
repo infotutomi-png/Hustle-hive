@@ -599,6 +599,13 @@ collections:
           - { label: "Page introduction", name: communityIntro, widget: text }
           - { label: "Programmes heading", name: title, widget: string }
           - { label: "Programmes subheading", name: subtitle, widget: string }
+          - label: "Home education box (Community & Youth page)"
+            name: homeEducation
+            widget: object
+            hint: "Shown near the top of the page while any programme has the type Home education"
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Text", name: text, widget: text }
           - label: "Programmes"
             name: programmes
             widget: list
@@ -612,6 +619,17 @@ collections:
                 widget: select
                 options: ["pencil", "tent", "lightbulb", "rocket", "sparkles", "tools", "map", "heart"]
               - { label: "Link", name: href, widget: string, hint: "Full web address (https://...) opens in a new tab" }
+              - label: "Type"
+                name: type
+                widget: select
+                required: false
+                hint: "Shown as a coloured label on the card and programme page, and used by the filter buttons on the Community & Youth page"
+                options:
+                  - { label: "Home education", value: home-education }
+                  - { label: "Holiday club", value: holiday-club }
+                  - { label: "Day workshop", value: day-workshop }
+                  - { label: "Weekly course", value: weekly-course }
+                  - { label: "After school", value: after-school }
               - { label: "Button label (optional — default is Find out more)", name: buttonLabel, widget: string, required: false }
               - { label: "Label on the card (optional, e.g. Dates to be confirmed)", name: badge, widget: string, required: false }
               - { label: "Image position (advanced — leave as-is)", name: imagePosition, widget: string, required: false }

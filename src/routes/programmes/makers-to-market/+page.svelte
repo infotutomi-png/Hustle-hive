@@ -6,6 +6,7 @@
 	import { SHOW_SELLERS } from '$lib/features';
 	import { MAKERS_APPLY_URL } from '$lib/links';
 	import { iconPaths } from '$lib/icons';
+	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 
 	const gallery = home.makersToMarket.slides.map((slide) => slide.image);
 
@@ -74,6 +75,7 @@
 
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-4 mb-12">
+		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			{@render icon('pencil', 'w-10 h-10 text-brand-orange flex-shrink-0')}
 			<h1 class="text-4xl md:text-5xl font-bold text-white">Makers to Market</h1>

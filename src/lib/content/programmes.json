@@ -10,7 +10,13 @@
       "image": "/images/makers-workshop.webp",
       "icon": "pencil",
       "href": "/programmes/makers-to-market",
-      "subjects": ["business", "art", "dt", "maths"],
+      "type": "weekly-course",
+      "subjects": [
+        "business",
+        "art",
+        "dt",
+        "maths"
+      ],
       "buttonLabel": "",
       "badge": "Starts 4 January 2027",
       "imagePosition": "object-center",
@@ -24,7 +30,13 @@
       "image": "/images/brand-lab-demo.webp",
       "icon": "sparkles",
       "href": "/programmes/brand-lab",
-      "subjects": ["art", "business", "english", "ai"],
+      "type": "holiday-club",
+      "subjects": [
+        "art",
+        "business",
+        "english",
+        "ai"
+      ],
       "buttonLabel": "",
       "badge": "Past programme",
       "imagePosition": "object-[center_40%]",
@@ -38,6 +50,7 @@
       "image": "/images/maker-days.webp",
       "icon": "tools",
       "href": "/programmes/maker-days",
+      "type": "home-education",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_60%]",
@@ -51,7 +64,11 @@
       "image": "/images/rangers.webp",
       "icon": "map",
       "href": "/programmes/rangers",
-      "subjects": ["science", "geography"],
+      "type": "weekly-course",
+      "subjects": [
+        "science",
+        "geography"
+      ],
       "buttonLabel": "",
       "badge": "Dates to be confirmed",
       "imagePosition": "object-[center_45%]",
@@ -65,7 +82,15 @@
       "image": "/images/creatureverse-collectibles.webp",
       "icon": "rocket",
       "href": "/programmes/creatureverse",
-      "subjects": ["art", "dt", "computing", "ai", "english", "maths"],
+      "type": "home-education",
+      "subjects": [
+        "art",
+        "dt",
+        "computing",
+        "ai",
+        "english",
+        "maths"
+      ],
       "buttonLabel": "",
       "badge": "Dates to be confirmed",
       "imagePosition": "object-center",
@@ -79,7 +104,13 @@
       "image": "/images/eco-future-models.webp",
       "icon": "lightbulb",
       "href": "/programmes/eco-future",
-      "subjects": ["science", "dt", "geography", "maths"],
+      "type": "home-education",
+      "subjects": [
+        "science",
+        "dt",
+        "geography",
+        "maths"
+      ],
       "buttonLabel": "",
       "badge": "Dates to be confirmed",
       "imagePosition": "object-center",
@@ -93,7 +124,11 @@
       "image": "/images/outdoor-resilience-walk.webp",
       "icon": "heart",
       "href": "/programmes/outdoor-resilience",
-      "subjects": ["pshe", "pe"],
+      "type": "day-workshop",
+      "subjects": [
+        "pshe",
+        "pe"
+      ],
       "buttonLabel": "",
       "badge": "Dates to be confirmed",
       "imagePosition": "object-[center_40%]",
@@ -107,6 +142,7 @@
       "image": "/images/outdoor_activities.jpeg",
       "icon": "tent",
       "href": "/programmes/outdoors-wellbeing",
+      "type": "day-workshop",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_75%]",
@@ -120,6 +156,7 @@
       "image": "/images/after-school-programe2.webp",
       "icon": "lightbulb",
       "href": "/programmes/after-school",
+      "type": "after-school",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_30%]",
@@ -133,6 +170,7 @@
       "image": "/images/entrepreneurs-hub.webp",
       "icon": "rocket",
       "href": "/programmes/entrepreneurship-hub",
+      "type": "weekly-course",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "",
@@ -140,5 +178,9 @@
       "archived": true,
       "interestSubject": "entrepreneurship-hub"
     }
-  ]
+  ],
+  "homeEducation": {
+    "heading": "Home educating?",
+    "text": "Our daytime courses are built for home-educated young people: small groups, hands-on projects and an AQA Unit Award to work towards."
+  }
 }
