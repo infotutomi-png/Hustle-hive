@@ -61,6 +61,21 @@
       "endDate": "",
       "image": "/images/creatureverse-collectibles.webp",
       "imageAlt": "Creatureverse creatures at every stage: a hand-drawn sketch, a 3D model on a laptop, painted 3D-printed figures, boxed collectibles and trading cards"
+    },
+    {
+      "title": "ECO//FUTURE",
+      "tagline": "Register your interest",
+      "text": "Design a sustainable home from a client brief, then build it as a scale model and present it at a final showcase. Community funded, so the price falls as sponsors join.",
+      "details": [
+        "Home education, ages 8–14",
+        "7 weekly sessions",
+        "Dates to be confirmed"
+      ],
+      "buttonLabel": "Find out more",
+      "buttonHref": "/programmes/eco-future",
+      "endDate": "",
+      "image": "/images/eco-future-models.webp",
+      "imageAlt": "Scale model homes made from card and foam board, one with a solar panel and a rainwater butt, beside a hand-drawn floor plan"
     }
   ]
 }

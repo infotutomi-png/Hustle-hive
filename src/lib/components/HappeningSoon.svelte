@@ -14,7 +14,12 @@
 			? 'grid-cols-1 max-w-3xl mx-auto'
 			: cards.length === 2
 				? 'grid-cols-1 md:grid-cols-2'
-				: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+				: cards.length === 3
+					? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+					: // Four (or an even number) sit neatly in pairs; odd numbers above three use three columns
+						cards.length % 2 === 0
+						? 'grid-cols-1 md:grid-cols-2'
+						: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 </script>
 
 {#if cards.length}
