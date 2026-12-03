@@ -33,7 +33,7 @@
 			/>
 			<p class="text-gray-300">
 				<strong class="text-white">{funding.heading}.</strong>
-				<a href={funding.buttonHref} class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Makers to Market <span aria-hidden="true">&rarr;</span></a>
+				<a href="/programmes/makers-to-market" class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Makers to Market <span aria-hidden="true">&rarr;</span></a>
 			</p>
 		</div>
 
