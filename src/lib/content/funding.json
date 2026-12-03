@@ -1,0 +1,43 @@
+{
+  "heading": "Together, we make education accessible.",
+  "intro": "Hustle Hive is a non-profit community interest company. We work with local businesses to make our programmes more affordable for families. Every pound a sponsor gives lowers the price for every learner equally.",
+  "programmes": [
+    {
+      "id": "eco-future",
+      "name": "ECO//FUTURE",
+      "pageHref": "/programmes/eco-future",
+      "image": "/images/eco-future-models.webp",
+      "weeks": 10,
+      "majorSponsorAmount": 1000,
+      "exampleAmounts": [
+        50,
+        100,
+        250,
+        500,
+        1250,
+        2500
+      ],
+      "cohorts": [
+        {
+          "name": "Cohort 1",
+          "approved": true,
+          "target": 2500,
+          "learners": 10,
+          "dates": "",
+          "finalPrice": null,
+          "bookingUrl": "",
+          "contributions": []
+        }
+      ],
+      "benefits": [
+        "Recognition on the ECO//FUTURE page",
+        "A place in our Hive Heroes honeycomb",
+        "A thank-you on our social media",
+        "Support local families with the cost of learning",
+        "Show your community impact, with a short summary of what learners made",
+        "Share your industry expertise with learners",
+        "An invitation to the final showcase (subject to approval)"
+      ]
+    }
+  ]
+}

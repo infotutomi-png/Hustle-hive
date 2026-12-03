@@ -734,6 +734,68 @@ collections:
           - { label: "Call to action text", name: ctaText, widget: text }
 
   # ---------------------------------------------------------------------------
+  # HIVE UNLOCKED: community funding (progress bar and price on programme pages)
+  # ---------------------------------------------------------------------------
+  - name: funding
+    label: "Hive Unlocked funding"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: funding
+        label: "Programme funding and cohorts"
+        file: "src/lib/content/funding.json"
+        fields:
+          - { label: "Heading on the funding card", name: heading, widget: string }
+          - { label: "Short explanation under the heading", name: intro, widget: text }
+          - label: "Programmes"
+            name: programmes
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Each programme here appears in the Hive Unlocked list on the Sponsors page. ECO//FUTURE also shows its funding card on its own page."
+            fields:
+              - label: "Programme"
+                name: id
+                widget: select
+                options:
+                  - { label: "ECO//FUTURE", value: eco-future }
+                  - { label: "Creatureverse", value: creatureverse }
+                  - { label: "Makers to Market", value: makers-to-market }
+                  - { label: "Hustle Hive Rangers", value: rangers }
+                  - { label: "Outdoor Resilience & Mentoring", value: outdoor-mentoring }
+              - { label: "Programme name (as shown)", name: name, widget: string }
+              - { label: "Programme page link", name: pageHref, widget: string, hint: "e.g. /programmes/eco-future" }
+              - { label: "Picture (for the Sponsors page list)", name: image, widget: image, required: false }
+              - { label: "Number of weeks", name: weeks, widget: number, value_type: int, min: 1 }
+              - { label: "Major sponsor from (£)", name: majorSponsorAmount, widget: number, value_type: int, required: false, hint: "Supporters who have given at least this much (received) are labelled Major sponsor" }
+              - { label: "Example amounts for sponsors (£)", name: exampleAmounts, widget: list, required: false, field: { label: "Amount", name: amount, widget: number, value_type: int } }
+              - { label: "What sponsors get", name: benefits, widget: list, required: false, field: { label: "Benefit", name: benefit, widget: string } }
+              - label: "Cohorts (in order: the first one that is not fully funded is shown on the page)"
+                name: cohorts
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Name", name: name, widget: string, hint: "e.g. Cohort 1" }
+                  - { label: "Approved to advertise?", name: approved, widget: boolean, default: false, hint: "Unapproved cohorts only show as a future funding opportunity" }
+                  - { label: "Funding target (£)", name: target, widget: number, value_type: int }
+                  - { label: "Number of learners", name: learners, widget: number, value_type: int, min: 1 }
+                  - { label: "Dates (optional)", name: dates, widget: string, required: false, hint: "e.g. Starts Monday 12 April 2027. Leave blank until confirmed" }
+                  - { label: "Confirmed final price per learner (£, optional)", name: finalPrice, widget: number, value_type: float, required: false, hint: "Leave blank while the price is still an estimate. 0 means free" }
+                  - { label: "Booking link (optional)", name: bookingUrl, widget: string, required: false, hint: "The workshop on hustlehivebookings.com. With a confirmed price, the page shows Book a place" }
+                  - label: "Sponsorship received"
+                    name: contributions
+                    widget: list
+                    required: false
+                    summary: "{{fields.supporter}}: £{{fields.amount}}"
+                    hint: "Only payments ticked as received count. Extra money beyond the target rolls on to the next cohort automatically."
+                    fields:
+                      - { label: "Supporter", name: supporter, widget: string, hint: "Use the same name as in Sponsors Page → Supporters, so their logo shows. Write Anonymous if they prefer" }
+                      - { label: "Amount (£)", name: amount, widget: number, value_type: float, min: 0 }
+                      - { label: "Payment received?", name: received, widget: boolean, default: false, hint: "Leave unticked for promises. Only received payments count" }
+                      - { label: "Date received (optional)", name: date, widget: string, required: false }
+                      - { label: "Note (optional, not shown on the site)", name: note, widget: string, required: false }
+
+  # ---------------------------------------------------------------------------
   # SHOP / MARKETPLACE
   # ---------------------------------------------------------------------------
   - name: shop
