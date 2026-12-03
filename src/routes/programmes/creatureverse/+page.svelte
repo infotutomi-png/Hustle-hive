@@ -207,7 +207,7 @@
 						Rift Origins: 120 unique creatures to discover, including rare holographic editions
 					</p>
 				</div>
-				<figure class="flex-shrink-0 mx-auto md:mx-0 w-52 sm:w-60 md:w-64 text-center">
+				<figure class="flex-shrink-0 mx-auto md:mx-0 w-40 sm:w-60 md:w-64 text-center">
 					<img
 						src="/images/creatureverse-card-back.webp"
 						alt="The Creatureverse: Rift Battles card back: a dragon silhouette and glowing crystal over a purple rift, with leaf, fire, water and crystal symbols in the corners"
