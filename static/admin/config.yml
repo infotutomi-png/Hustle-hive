@@ -770,7 +770,7 @@ collections:
             name: programmes
             widget: list
             summary: "{{fields.name}}"
-            hint: "Each programme here appears in the Hive Unlocked list on the Sponsors page. ECO//FUTURE and Creatureverse also show their funding card on their own page."
+            hint: "Each programme here appears in the Hive Unlocked list on the Sponsors page. ECO//FUTURE, Creatureverse and Outdoor Resilience also show their funding card on their own page."
             fields:
               - label: "Programme"
                 name: id
@@ -784,7 +784,17 @@ collections:
               - { label: "Programme name (as shown)", name: name, widget: string }
               - { label: "Programme page link", name: pageHref, widget: string, hint: "e.g. /programmes/eco-future" }
               - { label: "Picture (for the Sponsors page list)", name: image, widget: image, required: false }
-              - { label: "Number of weeks", name: weeks, widget: number, value_type: int, min: 1 }
+              - { label: "Number of weeks", name: weeks, widget: number, value_type: int, min: 1, hint: "1 for a one-day programme" }
+              - label: "How funding works"
+                name: model
+                widget: select
+                default: price
+                required: false
+                options:
+                  - { label: "Sponsorship lowers the price for families", value: price }
+                  - { label: "Free to attend: sponsorship pays for places (e.g. for schools)", value: places }
+                hint: "Free-to-attend programmes show funded places instead of a price. A place costs the first cohort's target ÷ its learners"
+              - { label: "Funding card explanation (optional)", name: intro, widget: text, required: false, hint: "Replaces the general explanation on this programme's funding card" }
               - { label: "Major sponsor from (£)", name: majorSponsorAmount, widget: number, value_type: int, required: false, hint: "Supporters who have given at least this much (received) are labelled Major sponsor" }
               - { label: "Example amounts for sponsors (£)", name: exampleAmounts, widget: list, required: false, field: { label: "Amount", name: amount, widget: number, value_type: int } }
               - { label: "What sponsors get", name: benefits, widget: list, required: false, field: { label: "Benefit", name: benefit, widget: string } }

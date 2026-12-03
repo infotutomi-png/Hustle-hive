@@ -1,7 +1,7 @@
 <script lang="ts">
 	// "What your sponsorship could do" for one programme: example amounts worked out from the
 	// active cohort's target and learner numbers, sponsor benefits, and enquiry buttons.
-	import { money, type ProgrammeFunding } from '$lib/funding';
+	import { money, placesFor, type ProgrammeFunding } from '$lib/funding';
 	import ShowAll from '$lib/components/ShowAll.svelte';
 	import { folded } from '$lib/showMore';
 
@@ -20,8 +20,16 @@
 	let allAmounts = $state(false);
 	const amounts = $derived((funding.exampleAmounts ?? []).filter((a) => a > 0));
 
+	const places = $derived(funding.model === 'places');
+
 	function explain(amount: number): string {
 		if (!c) return '';
+		if (places) {
+			const n = placesFor(amount, c.target, c.learners);
+			const groups = Math.floor(amount / c.target);
+			if (groups >= 1 && amount % c.target === 0) return groups === 1 ? `a whole group day: ${c.learners} young people out for the day` : `${groups} whole group days: ${n} places`;
+			return n === 1 ? "one young person's place, with some towards the next" : `${n} places for young people`;
+		}
 		const perLearner = amount / c.learners;
 		if (amount >= c.target) return amount === c.target ? 'fully funds a whole cohort: free for every family' : `fully funds a whole cohort, with ${money(amount - c.target)} towards the next`;
 		if (amount === c.target / 2) return 'funds half of a whole cohort';
@@ -38,7 +46,11 @@
 	<section id="sponsor" aria-labelledby="sponsor-heading" class="scroll-mt-28 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 p-6 md:p-8">
 		<h2 id="sponsor-heading" class="text-2xl md:text-3xl font-bold text-white mb-3">Become a sponsor</h2>
 		<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">
-			Every contribution is shared equally between all {c.learners} learners in the cohort. Here's what different amounts could do.
+			{#if places}
+				Every place is paid for by sponsorship, so it's free for schools. Here's what different amounts could fund.
+			{:else}
+				Every contribution is shared equally between all {c.learners} learners in the cohort. Here's what different amounts could do.
+			{/if}
 		</p>
 
 		<div class="grid lg:grid-cols-2 gap-8">
@@ -53,7 +65,11 @@
 				</ul>
 				{#if amounts.length > 3}<ShowAll bind:open={allAmounts} total={amounts.length} noun="amounts" class="mt-3" />{/if}
 				<p class="text-gray-400 text-sm mt-3">
-					Based on a {money(c.target)} cohort with no funding yet. If a contribution is more than a cohort still needs, eligible surplus funding supports the next cohort.
+					{#if places}
+						Based on {money(c.target)} for a group of {c.learners}. Money towards a part-funded place rolls on until the place is fully paid for.
+					{:else}
+						Based on a {money(c.target)} cohort with no funding yet. If a contribution is more than a cohort still needs, eligible surplus funding supports the next cohort.
+					{/if}
 				</p>
 			</div>
 

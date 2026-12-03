@@ -12,9 +12,11 @@
 		variant?: 'row' | 'full';
 		/** Where "become a Hive Hero" goes, e.g. #sponsor */
 		sponsorHref: string;
+		/** Optional line under the heading (full variant) */
+		text?: string;
 	}
 
-	let { programmeId, programmeName, variant = 'full', sponsorHref }: Props = $props();
+	let { programmeId, programmeName, variant = 'full', sponsorHref, text }: Props = $props();
 
 	const heroes = $derived(programmeSupporters(programmeId));
 </script>
@@ -43,7 +45,7 @@
 	<section aria-labelledby="heroes-{programmeId}">
 		<h2 id="heroes-{programmeId}" class="text-2xl md:text-3xl font-bold text-white mb-3">Meet our {programmeName} Hive Heroes</h2>
 		<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">
-			These businesses are helping remove financial barriers and inspire the next generation of designers, engineers and innovators.
+			{text ?? 'These businesses are helping remove financial barriers and inspire the next generation of designers, engineers and innovators.'}
 		</p>
 		{#if heroes.length}
 			<ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
