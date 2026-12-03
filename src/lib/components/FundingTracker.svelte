@@ -36,7 +36,7 @@
 	<div class="rounded-2xl bg-stone-900 border border-stone-700/60 overflow-hidden">
 		<div class="p-6 md:p-8">
 			<p class="text-brand-orange text-sm font-semibold uppercase tracking-wider mb-2">
-				Hive Unlocked · {funding.name} · {c.name}{#if c.dates} · {c.dates}{/if}
+				Hive Unlocked · {funding.name} · {c.name}{#if c.dates}{` · ${c.dates}`}{/if}
 			</p>
 			<h2 id="funding" class="text-2xl md:text-3xl font-bold text-white mb-2">{fundingContent.heading}</h2>
 			<p class="text-gray-300 mb-6">{fundingContent.intro}</p>
@@ -139,7 +139,7 @@
 				<ul class="space-y-2 text-sm">
 					{#each funding.funded as f}
 						<li class="flex flex-wrap justify-between gap-2">
-							<span class="text-white font-semibold">{f.name}{#if f.dates} · {f.dates}{/if}</span>
+							<span class="text-white font-semibold">{f.name}{#if f.dates}{` · ${f.dates}`}{/if}</span>
 							<span class="text-green-300 font-semibold">{money(f.target)} raised · fully funded</span>
 						</li>
 					{/each}
