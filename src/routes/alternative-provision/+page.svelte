@@ -2,11 +2,26 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import APNav from '$lib/components/ap/APNav.svelte';
 	import TickList from '$lib/components/ap/TickList.svelte';
+	import JumpTo from '$lib/components/JumpTo.svelte';
+	import ShowAll from '$lib/components/ShowAll.svelte';
+	import { folded } from '$lib/showMore';
 	import content from '$lib/content/alternative-provision.json';
 	import { AP_SCHOOLS_URL, COMMISSIONER_PACK_URL, company, contactHref } from '$lib/links';
 
 	const o = content.overview;
 	const enquireHref = contactHref('school-referral');
+
+	const jumpLinks = [
+		{ href: '#why', label: 'Why choose us' },
+		{ href: '#who', label: 'Who we work with' },
+		{ href: '#services', label: 'Placements' },
+		{ href: '#days', label: 'Experience days' },
+		{ href: '#gallery', label: 'Gallery' },
+		{ href: '#contact', label: 'Contact' }
+	];
+
+	// Phones show the first four gallery photos until "Show all" is pressed
+	let allPhotos = $state(false);
 </script>
 
 <Seo
@@ -35,6 +50,8 @@
 			{/each}
 		</div>
 	</section>
+
+	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-4 mb-8" />
 
 	<!-- At a glance -->
 	<section aria-label="At a glance" class="max-w-6xl mx-auto px-4 mb-20">
@@ -142,10 +159,11 @@
 	<section id="gallery" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Gallery</h2>
 		<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-			{#each o.gallery as img}
-				<img width="800" height="800" src={img.image} alt={img.alt} loading="lazy" class="w-full aspect-square object-cover rounded-xl border border-stone-700/50" />
+			{#each o.gallery as img, i}
+				<img width="800" height="800" src={img.image} alt={img.alt} loading="lazy" class="w-full aspect-square object-cover rounded-xl border border-stone-700/50 {folded(i, 4, allPhotos)}" />
 			{/each}
 		</div>
+		<ShowAll bind:open={allPhotos} total={o.gallery.length} noun="photos" />
 	</section>
 
 	<!-- AP contact -->
