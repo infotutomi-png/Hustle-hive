@@ -7,7 +7,7 @@
       "name": "ECO//FUTURE",
       "pageHref": "/programmes/eco-future",
       "image": "/images/eco-future-models.webp",
-      "weeks": 10,
+      "weeks": 7,
       "majorSponsorAmount": 1000,
       "exampleAmounts": [
         50,
@@ -44,7 +44,7 @@
       "name": "Creatureverse",
       "pageHref": "/programmes/creatureverse",
       "image": "/images/creatureverse-collectibles.webp",
-      "weeks": 8,
+      "weeks": 7,
       "majorSponsorAmount": 1000,
       "exampleAmounts": [
         50,
