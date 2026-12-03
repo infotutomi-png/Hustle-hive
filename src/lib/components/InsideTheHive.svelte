@@ -1,18 +1,21 @@
 <script lang="ts">
 	// "Inside Hustle HQ" photo strip for the homepage.
 	// Add photos in src/lib/content/inside-the-hive.json (or in the CMS) — the strip grows to fit.
+	// Only the first four photos are shown (one row on desktop, 2 × 2 on phones) to keep the homepage short.
 	import content from '$lib/content/inside-the-hive.json';
+
+	const photos = content.photos.slice(0, 4);
 </script>
 
-{#if content.photos.length}
+{#if photos.length}
 	<section class="py-16 md:py-20 bg-gradient-to-b from-stone-950 to-black">
 		<div class="max-w-6xl mx-auto px-4">
 			<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8">{content.heading}</h2>
 		</div>
 
-		<!-- Grid (no sideways scrolling): 2 across on phones, 4 on larger screens -->
+		<!-- 2 across on phones, 4 on larger screens -->
 		<ul class="grid grid-cols-2 md:grid-cols-4 gap-3 px-4 max-w-6xl mx-auto" aria-label={content.heading}>
-			{#each content.photos as photo}
+			{#each photos as photo}
 				<li>
 					<img
 						src={photo.image}
