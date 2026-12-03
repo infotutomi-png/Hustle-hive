@@ -4,9 +4,39 @@
 	import programmesContent from '$lib/content/programmes.json';
 	import { activeProgrammes } from '$lib/programmes';
 	import { BOOKINGS_URL, contactHref, isExternal } from '$lib/links';
+	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
+	import { PROGRAMME_TYPES } from '$lib/programmeTypes';
+	import { onMount } from 'svelte';
+	import { replaceState } from '$app/navigation';
 
 	// Archived programmes are left out (see $lib/programmes)
-	const programmes = activeProgrammes;
+	const programmes = activeProgrammes as (typeof activeProgrammes[number] & { type?: string })[];
+
+	// Filter buttons: only the types that live programmes actually use. Linkable as ?type=home-education
+	const types = PROGRAMME_TYPES.filter((t) => programmes.some((p) => p.type === t.value));
+	let filter = $state('all');
+	const visible = $derived(filter === 'all' ? programmes : programmes.filter((p) => p.type === filter));
+	const homeEd = programmes.filter((p) => p.type === 'home-education');
+
+	onMount(() => {
+		const t = new URL(location.href).searchParams.get('type');
+		if (t && types.some((x) => x.value === t)) filter = t;
+	});
+
+	function choose(value: string) {
+		filter = value;
+		const url = new URL(location.href);
+		if (value === 'all') url.searchParams.delete('type');
+		else url.searchParams.set('type', value);
+		url.hash = '';
+		replaceState(url, {});
+	}
+
+	function showHomeEd(e: MouseEvent) {
+		e.preventDefault();
+		choose('home-education');
+		document.getElementById('programmes')?.scrollIntoView({ behavior: 'smooth' });
+	}
 </script>
 
 {#snippet icon(name: string, comingSoon: boolean)}
@@ -34,7 +64,7 @@
 
 <Seo
 	title="Community & Youth - Hustle Hive"
-	description="Hands-on programmes, holiday clubs and workshops in Darlington for young people, families and adults - from Makers to Market to outdoor education and wellbeing."
+	description="Hands-on programmes in Darlington: home-education courses, holiday clubs, day workshops and weekly courses for young people, families and adults."
 />
 
 <main class="bg-black min-h-screen pt-32 pb-20">
@@ -52,6 +82,23 @@
 			</a>
 			<a href="#programmes" class="inline-flex justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Our programmes</a>
 		</div>
+
+		{#if homeEd.length && programmesContent.homeEducation}
+			<!-- Home education callout -->
+			<div class="mt-10 rounded-2xl border border-emerald-400/40 bg-emerald-400/5 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6">
+				<div class="flex-1">
+					<h2 class="text-2xl md:text-3xl font-bold text-white mb-2">{programmesContent.homeEducation.heading}</h2>
+					<p class="text-gray-300 text-lg mb-3">{programmesContent.homeEducation.text}</p>
+					<p class="text-gray-300">
+						Home-education courses:
+						{#each homeEd as p, i}<a href={p.href} class="text-emerald-300 font-semibold hover:underline">{p.title}</a>{i < homeEd.length - 2 ? ', ' : i === homeEd.length - 2 ? ' and ' : ''}{/each}
+					</p>
+				</div>
+				<a href="?type=home-education#programmes" onclick={showHomeEd} class="inline-flex justify-center items-center px-6 py-3 rounded-lg border border-emerald-400 text-emerald-300 hover:bg-emerald-400 hover:text-black font-semibold transition-colors duration-200 flex-shrink-0">
+					Show home-education courses
+				</a>
+			</div>
+		{/if}
 	</section>
 
 	<!-- Divider -->
@@ -62,9 +109,26 @@
 	<!-- Programme Cards Grid -->
 	<section id="programmes" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{programmesContent.title}</h2>
-		<p class="text-lg text-gray-300 mb-8">{programmesContent.subtitle}</p>
+		<p class="text-lg text-gray-300 mb-6">{programmesContent.subtitle}</p>
+		{#if types.length > 1}
+			<div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Show programmes by type">
+				{#each [{ value: 'all', plural: 'All' }, ...types] as t}
+					<button
+						type="button"
+						onclick={() => choose(t.value)}
+						aria-pressed={filter === t.value}
+						class="px-4 py-2 rounded-full border text-sm font-semibold transition-colors duration-200 {filter === t.value
+							? 'bg-brand-orange border-brand-orange text-black'
+							: 'border-stone-600 text-gray-200 hover:border-brand-orange'}"
+					>
+						{t.plural}
+					</button>
+				{/each}
+			</div>
+		{/if}
+		<p class="sr-only" aria-live="polite">{visible.length} programme{visible.length === 1 ? '' : 's'} shown</p>
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-			{#each programmes as programme}
+			{#each visible as programme (programme.href)}
 				{#if programme.comingSoon}
 					<div class="group relative rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 backdrop-blur-sm flex flex-col h-full hover:border-brand-orange/50 transition-colors duration-300">
 						<!-- Coming Soon Badge -->
@@ -84,6 +148,7 @@
 
 						<!-- Card Content -->
 						<div class="p-6 bg-gradient-to-b from-stone-800/80 to-stone-900/90 flex-1 flex flex-col">
+							<ProgrammeType type={programme.type ?? ''} size="sm" class="self-start mb-3" />
 							<div class="flex items-center gap-3 mb-2">
 								{@render icon(programme.icon, true)}
 								<h3 class="text-xl md:text-2xl font-bold text-gray-300 group-hover:text-brand-orange uppercase tracking-wide transition-colors duration-200">
@@ -146,6 +211,7 @@
 
 						<!-- Card Content -->
 						<div class="p-6 bg-gradient-to-b from-stone-800/80 to-stone-900/90 flex-1 flex flex-col">
+							<ProgrammeType type={programme.type ?? ''} size="sm" class="self-start mb-3" />
 							<div class="flex items-center gap-3 mb-2">
 								{@render icon(programme.icon, false)}
 								<h3 class="text-xl md:text-2xl font-bold text-brand-orange uppercase tracking-wide">

@@ -4,6 +4,7 @@
 	// Sponsor logos and links: the Hive Heroes list (CMS: Sponsors Page → Supporters).
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
+	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 	import FundingTracker from '$lib/components/FundingTracker.svelte';
 	import ProgrammeHeroes from '$lib/components/ProgrammeHeroes.svelte';
 	import SponsorImpact from '$lib/components/SponsorImpact.svelte';
@@ -78,6 +79,7 @@
 		</div>
 		<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 			<div>
+				<ProgrammeType class="mb-4" />
 				<h1 class="text-4xl md:text-6xl font-bold text-white mb-3">ECO//FUTURE</h1>
 				<p class="text-2xl md:text-3xl font-bold text-brand-orange leading-tight mb-5">Small designers. Big ideas. A greener future.</p>
 				<p class="text-gray-300 text-lg leading-relaxed mb-6">

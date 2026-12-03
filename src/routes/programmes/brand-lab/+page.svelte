@@ -3,6 +3,7 @@
 	import ClickToLoad from '$lib/components/ClickToLoad.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
 	import { contactHref } from '$lib/links';
+	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 
 	const details = ['Ages 8–11', 'Holiday club'];
 
@@ -65,6 +66,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-4 mb-12">
+		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			<svg class="w-10 h-10 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />

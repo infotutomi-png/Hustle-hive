@@ -4,6 +4,7 @@
 	// so prices only need changing in one place.
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
+	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 	import sponsors from '$lib/content/sponsors.json';
 	import { SPONSORS_URL } from '$lib/links';
 	import { iconPaths } from '$lib/icons';
@@ -86,6 +87,7 @@
 		<div class="text-sm text-gray-400 mb-3">
 			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / {p.title}
 		</div>
+		<ProgrammeType class="mb-4" />
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{p.title}</h1>
 		<p class="text-lg md:text-xl text-gray-200 font-semibold mb-5">{p.tagline}</p>
 		{#if p.badge}
