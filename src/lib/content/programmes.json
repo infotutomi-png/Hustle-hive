@@ -120,7 +120,7 @@
     },
     {
       "title": "Outdoor Resilience & Mentoring",
-      "description": "Outdoor mental health and resilience days, plus one-to-one mentoring for young adults moving from school to work.",
+      "description": "Free for schools: a full day outdoors for young people in Years 5 to 11, nominated by their school, with mentoring support afterwards.",
       "image": "/images/outdoor-resilience-walk.webp",
       "icon": "heart",
       "href": "/programmes/outdoor-resilience",
@@ -130,7 +130,7 @@
         "pe"
       ],
       "buttonLabel": "",
-      "badge": "Dates to be confirmed",
+      "badge": "Free for schools",
       "imagePosition": "object-[center_40%]",
       "comingSoon": false,
       "archived": false,

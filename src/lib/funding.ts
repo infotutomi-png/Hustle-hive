@@ -7,6 +7,10 @@
 // - Money beyond a cohort's target rolls on to the next cohort in the list (and is "held for a future cohort"
 //   if there isn't one yet).
 // - Cohorts that aren't approved are shown only as a future funding opportunity, never as a confirmed programme.
+//
+// Programmes with model "places" (e.g. Outdoor Resilience, for schools) are always free to attend: sponsorship
+// buys places (a cohort's target ÷ its learners per place) and only funded places are offered. Their pages show
+// funded places instead of a price.
 import content from '$lib/content/funding.json';
 import { supporters, type Supporter } from '$lib/supporters';
 
@@ -27,6 +31,10 @@ type ProgrammeConfig = {
 	pageHref: string;
 	image?: string;
 	weeks: number;
+	/** "price" (default): sponsorship lowers the price for families. "places": free to attend, sponsorship funds places */
+	model?: 'price' | 'places';
+	/** Optional explanation for this programme's funding card, in place of the general one */
+	intro?: string;
 	majorSponsorAmount?: number;
 	exampleAmounts?: number[];
 	/** What sponsors of this programme get */
@@ -64,7 +72,18 @@ export type ProgrammeFunding = Omit<ProgrammeConfig, 'cohorts'> & {
 	upcoming: Cohort[];
 	/** Received money beyond every cohort's target, held for a future cohort */
 	heldForFuture: number;
+	/** All received sponsorship for this programme */
+	totalReceived: number;
+	/** Cost of one place (first cohort's target ÷ learners) */
+	placeCost: number;
+	/** Whole places paid for by received sponsorship */
+	placesFunded: number;
 };
+
+/** Whole places a sum of money pays for, given a cohort's target and learners */
+export function placesFor(amount: number, target: number, learners: number): number {
+	return target > 0 ? Math.floor((amount * learners) / target + 1e-9) : 0;
+}
 
 const pence = (n: number) => Math.round(n * 100) / 100;
 
@@ -105,6 +124,10 @@ function build(p: ProgrammeConfig): ProgrammeFunding {
 		if (i < cohorts.length - 1) c.rolledOut = cohorts[i + 1].rolledIn;
 	});
 	const heldForFuture = carry;
+	const totalReceived = cohorts.reduce((sum, c) => sum + c.received, 0);
+	const first = cohorts[0];
+	const placeCost = first ? pence(first.target / first.learners) : 0;
+	const placesFunded = first ? placesFor(totalReceived, first.target, first.learners) : 0;
 	if (cohorts.length) cohorts[cohorts.length - 1].rolledOut = heldForFuture;
 
 	const approved = cohorts.filter((c) => c.approved);
@@ -116,7 +139,10 @@ function build(p: ProgrammeConfig): ProgrammeFunding {
 		active,
 		funded: cohorts.slice(0, Math.max(0, activeIndex)).filter((c) => c.approved && c.fullyFunded),
 		upcoming: activeIndex >= 0 ? cohorts.slice(activeIndex + 1) : cohorts.filter((c) => !c.approved),
-		heldForFuture
+		heldForFuture,
+		totalReceived,
+		placeCost,
+		placesFunded
 	};
 }
 

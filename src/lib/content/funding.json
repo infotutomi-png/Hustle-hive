@@ -75,6 +75,93 @@
           "contributions": []
         }
       ]
+    },
+    {
+      "id": "outdoor-mentoring",
+      "name": "Outdoor Resilience & Mentoring",
+      "pageHref": "/programmes/outdoor-resilience",
+      "image": "/images/outdoor-resilience-walk.webp",
+      "weeks": 1,
+      "model": "places",
+      "intro": "Hustle Hive is a non-profit community interest company. Outdoor Resilience days are free for schools: local businesses and supporters pay for every place, and we only offer places that are already funded.",
+      "majorSponsorAmount": 1000,
+      "exampleAmounts": [
+        250,
+        500,
+        1000,
+        2000
+      ],
+      "benefits": [
+        "Recognition on the Outdoor Resilience page",
+        "A place in our Hive Heroes honeycomb",
+        "A thank-you on our social media",
+        "A short summary of the difference your day made",
+        "The option of an outdoor staff volunteering day"
+      ],
+      "cohorts": [
+        {
+          "name": "Group 1",
+          "approved": true,
+          "target": 1000,
+          "learners": 6,
+          "dates": "",
+          "finalPrice": 0,
+          "bookingUrl": "",
+          "contributions": [
+            {
+              "supporter": "Anonymous outdoor donor",
+              "amount": 2000,
+              "received": true,
+              "date": "",
+              "note": ""
+            },
+            {
+              "supporter": "Vertu Motors",
+              "amount": 1000,
+              "received": true,
+              "date": "",
+              "note": ""
+            },
+            {
+              "supporter": "Darlington Lions",
+              "amount": 500,
+              "received": true,
+              "date": "",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Group 2",
+          "approved": true,
+          "target": 1000,
+          "learners": 6,
+          "dates": "",
+          "finalPrice": 0,
+          "bookingUrl": "",
+          "contributions": []
+        },
+        {
+          "name": "Group 3",
+          "approved": true,
+          "target": 1000,
+          "learners": 6,
+          "dates": "",
+          "finalPrice": 0,
+          "bookingUrl": "",
+          "contributions": []
+        },
+        {
+          "name": "Group 4",
+          "approved": true,
+          "target": 1000,
+          "learners": 6,
+          "dates": "",
+          "finalPrice": 0,
+          "bookingUrl": "",
+          "contributions": []
+        }
+      ]
     }
   ]
 }

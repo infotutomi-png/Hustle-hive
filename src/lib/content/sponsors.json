@@ -67,7 +67,7 @@
       "summary": "Outdoor mental health and resilience courses for young people who'd otherwise never get the chance, plus one-to-one mentoring for young adults making the uncertain move from school to work.",
       "image": "/images/outdoor-resilience-walk.webp",
       "imageAlt": "Gavin Copland from Hustle Hive with two young people and their rucksacks on a sunny countryside walk",
-      "raised": "£3,000 raised so far. Thank you!",
+      "raised": "£3,500 raised so far: 21 funded places. Thank you!",
       "packages": [
         {
           "name": "Kit and lunch",
@@ -164,6 +164,39 @@
       "supported": "Free, dedicated PR support when we were just starting out: a press release about Hustle Hive, a professional photo shoot, and introductions to key people who could help us grow.",
       "quote": "",
       "when": "Our very first supporters"
+    },
+    {
+      "name": "Anonymous outdoor donor",
+      "anonymous": true,
+      "anonymousLabel": "An anonymous supporter",
+      "logo": "",
+      "url": "",
+      "programme": "outdoor-mentoring",
+      "supported": "Twelve places on our Outdoor Resilience days: two full group days outdoors for young people who would otherwise miss out.",
+      "quote": "",
+      "when": ""
+    },
+    {
+      "name": "Vertu Motors",
+      "anonymous": false,
+      "anonymousLabel": "",
+      "logo": "",
+      "url": "",
+      "programme": "outdoor-mentoring",
+      "supported": "A full Outdoor Resilience group day: six young people out for the day, building confidence and resilience.",
+      "quote": "",
+      "when": ""
+    },
+    {
+      "name": "Darlington Lions",
+      "anonymous": false,
+      "anonymousLabel": "",
+      "logo": "",
+      "url": "",
+      "programme": "outdoor-mentoring",
+      "supported": "Three places on an Outdoor Resilience day for young people from Darlington schools.",
+      "quote": "",
+      "when": ""
     }
   ],
   "thanks": "",
