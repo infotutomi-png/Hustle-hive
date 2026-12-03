@@ -63,7 +63,7 @@
 				<p class="text-gray-300 mb-6">
 					<strong class="text-white">Not a cash gift?</strong> We'd also love to hear from businesses who can donate materials or equipment, or share professional expertise with learners.
 				</p>
-				<div class="flex flex-col sm:flex-row gap-3">
+				<div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
 					<a href={fundHref} class="inline-flex justify-center items-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
 						Talk to us about sponsoring
 					</a>
