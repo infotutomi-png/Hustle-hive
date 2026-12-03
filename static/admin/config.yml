@@ -752,7 +752,7 @@ collections:
             name: programmes
             widget: list
             summary: "{{fields.name}}"
-            hint: "Each programme here appears in the Hive Unlocked list on the Sponsors page. ECO//FUTURE also shows its funding card on its own page."
+            hint: "Each programme here appears in the Hive Unlocked list on the Sponsors page. ECO//FUTURE and Creatureverse also show their funding card on their own page."
             fields:
               - label: "Programme"
                 name: id
