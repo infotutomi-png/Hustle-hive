@@ -23,6 +23,48 @@
           "approved": true,
           "target": 2500,
           "learners": 10,
+          "dates": "Spring 2027",
+          "finalPrice": null,
+          "bookingUrl": "",
+          "contributions": [
+            {
+              "supporter": "Demo sponsor A",
+              "amount": 2000,
+              "received": true
+            },
+            {
+              "supporter": "Demo sponsor B",
+              "amount": 700,
+              "received": true
+            }
+          ]
+        },
+        {
+          "name": "Cohort 2",
+          "approved": true,
+          "target": 2500,
+          "learners": 10,
+          "dates": "",
+          "finalPrice": null,
+          "bookingUrl": "",
+          "contributions": [
+            {
+              "supporter": "Demo sponsor C",
+              "amount": 800,
+              "received": true
+            },
+            {
+              "supporter": "Demo pledge (not paid)",
+              "amount": 500,
+              "received": false
+            }
+          ]
+        },
+        {
+          "name": "Cohort 3",
+          "approved": false,
+          "target": 2500,
+          "learners": 10,
           "dates": "",
           "finalPrice": null,
           "bookingUrl": "",
