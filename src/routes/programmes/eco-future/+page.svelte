@@ -19,6 +19,7 @@
 	const sponsorHref = '#sponsor';
 
 	const facts = [
+		'Ages 8–14',
 		`${funding.weeks} weekly sessions`,
 		'2 hours each week',
 		`Small group of ${cohort?.learners ?? 10}`,
@@ -58,7 +59,7 @@
 
 <Seo
 	title="ECO//FUTURE: Sustainable Home Design and Engineering - Hustle Hive"
-	description="Ten weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model."
+	description="Seven weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model."
 	image="/og/eco-future.jpg"
 	imageAlt="Scale model homes with a solar panel and rainwater butt beside a floor plan"
 />

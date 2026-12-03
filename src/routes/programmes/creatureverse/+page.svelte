@@ -20,6 +20,7 @@
 	const sponsorHref = '#sponsor';
 
 	const facts = [
+		'Ages 8–14',
 		`${funding.weeks} weekly sessions`,
 		'2 hours each week',
 		`Small group of ${cohort?.learners ?? 10}`,
