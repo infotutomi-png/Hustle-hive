@@ -2,6 +2,8 @@
 	// "What your sponsorship could do" for one programme: example amounts worked out from the
 	// active cohort's target and learner numbers, sponsor benefits, and enquiry buttons.
 	import { money, type ProgrammeFunding } from '$lib/funding';
+	import ShowAll from '$lib/components/ShowAll.svelte';
+	import { folded } from '$lib/showMore';
 
 	interface Props {
 		funding: ProgrammeFunding;
@@ -14,6 +16,8 @@
 	let { funding, benefits, inKind = 'materials or equipment' }: Props = $props();
 
 	const c = $derived(funding.active);
+	// Phones show the first three amounts until "Show all" is pressed
+	let allAmounts = $state(false);
 	const amounts = $derived((funding.exampleAmounts ?? []).filter((a) => a > 0));
 
 	function explain(amount: number): string {
@@ -40,13 +44,14 @@
 		<div class="grid lg:grid-cols-2 gap-8">
 			<div>
 				<ul class="divide-y divide-stone-700/60 rounded-xl bg-black/30 border border-stone-700/50">
-					{#each amounts as amount}
-						<li class="flex items-baseline gap-4 px-5 py-3">
+					{#each amounts as amount, i}
+						<li class="items-baseline gap-4 px-5 py-3 {folded(i, 3, allAmounts, 'md', 'flex') || 'flex'}">
 							<span class="w-20 flex-shrink-0 text-xl font-bold text-brand-orange">{money(amount)}</span>
 							<span class="text-gray-200">{explain(amount)}</span>
 						</li>
 					{/each}
 				</ul>
+				{#if amounts.length > 3}<ShowAll bind:open={allAmounts} total={amounts.length} noun="amounts" class="mt-3" />{/if}
 				<p class="text-gray-400 text-sm mt-3">
 					Based on a {money(c.target)} cohort with no funding yet. If a contribution is more than a cohort still needs, eligible surplus funding supports the next cohort.
 				</p>

@@ -8,7 +8,7 @@
 	const hq = about.hq;
 </script>
 
-<section id="hustle-hq" class="mb-16 scroll-mt-28" aria-labelledby="hustle-hq-heading">
+<section id="hustle-hq" class="mb-12 md:mb-16 scroll-mt-28" aria-labelledby="hustle-hq-heading">
 	<div class="text-center mb-10">
 		<h2 id="hustle-hq-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">{hq.title}</h2>
 		<p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">{hq.intro}</p>
@@ -25,13 +25,15 @@
 		/>
 	{/if}
 
-	<div class="grid md:grid-cols-2 gap-6">
+	<!-- Phones: a swipeable row (the next card peeks in). Wider screens: 2 × 2 grid. -->
+	<ul class="flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none]" aria-label="Kit at Hustle HQ">
 		{#each hq.cards as card}
-			<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl overflow-hidden flex flex-col">
+			<li class="snap-start flex-shrink-0 w-[82%] sm:w-[60%] md:w-auto">
+			<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl overflow-hidden flex flex-col h-full">
 				{#if card.image}
-					<img width="1200" height="800" src={card.image} alt={card.title} loading="lazy" class="w-full h-56 object-cover" />
+					<img width="1200" height="800" src={card.image} alt={card.title} loading="lazy" class="w-full h-40 md:h-56 object-cover" />
 				{/if}
-				<div class="p-6 flex-1 flex flex-col">
+				<div class="p-5 md:p-6 flex-1 flex flex-col">
 					{#if !card.image}
 						<div class="w-12 h-12 bg-brand-orange/20 rounded-full flex items-center justify-center mb-4">
 							<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -57,8 +59,10 @@
 					</p>
 				</div>
 			</article>
+			</li>
 		{/each}
-	</div>
+	</ul>
+	<p class="md:hidden text-sm text-gray-400 text-center mt-3" aria-hidden="true">Swipe to see more &rarr;</p>
 
 	<div class="text-center mt-10">
 		<p class="text-gray-300 text-lg mb-6">{hq.outro}</p>

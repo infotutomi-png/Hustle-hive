@@ -7,6 +7,7 @@
 	import { MAKERS_APPLY_URL } from '$lib/links';
 	import { iconPaths } from '$lib/icons';
 	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
+	import CourseSchema from '$lib/components/CourseSchema.svelte';
 
 	const gallery = home.makersToMarket.slides.map((slide) => slide.image);
 
@@ -41,6 +42,14 @@
 	description="Free 12-week course in Darlington, Mondays 6pm to 8pm from 4 January 2027. Lottery funded: free materials, and keep or sell what you make."
 	image="/og/makers-to-market.jpg"
 	imageAlt="Makers to Market: a maker and mentor working on a printed tote bag"
+/>
+<CourseSchema
+	name="Makers to Market"
+	description="Free 12-week course in Darlington for makers: develop, brand and sell your handmade products at real markets. Funded by The National Lottery Community Fund, with free materials."
+	weeks={12}
+	hoursPerSession={2}
+	price={0}
+	startDate="2027-01-04"
 />
 
 {#snippet icon(name: string, cls: string)}

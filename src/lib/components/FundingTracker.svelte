@@ -38,7 +38,7 @@
 			<p class="text-brand-orange text-sm font-semibold uppercase tracking-wider mb-2">
 				Hive Unlocked · {funding.name} · {c.name}{#if c.dates}{` · ${c.dates}`}{/if}
 			</p>
-			<h2 id="funding" class="text-2xl md:text-3xl font-bold text-white mb-2">{fundingContent.heading}</h2>
+			<h2 id="funding" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-2">{fundingContent.heading}</h2>
 			<p class="text-gray-300 mb-6">{fundingContent.intro}</p>
 
 			{#if c.fullyFunded}

@@ -10,6 +10,10 @@
 	import SponsorImpact from '$lib/components/SponsorImpact.svelte';
 	import { getFunding } from '$lib/funding';
 	import { iconPaths } from '$lib/icons';
+	import CourseSchema from '$lib/components/CourseSchema.svelte';
+	import JumpTo from '$lib/components/JumpTo.svelte';
+	import ShowAll from '$lib/components/ShowAll.svelte';
+	import { folded } from '$lib/showMore';
 
 	const funding = getFunding('eco-future')!;
 	const cohort = funding.active;
@@ -18,6 +22,20 @@
 		"Hello, I'd like to register interest in ECO//FUTURE. I understand the final price will be confirmed before I book."
 	)}#contact-form`;
 	const sponsorHref = '#sponsor';
+	const seoDescription =
+		'Seven weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model.';
+
+	const jumpLinks = [
+		{ href: '#funding', label: 'Price & funding' },
+		{ href: '#journey', label: "What they'll do" },
+		{ href: '#features', label: 'Eco features' },
+		{ href: '#showcase', label: 'Final showcase' },
+		{ href: '#sponsor', label: 'Sponsor' },
+		{ href: '#interest', label: 'Register interest' }
+	];
+
+	// Phones show the first few steps until "Show all" is pressed
+	let allSteps = $state(false);
 
 	const facts = [
 		'Ages 8–14',
@@ -60,9 +78,18 @@
 
 <Seo
 	title="ECO//FUTURE: Sustainable Home Design and Engineering - Hustle Hive"
-	description="Seven weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model."
+	description={seoDescription}
 	image="/og/eco-future.jpg"
 	imageAlt="Scale model homes with a solar panel and rainwater butt beside a floor plan"
+/>
+
+<CourseSchema
+	name="ECO//FUTURE"
+	description={seoDescription}
+	ages="8-14"
+	weeks={funding.weeks}
+	hoursPerSession={2}
+	price={cohort?.priceConfirmed ? cohort.price : undefined}
 />
 
 {#snippet tick()}
@@ -111,7 +138,9 @@
 		</div>
 	</section>
 
-	<div class="max-w-6xl mx-auto px-4 space-y-20">
+	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-4 -mt-4 mb-12 md:mb-14" />
+
+	<div class="max-w-6xl mx-auto px-4 space-y-14 md:space-y-20">
 		<!-- Hive Unlocked funding -->
 		<section aria-labelledby="funding" class="max-w-3xl mx-auto">
 			<FundingTracker {funding} {sponsorHref} {interestHref} />
@@ -120,13 +149,13 @@
 
 		<!-- What they design and build -->
 		<section aria-labelledby="journey">
-			<h2 id="journey" class="text-2xl md:text-3xl font-bold text-white mb-3">What learners design, build and achieve</h2>
+			<h2 id="journey" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-3">What learners design, build and achieve</h2>
 			<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">
 				A family of four needs a home that is comfortable, affordable and kind to the planet. Learners get a plot, a model budget and a list of rooms, then decide how the home will work.
 			</p>
 			<ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
 				{#each steps as step, i}
-					<li class="flex items-start gap-3">
+					<li class="flex items-start gap-3 {folded(i, 3, allSteps, 'md', 'flex')}">
 						<span class="w-8 h-8 rounded-full bg-brand-orange text-black font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{i + 1}</span>
 						<div>
 							<h3 class="text-white font-bold">{step.title}</h3>
@@ -135,22 +164,25 @@
 					</li>
 				{/each}
 			</ol>
+			<ShowAll bind:open={allSteps} total={steps.length} noun="steps" />
 		</section>
 
 		<!-- Sustainable features -->
 		<section aria-labelledby="features">
-			<h2 id="features" class="text-2xl md:text-3xl font-bold text-white mb-3">Sustainable design, investigated by learners</h2>
+			<h2 id="features" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-3">Sustainable design, investigated by learners</h2>
 			<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">Learners don't just add eco features for show. They investigate each one and use what they find to shape their design.</p>
 			<ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 				{#each features as f}
-					<li class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-5">
-						<span class="w-11 h-11 rounded-full bg-brand-orange/20 flex items-center justify-center mb-3" aria-hidden="true">
+					<li class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-5 flex sm:block gap-4">
+						<span class="w-11 h-11 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0 sm:mb-3" aria-hidden="true">
 							<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								{#each iconPaths(f.icon) as d}<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" {d} />{/each}
 							</svg>
 						</span>
-						<h3 class="text-lg font-bold text-white mb-1">{f.title}</h3>
-						<p class="text-gray-300 text-sm leading-relaxed">{f.text}</p>
+						<div>
+							<h3 class="text-lg font-bold text-white mb-1">{f.title}</h3>
+							<p class="text-gray-300 text-sm leading-relaxed">{f.text}</p>
+						</div>
 					</li>
 				{/each}
 			</ul>
@@ -187,7 +219,7 @@
 			<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;" aria-hidden="true"></div>
 			<div class="relative max-w-3xl">
 				<p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-2">The big finish</p>
-				<h2 id="showcase" class="text-3xl md:text-4xl font-bold text-white mb-4">The final showcase</h2>
+				<h2 id="showcase" class="scroll-mt-28 text-3xl md:text-4xl font-bold text-white mb-4">The final showcase</h2>
 				<p class="text-gray-200 text-lg leading-relaxed mb-5">
 					Every learner presents their finished home to the client: the scale model, the floor plan and the thinking behind it. Where did the solar panels go, and why? How much rain could the roof collect? It's their moment to show what they've made.
 				</p>
@@ -206,7 +238,7 @@
 
 		<!-- Register interest -->
 		<section aria-labelledby="interest" class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
-			<h2 id="interest" class="text-2xl md:text-3xl font-bold text-white mb-3">Interested for your child?</h2>
+			<h2 id="interest" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-3">Interested for your child?</h2>
 			<p class="text-gray-300 text-lg leading-relaxed mb-6 max-w-3xl">
 				Registering interest is free and there's nothing to pay now. As sponsorship comes in, the price can keep falling. We'll confirm the dates and the final price before you book.
 			</p>

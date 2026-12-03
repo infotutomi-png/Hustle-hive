@@ -31,8 +31,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	// Archived programmes (ticked Archived in the CMS) send visitors to the programmes list.
+	// Permanent, so search engines drop the old page, but not cached by browsers: if the programme is
+	// un-archived later, returning visitors see its page again straight away.
 	if (archivedProgrammePaths.includes(path)) {
-		redirect(307, `${COMMUNITY_URL}#programmes`);
+		return new Response(null, {
+			status: 308,
+			headers: { ...SECURITY_HEADERS, location: `${COMMUNITY_URL}#programmes`, 'cache-control': 'no-store' }
+		});
 	}
 
 	// Sellers pages are hidden until they show real makers (see $lib/features).

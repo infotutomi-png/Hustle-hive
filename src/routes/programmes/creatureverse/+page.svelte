@@ -11,6 +11,10 @@
 	import ModelViewer from '$lib/components/ModelViewer.svelte';
 	import { getFunding } from '$lib/funding';
 	import { iconPaths } from '$lib/icons';
+	import CourseSchema from '$lib/components/CourseSchema.svelte';
+	import JumpTo from '$lib/components/JumpTo.svelte';
+	import ShowAll from '$lib/components/ShowAll.svelte';
+	import { folded } from '$lib/showMore';
 
 	const funding = getFunding('creatureverse')!;
 	const cohort = funding.active;
@@ -19,6 +23,20 @@
 		"Hello, I'd like to register interest in Creatureverse: Rift Battles. I understand the final price will be confirmed before I book."
 	)}#contact-form`;
 	const sponsorHref = '#sponsor';
+	const seoDescription =
+		'Young people in Darlington design a creature, 3D print and paint it, make its trading card, then battle in our Rift Battles tournament.';
+
+	const jumpLinks = [
+		{ href: '#funding', label: 'Price & funding' },
+		{ href: '#journey', label: "What they'll do" },
+		{ href: '#features', label: 'The system' },
+		{ href: '#tournament', label: 'Tournament' },
+		{ href: '#sponsor', label: 'Sponsor' },
+		{ href: '#interest', label: 'Register interest' }
+	];
+
+	// Phones show the first few steps until "Show all" is pressed
+	let allSteps = $state(false);
 
 	const facts = [
 		'Ages 8–14',
@@ -64,9 +82,18 @@
 
 <Seo
 	title="Creatureverse: Design, 3D Print and Battle - Hustle Hive"
-	description="Young people in Darlington design a creature, 3D print and paint it, make its trading card, then battle in our Rift Battles tournament."
+	description={seoDescription}
 	image="/og/creatureverse.jpg"
 	imageAlt="Creatureverse 3D-printed creatures, collector boxes and trading cards"
+/>
+
+<CourseSchema
+	name="Creatureverse: Rift Battles"
+	description={seoDescription}
+	ages="8-14"
+	weeks={funding.weeks}
+	hoursPerSession={2}
+	price={cohort?.priceConfirmed ? cohort.price : undefined}
 />
 
 {#snippet tick()}
@@ -115,7 +142,9 @@
 		</div>
 	</section>
 
-	<div class="max-w-6xl mx-auto px-4 space-y-20">
+	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-4 -mt-4 mb-12 md:mb-14" />
+
+	<div class="max-w-6xl mx-auto px-4 space-y-14 md:space-y-20">
 		<!-- Hive Unlocked funding -->
 		<section aria-labelledby="funding" class="max-w-3xl mx-auto">
 			<FundingTracker {funding} {sponsorHref} {interestHref} />
@@ -124,13 +153,13 @@
 
 		<!-- Journey -->
 		<section aria-labelledby="journey">
-			<h2 id="journey" class="text-2xl md:text-3xl font-bold text-white mb-3">From imagination to reality</h2>
+			<h2 id="journey" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-3">From imagination to reality</h2>
 			<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">
 				Drawing, 3D design and printing, trading cards and our own battle game, all in one programme. Every learner leaves with a creature that is truly theirs.
 			</p>
 			<ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
 				{#each steps as step, i}
-					<li class="flex items-start gap-3">
+					<li class="flex items-start gap-3 {folded(i, 3, allSteps, 'md', 'flex')}">
 						<span class="w-8 h-8 rounded-full bg-brand-orange text-black font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{i + 1}</span>
 						<div>
 							<h3 class="text-white font-bold">{step.title}</h3>
@@ -139,6 +168,7 @@
 					</li>
 				{/each}
 			</ol>
+			<ShowAll bind:open={allSteps} total={steps.length} noun="steps" />
 		</section>
 
 		<!-- 3D model -->
@@ -166,7 +196,7 @@
 		<section aria-labelledby="features">
 			<div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-12 mb-8">
 				<div class="flex-1">
-					<h2 id="features" class="text-2xl md:text-3xl font-bold text-white mb-4">Powered by our own Creatureverse system</h2>
+					<h2 id="features" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-4">Powered by our own Creatureverse system</h2>
 					<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-5">
 						We've built our own creature generator, digital collection and battle arena, so every creature has its own identity and every battle counts.
 					</p>
@@ -177,7 +207,7 @@
 						Rift Origins: 120 unique creatures to discover, including rare holographic editions
 					</p>
 				</div>
-				<figure class="flex-shrink-0 mx-auto md:mx-0 w-52 sm:w-60 md:w-64 text-center">
+				<figure class="flex-shrink-0 mx-auto md:mx-0 w-40 sm:w-60 md:w-64 text-center">
 					<img
 						src="/images/creatureverse-card-back.webp"
 						alt="The Creatureverse: Rift Battles card back: a dragon silhouette and glowing crystal over a purple rift, with leaf, fire, water and crystal symbols in the corners"
@@ -191,14 +221,16 @@
 			</div>
 			<ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 				{#each features as f}
-					<li class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-5">
-						<span class="w-11 h-11 rounded-full bg-brand-orange/20 flex items-center justify-center mb-3" aria-hidden="true">
+					<li class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-5 flex sm:block gap-4">
+						<span class="w-11 h-11 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0 sm:mb-3" aria-hidden="true">
 							<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								{#each iconPaths(f.icon) as d}<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" {d} />{/each}
 							</svg>
 						</span>
-						<h3 class="text-lg font-bold text-white mb-1">{f.title}</h3>
-						<p class="text-gray-300 text-sm leading-relaxed">{f.text}</p>
+						<div>
+							<h3 class="text-lg font-bold text-white mb-1">{f.title}</h3>
+							<p class="text-gray-300 text-sm leading-relaxed">{f.text}</p>
+						</div>
 					</li>
 				{/each}
 			</ul>
@@ -235,7 +267,7 @@
 			<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;" aria-hidden="true"></div>
 			<div class="relative max-w-3xl">
 				<p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-2">The big finish</p>
-				<h2 id="tournament" class="text-3xl md:text-4xl font-bold text-white mb-4">The Rift Battles tournament</h2>
+				<h2 id="tournament" class="scroll-mt-28 text-3xl md:text-4xl font-bold text-white mb-4">The Rift Battles tournament</h2>
 				<p class="text-gray-200 text-lg leading-relaxed mb-5">
 					Everything builds to the final tournament. Knockout battles, every match tracked in the arena, trophies and prizes, until one creature is crowned Rift Battles Champion. Timing your Rift Power is everything.
 				</p>
@@ -254,7 +286,7 @@
 
 		<!-- Register interest -->
 		<section aria-labelledby="interest" class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
-			<h2 id="interest" class="text-2xl md:text-3xl font-bold text-white mb-3">Interested for your child?</h2>
+			<h2 id="interest" class="scroll-mt-28 text-2xl md:text-3xl font-bold text-white mb-3">Interested for your child?</h2>
 			<p class="text-gray-300 text-lg leading-relaxed mb-6 max-w-3xl">
 				Registering interest is free and there's nothing to pay now. As sponsorship comes in, the price can keep falling. We'll confirm the dates and the final price before you book.
 			</p>

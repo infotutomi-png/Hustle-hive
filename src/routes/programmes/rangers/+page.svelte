@@ -3,6 +3,7 @@
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
 	import { contactHref } from '$lib/links';
 	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
+	import CourseSchema from '$lib/components/CourseSchema.svelte';
 
 	const contactUrl = contactHref('rangers');
 
@@ -66,6 +67,13 @@
 	description="10-week outdoor skills programme for ages 8–16 in Darlington: map reading, navigation, nature, bushcraft and first aid, led by qualified outdoor leaders."
 	image="/og/rangers.jpg"
 	imageAlt="Hustle Hive Rangers balancing across a fallen tree in the woods"
+/>
+<CourseSchema
+	name="Hustle Hive Rangers"
+	description="10-week outdoor skills programme for ages 8–16 in Darlington: map reading, navigation, nature, bushcraft and first aid, led by qualified outdoor leaders."
+	ages="8-16"
+	weeks={10}
+	price={400}
 />
 
 {#snippet tick()}

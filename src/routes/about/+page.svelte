@@ -1,11 +1,14 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import HustleHQ from '$lib/components/HustleHQ.svelte';
+	import JumpTo from '$lib/components/JumpTo.svelte';
 	import about from '$lib/content/about.json';
 	import home from '$lib/content/home.json';
 	import { AP_URL, SAFEGUARDING_URL, company } from '$lib/links';
 
 	let imageLoaded = $state(false);
+	// On phones each team bio shows its first few lines until "Read more" is pressed
+	let openBios = $state<boolean[]>([]);
 
 	const funding = home.about.funding;
 	const sections = [
@@ -67,22 +70,13 @@
 	</section>
 
 	<!-- On this page -->
-	<nav aria-label="About sections" class="max-w-4xl mx-auto px-4 pt-10">
-		<!-- Wraps onto extra lines on phones so every link is visible without sideways scrolling -->
-		<ul class="flex flex-wrap gap-2 justify-center">
-			{#each sections as s}
-				<li>
-					<a href={s.href} class="block px-4 py-2 rounded-full border border-stone-700 text-sm font-medium text-gray-300 hover:border-brand-orange hover:text-brand-orange transition-colors duration-200">{s.label}</a>
-				</li>
-			{/each}
-		</ul>
-	</nav>
+	<JumpTo links={sections} label="About sections" class="max-w-4xl mx-auto px-4 pt-8 md:pt-10 md:[&_ul]:justify-center" />
 
 	<!-- Mission Statement Section -->
-	<section id="story" class="py-20 bg-gradient-to-b from-black via-stone-950 to-black scroll-mt-24">
+	<section id="story" class="py-14 md:py-20 bg-gradient-to-b from-black via-stone-950 to-black scroll-mt-24">
 		<div class="max-w-4xl mx-auto px-4">
 			<!-- Mission Statement -->
-			<div class="text-center mb-16">
+			<div class="text-center mb-12 md:mb-16">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{about.missionTitle}</h2>
 				<p class="text-gray-300 text-lg md:text-xl leading-relaxed">
 					{about.missionText}
@@ -90,7 +84,7 @@
 			</div>
 
 			<!-- Vision -->
-			<div class="text-center mb-16">
+			<div class="text-center mb-12 md:mb-16">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{about.visionTitle}</h2>
 				<p class="text-gray-300 text-lg md:text-xl leading-relaxed">
 					{about.visionText}
@@ -98,12 +92,13 @@
 			</div>
 
 			<!-- Values -->
-			<div class="mb-16">
-				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10">{about.valuesTitle}</h2>
-				<div class="grid md:grid-cols-3 gap-6">
+			<div class="mb-12 md:mb-16">
+				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8 md:mb-10">{about.valuesTitle}</h2>
+				<div class="grid md:grid-cols-3 gap-4 md:gap-6">
 					{#each about.values as value}
-						<div class="bg-stone-900/50 border border-stone-700/50 rounded-2xl p-6">
-							<div class="w-12 h-12 bg-brand-orange/20 rounded-full flex items-center justify-center mb-4">
+						<!-- Phones: icon beside the text to keep the cards short -->
+						<div class="bg-stone-900/50 border border-stone-700/50 rounded-2xl p-5 md:p-6 flex md:block gap-4">
+							<div class="w-12 h-12 bg-brand-orange/20 rounded-full flex items-center justify-center flex-shrink-0 md:mb-4">
 								<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									{#if value.icon === 'people'}
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -114,20 +109,22 @@
 									{/if}
 								</svg>
 							</div>
-							<h3 class="text-xl font-bold text-brand-orange mb-3">{value.title}</h3>
-							<p class="text-gray-400">
-								{value.text}
-							</p>
+							<div>
+								<h3 class="text-xl font-bold text-brand-orange mb-2 md:mb-3">{value.title}</h3>
+								<p class="text-gray-400">
+									{value.text}
+								</p>
+							</div>
 						</div>
 					{/each}
 				</div>
 			</div>
 
 			<!-- Meet the Team -->
-			<div id="team" class="mb-16 scroll-mt-28">
-				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10">{about.foundersTitle}</h2>
+			<div id="team" class="mb-12 md:mb-16 scroll-mt-28">
+				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8 md:mb-10">{about.foundersTitle}</h2>
 				<div class="grid md:grid-cols-2 gap-6">
-					{#each about.founders as founder}
+					{#each about.founders as founder, i}
 						<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl p-6 md:p-8 flex flex-col items-center text-center">
 							<img
 								src={founder.photo}
@@ -135,12 +132,21 @@
 								width="160"
 								height="160"
 								loading="lazy"
-								class="w-36 h-36 md:w-40 md:h-40 rounded-full object-cover border-4 border-brand-orange/60 mb-5"
+								class="w-28 h-28 md:w-40 md:h-40 rounded-full object-cover border-4 border-brand-orange/60 mb-4 md:mb-5"
 							/>
 							<h3 class="text-2xl font-bold text-white">{founder.name}</h3>
 							<p class="text-brand-orange font-semibold mb-3">{founder.role}</p>
 							<p class="text-gray-300 text-sm font-medium mb-4">{founder.tagline}</p>
-							<p class="text-gray-400 leading-relaxed text-left md:text-center">{founder.bio}</p>
+							<p id="bio-{i}" class="text-gray-400 leading-relaxed text-left md:text-center {openBios[i] ? '' : 'line-clamp-4 md:line-clamp-none'}">{founder.bio}</p>
+							<button
+								type="button"
+								aria-expanded={!!openBios[i]}
+								aria-controls="bio-{i}"
+								onclick={() => (openBios[i] = !openBios[i])}
+								class="md:hidden self-start mt-2 text-brand-orange font-semibold text-sm hover:underline"
+							>
+								{openBios[i] ? 'Show less' : 'Read more'}
+							</button>
 						</article>
 					{/each}
 				</div>

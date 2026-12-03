@@ -1,6 +1,12 @@
 <script lang="ts">
 	import ProgrammePage from '$lib/components/ProgrammePage.svelte';
+	import CourseSchema from '$lib/components/CourseSchema.svelte';
 </script>
+
+<CourseSchema
+	name="Outdoor Resilience & Mentoring"
+	description="Outdoor mental health and resilience days for young people in Darlington, in small groups of six, plus one-to-one mentoring for young adults moving from school to work."
+/>
 
 <ProgrammePage
 	title="Outdoor Resilience & Mentoring"
