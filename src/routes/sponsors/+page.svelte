@@ -4,6 +4,7 @@
 	import content from '$lib/content/sponsors.json';
 	import { iconPaths } from '$lib/icons';
 	import SupportersHive from '$lib/components/SupportersHive.svelte';
+	import HiveUnlockedOverview from '$lib/components/HiveUnlockedOverview.svelte';
 	import { SUPPORTERS_URL, supporters } from '$lib/supporters';
 
 	type Package = { name: string; price: string; funds: string; featured?: boolean; label?: string };
@@ -88,6 +89,8 @@
 			<svg class="w-6 h-6 text-brand-orange flex-shrink-0 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
 		</a>
 	</section>
+
+	<HiveUnlockedOverview />
 
 	<!-- Story + what sponsors get -->
 	<section class="max-w-6xl mx-auto px-4 mb-16 grid md:grid-cols-2 gap-6">

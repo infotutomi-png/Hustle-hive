@@ -1,62 +1,215 @@
 <script lang="ts">
-	import ProgrammePage from '$lib/components/ProgrammePage.svelte';
+	// ECO//FUTURE: programme page with Hive Unlocked community funding.
+	// Funding figures, cohorts and contributions: src/lib/content/funding.json (CMS: Hive Unlocked funding).
+	// Sponsor logos and links: the Hive Heroes list (CMS: Sponsors Page → Supporters).
+	import Seo from '$lib/components/Seo.svelte';
+	import SubjectTags from '$lib/components/SubjectTags.svelte';
+	import FundingTracker from '$lib/components/FundingTracker.svelte';
+	import ProgrammeHeroes from '$lib/components/ProgrammeHeroes.svelte';
+	import SponsorImpact from '$lib/components/SponsorImpact.svelte';
+	import { getFunding } from '$lib/funding';
+	import { iconPaths } from '$lib/icons';
+
+	const funding = getFunding('eco-future')!;
+	const cohort = funding.active;
+
+	const interestHref = `/contact?subject=eco-future&message=${encodeURIComponent(
+		"Hello, I'd like to register interest in ECO//FUTURE. I understand the final price will be confirmed before I book."
+	)}#contact-form`;
+	const sponsorHref = '#sponsor';
+
+	const facts = [
+		`${funding.weeks} weekly sessions`,
+		'2 hours each week',
+		`Small group of ${cohort?.learners ?? 10}`,
+		'Home-educated young people',
+		'Our Darlington workshop'
+	];
+
+	const steps = [
+		{ title: 'Meet the client', text: 'Read the brief, work out what the family needs and sketch early ideas.' },
+		{ title: 'Investigate', text: 'Explore sunlight and shade, estimate rainwater collection and test insulation.' },
+		{ title: 'Draw to scale', text: 'Turn full-size measurements into a labelled floor plan.' },
+		{ title: 'Design for 3D printing', text: 'Design one part of the home, such as a rainwater tank or planter, which our staff print.' },
+		{ title: 'Build the home', text: 'Measure, cut and assemble a foam-board scale model with its sustainable features.' },
+		{ title: 'Present to the client', text: 'Show the finished home and explain the decisions behind it.' }
+	];
+
+	const features = [
+		{ icon: 'sun', title: 'Solar panels', text: 'Explore how sunlight and shade affect a roof, then decide where panels will work best.' },
+		{ icon: 'drop', title: 'Rainwater', text: 'Estimate how much rain the roof could collect, and plan how the home will use it.' },
+		{ icon: 'home', title: 'Insulation and comfort', text: 'Test insulation options to keep the home comfortable through the seasons.' },
+		{ icon: 'box', title: 'A 3D-printed part', text: 'Design one component for the model, which our staff 3D print.' }
+	];
+
+	const growth = [
+		{ title: 'Confidence', text: 'presenting their ideas to a client and answering questions' },
+		{ title: 'Creativity', text: 'designing a home of their own from a real brief' },
+		{ title: 'Practical skills', text: 'measuring, scale drawing, digital design and model making' },
+		{ title: 'Environmental awareness', text: 'understanding how homes can use less energy and water' }
+	];
+
+	const support = [
+		{ title: 'A small group', text: `just ${cohort?.learners ?? 10} learners, so everyone gets attention and help when they need it` },
+		{ title: 'Guided step by step', text: 'from the first sketch to the digital design and the finished model' },
+		{ title: 'Everything provided', text: 'materials and equipment are included' }
+	];
 </script>
 
-<ProgrammePage
-	title="ECO//FUTURE"
-	seoTitle="ECO//FUTURE: Sustainable Home Design and Engineering - Hustle Hive"
-	seoDescription="Ten weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model."
-	ogImage="/og/eco-future.jpg"
-	ogImageAlt="Scale model homes with a solar panel and rainwater butt beside a floor plan"
-	tagline="Sustainable home design and engineering, from client brief to scale model."
-	badge="Dates to be confirmed"
-	intro={[
-		'How would you design a home that makes the most of sunlight, collects rainwater and stays comfortable through the seasons? In ECO//FUTURE, young people take on a client brief and explore those questions by designing and building a home of their own.',
-		'A family of four needs a home that is comfortable, affordable and designed to reduce its environmental impact. Learners are given a plot, a model budget and a list of the rooms the family needs. They decide how the home will be laid out, where its sustainable features will go and how to explain those choices to the client.'
-	]}
-	image="/images/eco-future-models.webp"
-	imageAlt="Scale model homes made from card and foam board, one with a solar panel and a rainwater butt, beside a hand-drawn floor plan"
-	imageWidth={1200}
-	imageHeight={800}
-	contactSubject="eco-future"
-	contactMessage="Hello, I'd like to register interest in ECO//FUTURE."
-	stepsHeading="The programme journey"
-	steps={[
-		{ title: 'Meet the client', text: 'read the brief, identify what the family needs and sketch early ideas' },
-		{ title: 'Investigate sustainable design', text: 'explore how sunlight and shade affect solar panel placement, estimate rainwater collection and test insulation options' },
-		{ title: 'Draw to scale', text: 'convert full-size measurements and create a labelled floor plan' },
-		{ title: 'Design for 3D printing', text: 'use guided digital design to create one component for the home, such as a rainwater tank or planter, which our staff print' },
-		{ title: 'Build the home', text: 'measure, cut and assemble a foam-board scale model, then add the sustainable features and the 3D-printed component' },
-		{ title: 'Present to the client', text: 'show the finished model, explain at least three design decisions and identify one improvement' }
-	]}
-	learnHeading="Skills learners practise"
-	learn={[
-		{ title: 'Design and engineering', text: 'responding to a real client brief' },
-		{ title: 'Measuring and scale', text: 'turning full-size measurements into a scale floor plan' },
-		{ title: 'Digital modelling', text: 'designing a component for 3D printing' },
-		{ title: 'Practical model making', text: 'measuring, cutting and assembling a foam-board model' },
-		{ title: 'Problem-solving', text: 'balancing comfort, cost and environmental impact' },
-		{ title: 'Presenting ideas', text: 'explaining design decisions to the client' }
-	]}
-	featuresHeading="Sustainable design, investigated by learners"
-	featuresIntro="Learners don't just add eco features for show. They investigate each one and use what they find to shape their design."
-	featuresHighlight="The brief: a family of four, a plot, a model budget and a list of rooms they need"
-	features={[
-		{ icon: 'sun', title: 'Solar panels', text: 'Explore how sunlight and shade affect a roof, then decide where solar panels will work best.' },
-		{ icon: 'drop', title: 'Rainwater', text: 'Estimate how much rainwater the roof could collect, and plan how the home will use it.' },
-		{ icon: 'home', title: 'Insulation and comfort', text: 'Test insulation options to keep the home comfortable through the seasons.' },
-		{ icon: 'box', title: 'A 3D-printed part', text: 'Design one component, such as a rainwater tank or planter, which our staff 3D print for the model.' }
-	]}
-	extraHeading="The final showcase"
-	extra={[
-		'Each learner displays their scale home, floor plan and design work. They explain where they placed their solar panels, how much rainwater they estimate the roof could collect, and how their design responds to the client brief.',
-		'The programme is designed to give learners the opportunity to work towards an AQA Unit Award Scheme certificate, subject to unit validation and achieving the required outcomes.'
-	]}
-	details={[
-		{ title: 'Who it\'s for', text: 'home-educated young people, in a small group of ten.' },
-		{ title: 'Sessions', text: 'ten weekly sessions of two hours, twenty hours of practical learning in all.' },
-		{ title: 'Cost', text: 'free for families once the cohort is fully funded by sponsors, with materials and equipment included.' },
-		{ title: 'Where', text: 'our workshop at Unit 6 Paramo House, Denmark Street, Darlington.' }
-	]}
-	sponsorId="eco-future"
+<Seo
+	title="ECO//FUTURE: Sustainable Home Design and Engineering - Hustle Hive"
+	description="Ten weekly sessions in Darlington: home-educated young people design a sustainable home from a client brief and build it as a scale model."
+	image="/og/eco-future.jpg"
+	imageAlt="Scale model homes with a solar panel and rainwater butt beside a floor plan"
 />
+
+{#snippet tick()}
+	<span class="w-6 h-6 bg-brand-orange/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">
+		<svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+	</span>
+{/snippet}
+
+<main class="bg-black min-h-screen pt-32 pb-20">
+	<!-- Header -->
+	<section class="max-w-6xl mx-auto px-4 mb-14">
+		<div class="text-sm text-gray-400 mb-3">
+			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / ECO//FUTURE
+		</div>
+		<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+			<div>
+				<h1 class="text-4xl md:text-6xl font-bold text-white mb-3">ECO//FUTURE</h1>
+				<p class="text-2xl md:text-3xl font-bold text-brand-orange leading-tight mb-5">Small designers. Big ideas. A greener future.</p>
+				<p class="text-gray-300 text-lg leading-relaxed mb-6">
+					Young people design a sustainable home for a real client brief, then build it as a scale model and present it at a final showcase.
+				</p>
+				<ul class="flex flex-wrap gap-2 mb-6">
+					{#each facts as fact}
+						<li class="px-3.5 py-1.5 rounded-full border border-stone-600 text-gray-200 text-sm font-medium">{fact}</li>
+					{/each}
+				</ul>
+				<SubjectTags class="mb-7" />
+				<div class="flex flex-col sm:flex-row gap-3">
+					<a href={interestHref} class="inline-flex justify-center items-center gap-2 px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+						Register your interest
+					</a>
+					<a href={sponsorHref} class="inline-flex justify-center items-center gap-2 px-7 py-4 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+						Become a sponsor
+					</a>
+				</div>
+			</div>
+			<img
+				src="/images/eco-future-models.webp"
+				alt="Scale model homes made from card and foam board, one with a solar panel and a rainwater butt, beside a hand-drawn floor plan"
+				width="1200"
+				height="800"
+				fetchpriority="high"
+				class="w-full h-auto aspect-[3/2] object-cover rounded-2xl border border-stone-700/50"
+			/>
+		</div>
+	</section>
+
+	<div class="max-w-6xl mx-auto px-4 space-y-20">
+		<!-- Hive Unlocked funding -->
+		<section aria-labelledby="funding" class="max-w-3xl mx-auto">
+			<FundingTracker {funding} {sponsorHref} {interestHref} />
+			<ProgrammeHeroes programmeId="eco-future" programmeName="ECO//FUTURE" variant="row" {sponsorHref} />
+		</section>
+
+		<!-- What they design and build -->
+		<section aria-labelledby="journey">
+			<h2 id="journey" class="text-2xl md:text-3xl font-bold text-white mb-3">What learners design, build and achieve</h2>
+			<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">
+				A family of four needs a home that is comfortable, affordable and kind to the planet. Learners get a plot, a model budget and a list of rooms, then decide how the home will work.
+			</p>
+			<ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+				{#each steps as step, i}
+					<li class="flex items-start gap-3">
+						<span class="w-8 h-8 rounded-full bg-brand-orange text-black font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{i + 1}</span>
+						<div>
+							<h3 class="text-white font-bold">{step.title}</h3>
+							<p class="text-gray-400">{step.text}</p>
+						</div>
+					</li>
+				{/each}
+			</ol>
+		</section>
+
+		<!-- Sustainable features -->
+		<section aria-labelledby="features">
+			<h2 id="features" class="text-2xl md:text-3xl font-bold text-white mb-3">Sustainable design, investigated by learners</h2>
+			<p class="text-gray-300 text-lg leading-relaxed max-w-3xl mb-6">Learners don't just add eco features for show. They investigate each one and use what they find to shape their design.</p>
+			<ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+				{#each features as f}
+					<li class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-5">
+						<span class="w-11 h-11 rounded-full bg-brand-orange/20 flex items-center justify-center mb-3" aria-hidden="true">
+							<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								{#each iconPaths(f.icon) as d}<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" {d} />{/each}
+							</svg>
+						</span>
+						<h3 class="text-lg font-bold text-white mb-1">{f.title}</h3>
+						<p class="text-gray-300 text-sm leading-relaxed">{f.text}</p>
+					</li>
+				{/each}
+			</ul>
+		</section>
+
+		<!-- Growth and support -->
+		<div class="grid md:grid-cols-2 gap-12">
+			<section aria-labelledby="growth">
+				<h2 id="growth" class="text-2xl md:text-3xl font-bold text-white mb-5">More than a model</h2>
+				<ul class="space-y-4">
+					{#each growth as g}
+						<li class="flex items-start gap-3">
+							{@render tick()}
+							<p class="text-gray-300"><strong class="text-white">{g.title}:</strong> {g.text}</p>
+						</li>
+					{/each}
+				</ul>
+			</section>
+			<section aria-labelledby="support">
+				<h2 id="support" class="text-2xl md:text-3xl font-bold text-white mb-5">A supportive place to learn</h2>
+				<ul class="space-y-4">
+					{#each support as s}
+						<li class="flex items-start gap-3">
+							{@render tick()}
+							<p class="text-gray-300"><strong class="text-white">{s.title}:</strong> {s.text}</p>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		</div>
+
+		<!-- Showcase -->
+		<section aria-labelledby="showcase" class="relative overflow-hidden rounded-2xl border border-brand-orange/40 bg-gradient-to-br from-brand-orange/25 via-stone-900 to-black p-6 md:p-10">
+			<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;" aria-hidden="true"></div>
+			<div class="relative max-w-3xl">
+				<p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-2">The big finish</p>
+				<h2 id="showcase" class="text-3xl md:text-4xl font-bold text-white mb-4">The final showcase</h2>
+				<p class="text-gray-200 text-lg leading-relaxed mb-5">
+					Every learner presents their finished home to the client: the scale model, the floor plan and the thinking behind it. Where did the solar panels go, and why? How much rain could the roof collect? It's their moment to show what they've made.
+				</p>
+				<p class="flex items-start gap-3 rounded-xl bg-black/40 border border-stone-700/60 px-4 py-3 text-gray-200">
+					<svg class="w-6 h-6 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						{#each iconPaths('trophy') as d}<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" {d} />{/each}
+					</svg>
+					<span>Learners can work towards an <strong class="text-white">AQA Unit Award Scheme</strong> certificate, subject to unit validation and achieving the required outcomes.</span>
+				</p>
+			</div>
+		</section>
+
+		<SponsorImpact {funding} benefits={funding.benefits ?? []} />
+
+		<ProgrammeHeroes programmeId="eco-future" programmeName="ECO//FUTURE" {sponsorHref} />
+
+		<!-- Register interest -->
+		<section aria-labelledby="interest" class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
+			<h2 id="interest" class="text-2xl md:text-3xl font-bold text-white mb-3">Interested for your child?</h2>
+			<p class="text-gray-300 text-lg leading-relaxed mb-6 max-w-3xl">
+				Registering interest is free and there's nothing to pay now. As sponsorship comes in, the price can keep falling. We'll confirm the dates and the final price before you book.
+			</p>
+			<a href={interestHref} class="inline-flex justify-center items-center px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+				Register your interest
+			</a>
+		</section>
+	</div>
+</main>
