@@ -13,7 +13,7 @@
 />
 
 <main class="bg-black min-h-screen pt-32 pb-20">
-	<section class="max-w-6xl mx-auto px-4 mb-12 text-center">
+	<section class="max-w-6xl mx-auto px-5 mb-12 text-center">
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-3">Hive Heroes</h1>
 		<p class="text-brand-orange font-bold text-lg md:text-xl mb-5">Thank you to our supporters</p>
 		<p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
@@ -22,11 +22,11 @@
 		</p>
 	</section>
 
-	<section class="max-w-5xl mx-auto px-4 mb-16" aria-label="Supporters">
+	<section class="max-w-5xl mx-auto px-5 mb-16" aria-label="Supporters">
 		<SupportersHive {supporters} />
 	</section>
 
-	<section class="max-w-3xl mx-auto px-4">
+	<section class="max-w-3xl mx-auto px-5">
 		<div class="rounded-2xl bg-brand-orange/10 border border-brand-orange/30 p-6 md:p-8 text-center">
 			<h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Want to join the hive?</h2>
 			<p class="text-gray-300 text-lg mb-6">Fund places, materials or a whole cohort. You can be named with your logo, or stay anonymous.</p>

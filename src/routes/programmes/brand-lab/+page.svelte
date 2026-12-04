@@ -65,7 +65,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			<svg class="w-10 h-10 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -90,12 +90,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Main photo -->
-	<section class="max-w-4xl mx-auto px-4 mb-16">
+	<section class="max-w-4xl mx-auto px-5 mb-16">
 		<img
 			src="/images/brand-lab-demo.webp"
 			alt="A Hustle Hive leader showing a group of children the 3D printer and heat presses under the Ideas Made Here sign"
@@ -105,7 +105,7 @@
 		/>
 	</section>
 
-	<div class="max-w-6xl mx-auto px-4 space-y-20">
+	<div class="max-w-6xl mx-auto px-5 space-y-20">
 		<!-- What happens -->
 		<section aria-labelledby="what-happens">
 			<h2 id="what-happens" class="text-2xl md:text-3xl font-bold text-white mb-6">What happened at Brand Lab</h2>

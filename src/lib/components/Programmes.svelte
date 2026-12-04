@@ -17,7 +17,7 @@
 		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
 	</div>
 
-	<div class="relative z-10 max-w-6xl mx-auto px-4">
+	<div class="relative z-10 max-w-6xl mx-auto px-5">
 		<!-- Section Header -->
 		<div class="text-center mb-12">
 			<h2 class="text-4xl md:text-5xl font-bold text-white mb-4">

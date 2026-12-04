@@ -36,8 +36,8 @@
 
 	<!-- Content -->
 	<!-- Left-aligned on phones (reads like an app), centred on bigger screens -->
-	<div class="relative z-10 text-left md:text-center px-4 max-w-4xl mx-auto">
-		<h1 class="text-[2.3rem] md:text-5xl font-bold text-white mb-5 md:mb-6 leading-[1.1] md:leading-tight">
+	<div class="relative z-10 text-left md:text-center px-5 max-w-4xl mx-auto">
+		<h1 class="text-[2.75rem] md:text-5xl font-bold text-white mb-5 md:mb-6 leading-[1.05] md:leading-tight">
 			<span class="block text-balance">{hero.headingLine1}</span>
 			<span class="block text-balance">{line2Start} <span class="text-brand-orange">{line2Last}</span></span>
 		</h1>
@@ -89,7 +89,7 @@
 		</div>
 
 		<!-- Quick route for schools straight to a referral, and a gentle nudge down the page -->
-		<p class="text-gray-300 text-sm sm:text-base">
+		<p class="text-gray-200 text-[0.9375rem] sm:text-base">
 			School or local authority?
 			<a href={contactHref('school-referral')} class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Make a referral <span aria-hidden="true">&rarr;</span></a>
 		</p>

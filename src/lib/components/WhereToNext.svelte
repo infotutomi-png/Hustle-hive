@@ -8,7 +8,7 @@
 </script>
 
 <section id="where-to-next" class="relative py-20 overflow-hidden scroll-mt-24 bg-gradient-to-b from-black via-stone-950 to-black">
-	<div class="relative z-10 max-w-6xl mx-auto px-4">
+	<div class="relative z-10 max-w-6xl mx-auto px-5">
 		<!-- Section Header -->
 		<h2 class="text-4xl md:text-5xl font-bold text-white text-center mb-12">
 			{section.heading}

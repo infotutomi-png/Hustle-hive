@@ -193,7 +193,7 @@
 		<div class="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40"></div>
 	</div>
 
-	<div class="relative z-10 max-w-4xl mx-auto px-4">
+	<div class="relative z-10 max-w-4xl mx-auto px-5">
 		<!-- Section Header -->
 		<div class="text-center mb-8">
 			<div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">

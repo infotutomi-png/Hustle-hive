@@ -9,7 +9,7 @@
 </script>
 
 <section aria-labelledby="reviews-heading" class="py-4 md:py-8 bg-black">
-	<div class="max-w-4xl mx-auto px-4">
+	<div class="max-w-4xl mx-auto px-5">
 		<div class="rounded-2xl bg-stone-900/70 border border-stone-700/60 p-5 md:p-7 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
 			<div class="flex items-center gap-4 md:flex-col md:items-start md:gap-2 flex-shrink-0">
 				<div class="flex items-center gap-3">
@@ -31,7 +31,7 @@
 
 			<figure class="flex-1 md:border-l md:border-stone-700/60 md:pl-8">
 				<blockquote class="text-gray-200 text-base md:text-lg leading-relaxed">"{r.quote}"</blockquote>
-				<figcaption class="text-gray-400 text-sm mt-2">{r.author}, on Google</figcaption>
+				<figcaption class="text-gray-300 text-sm mt-2">{r.author}, on Google</figcaption>
 			</figure>
 
 			<a

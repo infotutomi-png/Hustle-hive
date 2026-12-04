@@ -10,7 +10,7 @@
 </script>
 
 <nav aria-label={label} class={className}>
-	<ul class="flex md:flex-wrap gap-2 overflow-x-auto md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0 pb-1 [scrollbar-width:none]">
+	<ul class="flex md:flex-wrap gap-2 overflow-x-auto md:overflow-visible -mx-5 px-5 md:mx-0 md:px-0 pb-1 [scrollbar-width:none]">
 		{#each links as link}
 			<li class="flex-shrink-0">
 				<a

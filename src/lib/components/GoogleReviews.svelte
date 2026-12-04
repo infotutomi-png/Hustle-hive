@@ -43,7 +43,7 @@
 	aria-hidden={!hasReviews}
 	inert={!hasReviews}
 >
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<h2 id="reviews-heading" class="text-3xl md:text-4xl font-bold text-white text-center mb-3">What people say about us</h2>
 		<p class="text-gray-300 text-lg text-center mb-8">Reviews from families and young people on Google.</p>
 		<div bind:this={embed} data-review-widget={WIDGET_ID}></div>

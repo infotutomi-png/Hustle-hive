@@ -7,11 +7,11 @@
 </script>
 
 {#if photos.length}
-	<section aria-labelledby="hq-home" class="py-12 md:py-20 bg-gradient-to-b from-stone-950 to-black">
-		<div class="max-w-6xl mx-auto px-4">
-			<div class="mb-6 md:mb-8 md:text-center">
+	<section aria-labelledby="hq-home" class="py-6 md:py-20 bg-gradient-to-b from-stone-950 to-black">
+		<div class="max-w-6xl mx-auto px-5">
+			<div class="mb-5 md:mb-8 md:text-center">
 				<h2 id="hq-home" class="text-3xl md:text-4xl font-bold text-white border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{content.heading}</h2>
-				<p class="text-gray-300 mt-2 md:text-lg">{content.caption}</p>
+				<p class="text-gray-200 mt-2 md:text-lg">{content.caption}</p>
 			</div>
 
 			<ul class="grid grid-cols-3 gap-2.5 md:gap-5" aria-label={content.heading}>
@@ -28,7 +28,7 @@
 						/>
 						<div class="px-2.5 py-2 md:px-5 md:py-4">
 							<p class="text-white font-bold text-sm md:text-lg leading-tight">{photo.title}</p>
-							{#if photo.subtitle}<p class="text-gray-400 text-xs md:text-sm leading-snug mt-0.5">{photo.subtitle}</p>{/if}
+							{#if photo.subtitle}<p class="text-gray-300 text-[0.8rem] md:text-sm leading-snug mt-0.5">{photo.subtitle}</p>{/if}
 						</div>
 					</li>
 				{/each}

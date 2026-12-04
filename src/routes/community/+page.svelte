@@ -69,7 +69,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Community &amp; Youth</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{programmesContent.communityTitle}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">
@@ -102,12 +102,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Programme Cards Grid -->
-	<section id="programmes" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="programmes" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{programmesContent.title}</h2>
 		<p class="text-lg text-gray-300 mb-6">{programmesContent.subtitle}</p>
 		{#if types.length > 1}
@@ -244,7 +244,7 @@
 	</section>
 
 	<!-- Holiday clubs, workshops & courses -->
-	<section id="events" class="max-w-6xl mx-auto px-4 mb-12 scroll-mt-28">
+	<section id="events" class="max-w-6xl mx-auto px-5 mb-12 scroll-mt-28">
 		<div class="rounded-2xl bg-brand-orange/10 border border-brand-orange/40 p-6 md:p-10 flex flex-col lg:flex-row lg:items-center gap-6">
 			<div class="flex-1">
 				<h2 class="text-3xl font-bold text-white mb-3">Holiday clubs, workshops &amp; courses</h2>
@@ -258,7 +258,7 @@
 	</section>
 
 	<!-- Community contact -->
-	<section id="contact" class="max-w-6xl mx-auto px-4 scroll-mt-28">
+	<section id="contact" class="max-w-6xl mx-auto px-5 scroll-mt-28">
 		<div class="rounded-2xl bg-stone-900/60 border border-stone-700/50 p-6 md:p-10 flex flex-col lg:flex-row lg:items-center gap-6">
 			<div class="flex-1">
 				<h2 class="text-3xl font-bold text-white mb-3">Get in touch</h2>

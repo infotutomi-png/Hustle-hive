@@ -71,7 +71,7 @@
 		></div>
 	</div>
 
-	<div class="max-w-xl mx-auto px-4">
+	<div class="max-w-xl mx-auto px-5">
 		<!-- Header -->
 		<div class="text-center mb-10">
 			<a

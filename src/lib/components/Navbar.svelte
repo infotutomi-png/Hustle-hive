@@ -46,13 +46,13 @@
 <svelte:window onkeydown={onKeydown} />
 
 <nav class="fixed top-0 left-0 right-0 z-50">
-	<div class="mx-4 mt-4">
-		<div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl px-6 py-3">
+	<div class="mx-5 mt-4">
+		<div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3">
 			<div class="flex items-center justify-between max-w-7xl mx-auto">
 				<!-- Logo -->
-				<a href="/" class="flex items-center gap-2">
-					<img src="/images/hustlehive-logo-160.webp" alt="Hustle Hive" width="146" height="160" class="h-10 w-auto" />
-					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="h-6 w-auto" />
+				<a href="/" class="flex items-center gap-2.5">
+					<img src="/images/hustlehive-logo-160.webp" alt="Hustle Hive" width="146" height="160" class="h-12 w-auto" />
+					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="h-[1.85rem] w-auto" />
 				</a>
 
 				<!-- Navigation Links -->

@@ -22,7 +22,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="flex items-center gap-3 mb-4">
 			<svg class="w-10 h-10 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 19h20L12 2z" />
@@ -36,7 +36,7 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
@@ -46,7 +46,7 @@
 	</section>
 
 	<!-- Content -->
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="grid md:grid-cols-2 gap-12">
 			<!-- About -->
 			<div>

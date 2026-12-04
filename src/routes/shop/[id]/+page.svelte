@@ -12,7 +12,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	{#if product}
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<!-- Back Link -->
 			<a href="/shop" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +82,7 @@
 		</div>
 	{:else}
 		<!-- Product Not Found -->
-		<div class="max-w-6xl mx-auto px-4 text-center">
+		<div class="max-w-6xl mx-auto px-5 text-center">
 			<h1 class="text-3xl font-bold text-white mb-4">Product Not Found</h1>
 			<p class="text-gray-400 mb-8">Sorry, we couldn't find that product.</p>
 			<a href="/shop" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors">

@@ -1,32 +1,26 @@
 <script lang="ts">
 	// "Become a Hive Hero" box for the homepage: points businesses and individuals to sponsorship
-	// and the people who already support us.
+	// and the people who already support us. "Become a Hive Hero" is the small label; the headline says why.
 	import { SPONSORS_URL } from '$lib/links';
 	import { SUPPORTERS_URL } from '$lib/supporters';
 </script>
 
-<section aria-labelledby="hive-hero-home" class="py-6 md:py-10 bg-black">
-	<div class="max-w-4xl mx-auto px-4">
-		<div class="relative overflow-hidden rounded-2xl border border-brand-orange/50 bg-gradient-to-br from-brand-orange/20 via-stone-900 to-black p-6 md:p-10">
-			<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;" aria-hidden="true"></div>
-			<div class="relative flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-				<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" loading="lazy" class="w-16 sm:w-24 h-auto flex-shrink-0" />
-				<div class="flex-1">
-					<h2 id="hive-hero-home" class="text-3xl md:text-4xl font-bold text-white leading-tight">
-						Become a <span class="text-brand-orange">Hive Hero</span>
-					</h2>
-					<p class="text-white font-semibold mt-1 mb-3">Help us build brighter futures.</p>
-					<p class="text-gray-300 leading-relaxed">
-						By supporting Hustle Hive, businesses and individuals can lower the cost of our programmes, or pay for places for young people who would otherwise miss out.
-					</p>
-				</div>
-			</div>
-			<div class="relative grid sm:grid-cols-2 gap-3 mt-6">
-				<a href={SPONSORS_URL} class="inline-flex justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
-					Explore sponsorship <span aria-hidden="true">&rarr;</span>
+<section aria-labelledby="hive-hero-home" class="py-4 md:py-10 bg-black">
+	<div class="max-w-4xl mx-auto px-5">
+		<div class="rounded-2xl bg-stone-900 border border-stone-700/60 p-5 md:p-10">
+			<p class="text-brand-orange font-semibold uppercase tracking-wide text-sm mb-2">Become a Hive Hero</p>
+			<h2 id="hive-hero-home" class="text-[1.7rem] md:text-4xl font-bold text-white leading-tight text-balance mb-3">
+				Help us make learning accessible to everyone.
+			</h2>
+			<p class="text-gray-200 leading-relaxed mb-5 md:mb-7 max-w-2xl">
+				Your support can reduce the cost of our programmes and create opportunities for young people who might otherwise miss out.
+			</p>
+			<div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+				<a href={SPONSORS_URL} class="inline-flex justify-center items-center px-3 sm:px-6 py-3.5 bg-brand-orange hover:bg-brand-orange-dark text-black text-[0.9375rem] sm:text-base font-semibold rounded-lg transition-colors duration-200">
+					Explore sponsorship opportunities
 				</a>
-				<a href={SUPPORTERS_URL} class="inline-flex justify-center items-center gap-2 px-6 py-3 border border-brand-orange text-white hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200">
-					Meet our Hive Heroes
+				<a href={SUPPORTERS_URL} class="text-center text-brand-orange font-medium hover:underline">
+					Meet our Hive Heroes <span aria-hidden="true">&rarr;</span>
 				</a>
 			</div>
 		</div>

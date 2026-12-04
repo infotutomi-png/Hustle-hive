@@ -10,7 +10,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{shop.title}</h1>
 		<p class="text-lg md:text-xl text-gray-300">
 			{shop.subtitle}
@@ -18,12 +18,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Product Grid -->
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 			{#each products as product}
 				<a href="/shop/{product.id}" class="group rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 backdrop-blur-sm flex flex-col h-full hover:border-brand-orange/50 transition-colors duration-300">
@@ -61,7 +61,7 @@
 	</section>
 
 	<!-- Info Banner -->
-	<section class="max-w-6xl mx-auto px-4 mt-16">
+	<section class="max-w-6xl mx-auto px-5 mt-16">
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-8 text-center">
 			<svg class="w-12 h-12 text-brand-orange mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />

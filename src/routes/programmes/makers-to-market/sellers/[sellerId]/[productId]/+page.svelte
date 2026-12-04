@@ -18,7 +18,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	{#if seller && product}
 		<!-- Back Link -->
-		<section class="max-w-6xl mx-auto px-4 mb-8">
+		<section class="max-w-6xl mx-auto px-5 mb-8">
 			<a href="/programmes/makers-to-market/sellers/{seller.id}" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors duration-200">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
@@ -28,7 +28,7 @@
 		</section>
 
 		<!-- Product Detail -->
-		<section class="max-w-6xl mx-auto px-4">
+		<section class="max-w-6xl mx-auto px-5">
 			<div class="grid md:grid-cols-2 gap-8 md:gap-12">
 				<!-- Product Image -->
 				<div class="rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50">
@@ -104,7 +104,7 @@
 		</section>
 	{:else}
 		<!-- Not Found -->
-		<section class="max-w-6xl mx-auto px-4 text-center">
+		<section class="max-w-6xl mx-auto px-5 text-center">
 			<svg class="w-16 h-16 text-gray-600 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 			</svg>

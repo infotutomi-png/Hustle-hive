@@ -100,7 +100,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-14">
+	<section class="max-w-6xl mx-auto px-5 mb-14">
 		<div class="text-sm text-gray-400 mb-3">
 			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / ECO//FUTURE
 		</div>
@@ -138,9 +138,9 @@
 		</div>
 	</section>
 
-	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-4 -mt-4 mb-12 md:mb-14" />
+	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-5 -mt-4 mb-12 md:mb-14" />
 
-	<div class="max-w-6xl mx-auto px-4 space-y-14 md:space-y-20">
+	<div class="max-w-6xl mx-auto px-5 space-y-14 md:space-y-20">
 		<!-- Hive Unlocked funding -->
 		<section aria-labelledby="funding" class="max-w-3xl mx-auto">
 			<FundingTracker {funding} {sponsorHref} {interestHref} />
