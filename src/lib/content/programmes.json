@@ -11,6 +11,7 @@
       "icon": "pencil",
       "href": "/programmes/makers-to-market",
       "type": "weekly-course",
+      "audience": "adults",
       "subjects": [
         "business",
         "art",
@@ -31,6 +32,7 @@
       "icon": "sparkles",
       "href": "/programmes/brand-lab",
       "type": "holiday-club",
+      "audience": "young-people",
       "subjects": [
         "art",
         "business",
@@ -51,6 +53,7 @@
       "icon": "tools",
       "href": "/programmes/maker-days",
       "type": "home-education",
+      "audience": "home-education",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_60%]",
@@ -65,6 +68,7 @@
       "icon": "map",
       "href": "/programmes/rangers",
       "type": "weekly-course",
+      "audience": "young-people",
       "subjects": [
         "science",
         "geography"
@@ -83,6 +87,7 @@
       "icon": "rocket",
       "href": "/programmes/creatureverse",
       "type": "home-education",
+      "audience": "home-education",
       "subjects": [
         "art",
         "dt",
@@ -105,6 +110,7 @@
       "icon": "lightbulb",
       "href": "/programmes/eco-future",
       "type": "home-education",
+      "audience": "home-education",
       "subjects": [
         "science",
         "dt",
@@ -125,6 +131,7 @@
       "icon": "heart",
       "href": "/programmes/outdoor-resilience",
       "type": "day-workshop",
+      "audience": "young-people",
       "subjects": [
         "pshe",
         "pe"
@@ -143,6 +150,7 @@
       "icon": "tent",
       "href": "/programmes/outdoors-wellbeing",
       "type": "day-workshop",
+      "audience": "young-people",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_75%]",
@@ -157,6 +165,7 @@
       "icon": "lightbulb",
       "href": "/programmes/after-school",
       "type": "after-school",
+      "audience": "young-people",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "object-[center_30%]",
@@ -171,6 +180,7 @@
       "icon": "rocket",
       "href": "/programmes/entrepreneurship-hub",
       "type": "weekly-course",
+      "audience": "adults",
       "buttonLabel": "",
       "badge": "",
       "imagePosition": "",
