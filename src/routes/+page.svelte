@@ -5,11 +5,13 @@
 	import APHomeSection from '$lib/components/APHomeSection.svelte';
 	import AboutIntro from '$lib/components/AboutIntro.svelte';
 	import InsideTheHive from '$lib/components/InsideTheHive.svelte';
-	import GoogleReviews from '$lib/components/GoogleReviews.svelte';
+	import ReviewsBadge from '$lib/components/ReviewsBadge.svelte';
+	import HiveHeroCTA from '$lib/components/HiveHeroCTA.svelte';
 	import EmailSignup from '$lib/components/EmailSignup.svelte';
 	// Not on the homepage at the moment (components kept so they can come back):
 	// WhereToNext.svelte (replaced by the two pathway buttons in the hero),
-	// Programmes.svelte (the grid lives on /community) and MakersToMarket.svelte (gallery on its own page).
+	// Programmes.svelte (the grid lives on /community), MakersToMarket.svelte (gallery on its own page)
+	// and GoogleReviews.svelte (the full reviews widget, replaced by the short ReviewsBadge).
 	// Impact figures, testimonials and a News / Stories section can be added once there's content.
 </script>
 
@@ -21,9 +23,10 @@
 <main class="bg-black">
 	<Hero />
 	<HappeningSoon />
+	<ReviewsBadge />
 	<APHomeSection />
-	<GoogleReviews />
 	<InsideTheHive />
+	<HiveHeroCTA />
 	<AboutIntro />
 	<EmailSignup />
 </main>

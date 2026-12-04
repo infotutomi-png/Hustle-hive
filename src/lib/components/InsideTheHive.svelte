@@ -1,46 +1,44 @@
 <script lang="ts">
-	// "Inside Hustle HQ" photo strip for the homepage.
-	// Add photos in src/lib/content/inside-the-hive.json (or in the CMS) — the strip grows to fit.
-	// Only the first four photos are shown (one row on desktop, 2 × 2 on phones) to keep the homepage short.
+	// "Inside Hustle HQ" for the homepage: three labelled photos of the kit.
+	// Edit in src/lib/content/inside-the-hive.json (or the CMS). The first three photos with a label are shown.
 	import content from '$lib/content/inside-the-hive.json';
 
-	const photos = content.photos.slice(0, 4);
+	const photos = content.photos.filter((p) => p.title?.trim()).slice(0, 3);
 </script>
 
 {#if photos.length}
-	<section class="py-16 md:py-20 bg-gradient-to-b from-stone-950 to-black">
+	<section aria-labelledby="hq-home" class="py-12 md:py-20 bg-gradient-to-b from-stone-950 to-black">
 		<div class="max-w-6xl mx-auto px-4">
-			<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8">{content.heading}</h2>
-		</div>
+			<div class="mb-6 md:mb-8 md:text-center">
+				<h2 id="hq-home" class="text-3xl md:text-4xl font-bold text-white border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{content.heading}</h2>
+				<p class="text-gray-300 mt-2 md:text-lg">{content.caption}</p>
+			</div>
 
-		<!-- 2 across on phones, 4 on larger screens -->
-		<ul class="grid grid-cols-2 md:grid-cols-4 gap-3 px-4 max-w-6xl mx-auto" aria-label={content.heading}>
-			{#each photos as photo}
-				<li>
-					<img
-						src={photo.image}
-						alt={photo.alt}
-						loading="lazy"
-						decoding="async"
-						width="400"
-						height="400"
-						class="w-full aspect-square object-cover rounded-xl border border-stone-700/50"
-					/>
-				</li>
-			{/each}
-		</ul>
+			<ul class="grid grid-cols-3 gap-2.5 md:gap-5" aria-label={content.heading}>
+				{#each photos as photo}
+					<li class="rounded-xl md:rounded-2xl overflow-hidden bg-stone-900/70 border border-stone-700/60 flex flex-col">
+						<img
+							src={photo.image}
+							alt={photo.alt}
+							loading="lazy"
+							decoding="async"
+							width="400"
+							height="400"
+							class="w-full aspect-square object-cover"
+						/>
+						<div class="px-2.5 py-2 md:px-5 md:py-4">
+							<p class="text-white font-bold text-sm md:text-lg leading-tight">{photo.title}</p>
+							{#if photo.subtitle}<p class="text-gray-400 text-xs md:text-sm leading-snug mt-0.5">{photo.subtitle}</p>{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
 
-		<div class="max-w-6xl mx-auto px-4 mt-8 text-center">
-			<p class="text-gray-300 text-lg mb-5">{content.caption}</p>
-			<a
-				href={content.buttonHref}
-				class="inline-flex items-center gap-2 px-6 py-3 bg-stone-700/60 hover:bg-stone-600/60 text-white font-medium rounded-lg transition-colors duration-200 border border-stone-600/50"
-			>
-				{content.buttonLabel}
-				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-				</svg>
-			</a>
+			<p class="mt-6 md:mt-8 md:text-center">
+				<a href={content.buttonHref} class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
+					{content.buttonLabel} <span aria-hidden="true">&rarr;</span>
+				</a>
+			</p>
 		</div>
 	</section>
 {/if}

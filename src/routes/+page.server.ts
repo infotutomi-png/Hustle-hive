@@ -16,10 +16,8 @@ export const actions: Actions = {
 		const email = data.get('email')?.toString().trim() ?? '';
 		const consent = data.get('consent') === 'yes';
 
+		// First name is optional (the homepage form only asks for an email address)
 		const errors: Record<string, string> = {};
-		if (!firstName || firstName.length < 2) {
-			errors.firstName = 'Please enter your first name';
-		}
 		if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 			errors.email = 'Please enter a valid email address';
 		}
@@ -42,13 +40,13 @@ export const actions: Actions = {
 		// Record when and what they agreed to, as proof of consent
 		const consentedAt = new Date().toISOString();
 		const consentText =
-			"I'm happy to receive emails from Hustle Hive about holiday clubs and workshops. I can unsubscribe at any time.";
+			"I'm happy to receive emails from Hustle Hive about new holiday clubs, workshops and courses. I can unsubscribe at any time.";
 
 		const result = await sendEmail(apiToken, {
-			subject: `Holiday club mailing list - ${firstName}`,
+			subject: `Mailing list sign-up - ${firstName || email}`,
 			replyTo: email,
 			htmlBody: `
-				<h2>Holiday club mailing list sign-up</h2>
+				<h2>Mailing list sign-up</h2>
 				<table style="border-collapse: collapse; width: 100%;">
 					<tr>
 						<td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">First name</td>
@@ -68,7 +66,7 @@ export const actions: Actions = {
 					</tr>
 				</table>
 			`,
-			textBody: `Holiday club mailing list sign-up\n\nFirst name: ${firstName}\nEmail: ${email}\nConsent: Ticked: "${consentText}"\nSigned up: ${consentedAt}`
+			textBody: `Mailing list sign-up\n\nFirst name: ${firstName}\nEmail: ${email}\nConsent: Ticked: "${consentText}"\nSigned up: ${consentedAt}`
 		});
 
 		if (!result.success) {

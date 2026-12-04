@@ -126,6 +126,13 @@ collections:
                 summary: "Image"
                 fields:
                   - { label: "Image", name: image, widget: image }
+          - label: "Google reviews panel"
+            name: reviews
+            widget: object
+            hint: "One short, real Google review shown on the homepage, with a link to all reviews"
+            fields:
+              - { label: "Review (copy it exactly, shortened if needed)", name: quote, widget: text }
+              - { label: "Reviewer (first name and initial)", name: author, widget: string }
 
   # ---------------------------------------------------------------------------
   # HAPPENING SOON (homepage cards for holiday clubs, events, applications)
@@ -175,16 +182,19 @@ collections:
         file: "src/lib/content/inside-the-hive.json"
         fields:
           - { label: "Heading", name: heading, widget: string }
-          - { label: "Line under the photos", name: caption, widget: string }
+          - { label: "Line under the heading", name: caption, widget: string }
           - { label: "Button label", name: buttonLabel, widget: string }
           - { label: "Button link", name: buttonHref, widget: string }
           - label: "Photos"
             name: photos
             widget: list
-            summary: "{{fields.alt}}"
+            summary: "{{fields.title}} {{fields.alt}}"
+            hint: "The homepage shows the first three photos that have a label"
             fields:
               - { label: "Photo (square works best)", name: image, widget: image }
               - { label: "Photo description (for screen readers)", name: alt, widget: string }
+              - { label: "Label (shown on the homepage)", name: title, widget: string, required: false, hint: "e.g. 3D printing" }
+              - { label: "Small line under the label", name: subtitle, widget: string, required: false, hint: "e.g. Bambu Lab multi-colour printer" }
 
   # ---------------------------------------------------------------------------
   # ABOUT PAGE
