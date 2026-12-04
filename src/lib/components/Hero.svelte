@@ -71,12 +71,16 @@
 						{/if}
 					</span>
 					<!-- On phones the arrow sits beside the title (keeps the cards short); bigger screens get an "Explore" line -->
-					<span class="flex items-center justify-between gap-2 h-full sm:h-auto">
+					<span class="flex items-center justify-between gap-2">
 						<span class="text-[1.05rem] sm:text-2xl md:text-[1.7rem] leading-tight font-bold {i === 0 ? 'text-black sm:text-white' : 'text-white'} sm:group-hover:text-brand-orange transition-colors duration-200">{pathway.title}</span>
 						<svg class="sm:hidden w-5 h-5 {i === 0 ? 'text-black' : 'text-brand-orange'} flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
 						</svg>
 					</span>
+					<!-- Phones: who it's for, under the title (bigger screens show it above, with the icon) -->
+					{#if pathway.audience}
+						<span class="sm:hidden mt-1 text-[0.8125rem] leading-snug font-medium {i === 0 ? 'text-black/80' : 'text-gray-300'}">{pathway.audience}</span>
+					{/if}
 					<span class="hidden sm:block text-gray-300 text-[0.95rem] md:text-base leading-relaxed mt-1.5 sm:mt-2 sm:mb-4">{pathway.text}</span>
 					<span class="hidden sm:inline-flex mt-auto items-center gap-2 text-brand-orange font-semibold" aria-hidden="true">
 						Explore
