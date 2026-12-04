@@ -1,5 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
+import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
 import type { Actions } from './$types';
 
 import { CONTACT_SUBJECTS } from '$lib/links';
@@ -58,10 +59,14 @@ export const actions: Actions = {
 		}
 
 		const subjectLabel = SUBJECT_LABELS[subject] ?? subject;
+		const source = enquirySourceDetails(readEnquirySource(data), 'the contact page');
 
 		const result = await sendEmail(apiToken, {
 			subject: `Contact Form: ${subjectLabel} - from ${name}`,
 			replyTo: email,
+			// Postmark counts emails by tag, so each kind of enquiry can be counted
+			tag: `contact-${subject}`,
+			metadata: { subject, ...source.metadata },
 			htmlBody: `
 				<h2>New Contact Form Submission</h2>
 				<table style="border-collapse: collapse; width: 100%;">
@@ -81,9 +86,10 @@ export const actions: Actions = {
 						<td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Message</td>
 						<td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(message).replace(/\n/g, '<br>')}</td>
 					</tr>
+					${source.html}
 				</table>
 			`,
-			textBody: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nSubject: ${subjectLabel}\nMessage:\n${message}`
+			textBody: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nSubject: ${subjectLabel}\nMessage:\n${message}${source.text}`
 		});
 
 		if (!result.success) {

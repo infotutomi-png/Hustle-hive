@@ -3,6 +3,7 @@
 	// (handled by the "subscribe" action in routes/+page.server.ts, which must use the same consent wording).
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
+	import { addEnquirySource } from '$lib/tracking';
 
 	let isSubmitting = $state(false);
 
@@ -42,7 +43,8 @@
 				<form
 					method="POST"
 					action="/?/subscribe"
-					use:enhance={() => {
+					use:enhance={({ formData }) => {
+						addEnquirySource(formData);
 						isSubmitting = true;
 						return async ({ update }) => {
 							isSubmitting = false;

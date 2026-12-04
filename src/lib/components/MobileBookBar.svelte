@@ -39,6 +39,7 @@
 
 {#if visible}
 	<div
+		data-track="sticky-bar"
 		transition:fly={{ y: 80, duration: 250, easing: cubicOut }}
 		class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-black/85 backdrop-blur-md border-t border-stone-700/60 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
 	>

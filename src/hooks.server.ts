@@ -20,9 +20,9 @@ const SECURITY_HEADERS: Record<string, string> = {
 export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname.replace(/\/+$/, '') || '/';
 
-	// The Events page now lives on the bookings site.
+	// The Events page now lives on the bookings site (tagged so its analytics shows old links still in use).
 	if (path === '/upcoming-events') {
-		redirect(308, BOOKINGS_URL);
+		redirect(308, `${BOOKINGS_URL}/?utm_source=hustlehive.co.uk&utm_medium=redirect&utm_campaign=%2Fupcoming-events`);
 	}
 
 	// The programmes list is now part of Community & Youth (individual programme pages stay put).
