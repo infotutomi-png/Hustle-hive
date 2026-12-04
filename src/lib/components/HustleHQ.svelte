@@ -26,7 +26,7 @@
 	{/if}
 
 	<!-- Phones: a swipeable row (the next card peeks in). Wider screens: 2 × 2 grid. -->
-	<ul class="flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none]" aria-label="Kit at Hustle HQ">
+	<ul class="flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none]" aria-label="Kit at Hustle HQ">
 		{#each hq.cards as card}
 			<li class="snap-start flex-shrink-0 w-[82%] sm:w-[60%] md:w-auto">
 			<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl overflow-hidden flex flex-col h-full">

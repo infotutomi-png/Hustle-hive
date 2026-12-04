@@ -15,8 +15,8 @@
 	} | null);
 </script>
 
-<section id="mailing-list" class="py-8 md:py-16 bg-black scroll-mt-24">
-	<div class="max-w-3xl mx-auto px-4">
+<section id="mailing-list" class="pt-6 pb-8 md:py-16 bg-black scroll-mt-24">
+	<div class="max-w-3xl mx-auto px-5">
 		<div class="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-5 md:p-10">
 			{#if form?.subscribed}
 				<div class="text-center py-4" role="status">
@@ -112,7 +112,7 @@
 						</div>
 					{/if}
 
-					<p class="text-gray-400 text-sm">
+					<p class="text-gray-300 text-sm">
 						We'll only use your email address for this. See our
 						<a href="/privacy" class="text-brand-orange hover:underline">Privacy Policy</a>.
 					</p>

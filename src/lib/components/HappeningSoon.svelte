@@ -2,8 +2,10 @@
 	// "Happening soon" section for the homepage.
 	// Edit the cards in src/lib/content/happening-soon.json (or in the CMS).
 	// Cards hide automatically after their end date; the section hides when none are left.
-	// Phones: a 2 × 2 grid of short cards (title, the tagline and a button), so every card shows without swiping.
+	// Phones: a 2 × 2 grid of short cards (title, the tagline and a link), so every card shows without swiping.
 	// Bigger screens: one row with a short description and two details.
+	// The whole card is tappable (the link stretches over it). It's a text link rather than an orange
+	// button so the page's main buttons stand out.
 	import content from '$lib/content/happening-soon.json';
 	import { activeCards } from '$lib/happening-soon';
 	import { isExternal } from '$lib/links';
@@ -23,26 +25,26 @@
 </script>
 
 {#if cards.length}
-<section id="happening-soon" class="relative pt-8 pb-14 md:pt-12 md:pb-16 overflow-hidden scroll-mt-24">
+<section id="happening-soon" class="relative pt-8 pb-10 md:pt-12 md:pb-16 overflow-hidden scroll-mt-24">
 	<div class="absolute inset-0 bg-gradient-to-b from-black via-stone-950 to-black">
 		<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;"></div>
 		<div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black to-transparent"></div>
 		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
 	</div>
 
-	<div class="relative z-10 max-w-6xl mx-auto px-4">
+	<div class="relative z-10 max-w-6xl mx-auto px-5">
 		<div class="mb-6 md:mb-10 md:text-center">
 			<h2 class="text-3xl md:text-5xl font-bold text-white border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">
 				{content.heading}
 			</h2>
-			<p class="text-gray-300 mt-2 md:mt-3 md:text-lg">Upcoming programmes, workshops and opportunities at Hustle Hive.</p>
+			<p class="text-gray-200 mt-2 md:mt-3 md:text-lg">Upcoming programmes, workshops and opportunities at Hustle Hive.</p>
 		</div>
 
 		<ul class="grid gap-3 md:gap-4 lg:gap-5 {gridClass}" aria-label={content.heading}>
 			{#each cards as card}
 				{@const external = isExternal(card.buttonHref)}
 				<li>
-					<article class="rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 flex flex-col h-full hover:border-brand-orange/50 transition-colors duration-200">
+					<article class="group relative rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 flex flex-col h-full hover:border-brand-orange/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-orange transition-colors duration-200">
 						<!-- Image (branded placeholder until one is set) -->
 						<div class="relative h-28 sm:h-36 md:h-44 overflow-hidden bg-stone-900">
 							{#if card.image}
@@ -58,13 +60,13 @@
 							</span>
 						</div>
 
-						<div class="p-3 sm:p-4 md:p-5 bg-gradient-to-b from-stone-800/80 to-stone-900/90 flex-1 flex flex-col">
-							<h3 class="text-[1.05rem] sm:text-lg md:text-xl font-bold md:uppercase md:tracking-wide text-white md:text-brand-orange mb-1.5 md:mb-2 leading-tight">
+						<div class="p-3.5 sm:p-4 md:p-5 bg-gradient-to-b from-stone-800/80 to-stone-900/90 flex-1 flex flex-col">
+							<h3 class="text-[1.1rem] sm:text-lg md:text-xl font-bold md:uppercase md:tracking-wide text-white md:text-brand-orange mb-1.5 md:mb-2 leading-tight">
 								{card.title}
 							</h3>
 
 							<!-- Phones: the tagline as one short line -->
-							<p class="md:hidden flex items-start gap-1.5 text-gray-300 text-sm leading-snug mb-3">
+							<p class="md:hidden flex items-start gap-1.5 text-gray-100 text-[0.9375rem] leading-snug mb-3">
 								<svg class="w-4 h-4 mt-0.5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
 								</svg>
@@ -89,18 +91,16 @@
 								href={card.buttonHref}
 								target={external ? '_blank' : undefined}
 								rel={external ? 'noopener noreferrer' : undefined}
-								class="mt-auto inline-flex items-center justify-center gap-1.5 md:gap-2 px-2 md:px-5 py-2 md:py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-black text-sm md:text-base font-semibold rounded-lg transition-colors duration-200 w-full"
+								class="mt-auto inline-flex items-center gap-1.5 text-brand-orange text-[0.9375rem] md:text-base font-semibold underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
 							>
 								{card.buttonLabel}
-								<span class="sr-only">: {card.title}</span>
+								<span class="sr-only">: {card.title}{external ? ' (opens in a new tab)' : ''}</span>
 								{#if external}
 									<svg class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
 									</svg>
 								{:else}
-									<svg class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-									</svg>
+									<span aria-hidden="true">&rarr;</span>
 								{/if}
 							</a>
 						</div>

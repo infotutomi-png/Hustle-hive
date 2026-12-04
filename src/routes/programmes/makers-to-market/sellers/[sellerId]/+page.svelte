@@ -17,7 +17,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	{#if seller}
 		<!-- Back Link -->
-		<section class="max-w-6xl mx-auto px-4 mb-8">
+		<section class="max-w-6xl mx-auto px-5 mb-8">
 			<a href="/programmes/makers-to-market/sellers" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors duration-200">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
@@ -27,7 +27,7 @@
 		</section>
 
 		<!-- Seller Profile -->
-		<section class="max-w-6xl mx-auto px-4 mb-12">
+		<section class="max-w-6xl mx-auto px-5 mb-12">
 			<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
 				<div class="flex flex-col md:flex-row gap-6 items-start">
 					<!-- Seller Image -->
@@ -59,12 +59,12 @@
 		</section>
 
 		<!-- Divider -->
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<div class="border-t border-stone-700/50 mb-12"></div>
 		</div>
 
 		<!-- Products Header -->
-		<section class="max-w-6xl mx-auto px-4 mb-8">
+		<section class="max-w-6xl mx-auto px-5 mb-8">
 			<h2 class="text-2xl md:text-3xl font-bold text-white">
 				Products by {seller.name}
 			</h2>
@@ -74,7 +74,7 @@
 		</section>
 
 		<!-- Product Grid -->
-		<section class="max-w-6xl mx-auto px-4">
+		<section class="max-w-6xl mx-auto px-5">
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				{#each seller.products as product}
 					<a href="/programmes/makers-to-market/sellers/{seller.id}/{product.id}" class="group rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 backdrop-blur-sm flex flex-col h-full hover:border-brand-orange/50 transition-colors duration-300">
@@ -112,7 +112,7 @@
 		</section>
 
 		<!-- Info Banner -->
-		<section class="max-w-6xl mx-auto px-4 mt-16">
+		<section class="max-w-6xl mx-auto px-5 mt-16">
 			<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-8 text-center">
 				<svg class="w-12 h-12 text-brand-orange mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -125,7 +125,7 @@
 		</section>
 	{:else}
 		<!-- Not Found -->
-		<section class="max-w-6xl mx-auto px-4 text-center">
+		<section class="max-w-6xl mx-auto px-5 text-center">
 			<svg class="w-16 h-16 text-gray-600 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 			</svg>

@@ -12,8 +12,8 @@
 	];
 </script>
 
-<section aria-labelledby="about-home" class="py-12 md:py-20 bg-gradient-to-b from-black to-stone-950">
-	<div class="max-w-4xl mx-auto px-4">
+<section aria-labelledby="about-home" class="pt-8 pb-6 md:py-20 bg-gradient-to-b from-black to-stone-950">
+	<div class="max-w-4xl mx-auto px-5">
 		<div class="md:text-center">
 			<h2 id="about-home" class="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-5 border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{about.heading}</h2>
 			<p class="text-gray-300 md:text-lg leading-relaxed">
@@ -32,7 +32,7 @@
 			{/each}
 		</ul>
 
-		<p class="mt-8 md:text-center">
+		<p class="mt-7 md:mt-8 md:text-center">
 			<a href={about.buttonHref} class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
 				{about.buttonLabel} <span aria-hidden="true">&rarr;</span>
 			</a>

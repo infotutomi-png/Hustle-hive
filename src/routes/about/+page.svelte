@@ -70,11 +70,11 @@
 	</section>
 
 	<!-- On this page -->
-	<JumpTo links={sections} label="About sections" class="max-w-4xl mx-auto px-4 pt-8 md:pt-10 md:[&_ul]:justify-center" />
+	<JumpTo links={sections} label="About sections" class="max-w-4xl mx-auto px-5 pt-8 md:pt-10 md:[&_ul]:justify-center" />
 
 	<!-- Mission Statement Section -->
 	<section id="story" class="py-14 md:py-20 bg-gradient-to-b from-black via-stone-950 to-black scroll-mt-24">
-		<div class="max-w-4xl mx-auto px-4">
+		<div class="max-w-4xl mx-auto px-5">
 			<!-- Mission Statement -->
 			<div class="text-center mb-12 md:mb-16">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{about.missionTitle}</h2>

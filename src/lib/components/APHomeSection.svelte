@@ -17,8 +17,8 @@
 	];
 </script>
 
-<section id="alternative-provision" aria-labelledby="ap-home" class="py-12 md:py-24 bg-stone-950 border-y border-stone-800 scroll-mt-24">
-	<div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+<section id="alternative-provision" aria-labelledby="ap-home" class="pt-10 pb-8 md:py-24 bg-stone-950 border-y border-stone-800 scroll-mt-24">
+	<div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
 		<div>
 			<p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-3">For schools &amp; local authorities</p>
 			<h2 id="ap-home" class="text-3xl md:text-4xl font-bold text-white mb-4 border-l-4 border-brand-orange pl-3 lg:border-0 lg:pl-0">Alternative Provision in Darlington</h2>
@@ -31,6 +31,17 @@
 					<li class="px-4 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/40 text-white text-sm font-semibold">{fact}</li>
 				{/each}
 			</ul>
+
+			<!-- Phones and tablets: the photo sits between the facts and the checklist to break up the text
+			     (big screens show it beside the text instead) -->
+			<img
+				src="/images/ap/hiking.webp"
+				alt="A group of students hiking beside a lake with backpacks"
+				width="1000"
+				height="750"
+				loading="lazy"
+				class="lg:hidden w-full aspect-[16/9] object-cover rounded-2xl border border-stone-700/50 mb-6 md:mb-8"
+			/>
 
 			<!-- Phones show just the headline of each point -->
 			<ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">

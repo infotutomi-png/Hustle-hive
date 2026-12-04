@@ -13,13 +13,13 @@
 />
 
 <main class="bg-black min-h-screen pt-32 pb-20">
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / <a href="/about" class="hover:text-brand-orange">About</a> / Safeguarding &amp; policies</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{sg.heading}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl">{sg.intro}</p>
 	</section>
 
-	<section id="safeguarding" class="max-w-6xl mx-auto px-4 mb-16 scroll-mt-28 grid lg:grid-cols-[1.4fr_1fr] gap-6">
+	<section id="safeguarding" class="max-w-6xl mx-auto px-5 mb-16 scroll-mt-28 grid lg:grid-cols-[1.4fr_1fr] gap-6">
 		<div class="rounded-2xl bg-stone-900/50 border border-brand-orange/40 p-6 md:p-8">
 			<h2 class="text-2xl md:text-3xl font-bold text-white mb-2">{sg.leadHeading}</h2>
 			<p class="text-gray-300 mb-6">Designated Safeguarding Lead: <strong class="text-white">{sg.dsl}</strong></p>
@@ -32,7 +32,7 @@
 	</section>
 
 	<!-- Online safety (text only: no classroom.cloud logo until NetSupport gives permission) -->
-	<section id="online-safety" class="max-w-6xl mx-auto px-4 mb-16 scroll-mt-28">
+	<section id="online-safety" class="max-w-6xl mx-auto px-5 mb-16 scroll-mt-28">
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
 			<h2 class="text-2xl md:text-3xl font-bold text-white mb-4">{sg.onlineHeading}</h2>
 			<div class="max-w-3xl">
@@ -45,7 +45,7 @@
 		</div>
 	</section>
 
-	<section id="policies" class="max-w-6xl mx-auto px-4 scroll-mt-28">
+	<section id="policies" class="max-w-6xl mx-auto px-5 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{sg.policiesHeading}</h2>
 		<p class="text-gray-300 text-lg mb-8">{sg.policiesIntro}</p>
 		<div id="privacy" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 scroll-mt-28">

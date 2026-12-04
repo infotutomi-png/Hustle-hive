@@ -69,7 +69,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Applications Open Banner -->
-	<section class="max-w-6xl mx-auto px-4 mb-10">
+	<section class="max-w-6xl mx-auto px-5 mb-10">
 		<div class="bg-brand-orange/10 border border-brand-orange/40 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
 			<div class="flex items-center gap-3 flex-1">
 				<span class="relative flex h-3 w-3 flex-shrink-0" aria-hidden="true">
@@ -83,7 +83,7 @@
 	</section>
 
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			{@render icon('pencil', 'w-10 h-10 text-brand-orange flex-shrink-0')}
@@ -106,12 +106,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Hero Image -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="rounded-2xl overflow-hidden">
 			<img
 				src="/images/makers-workshop.webp"
@@ -123,7 +123,7 @@
 		</div>
 	</section>
 
-	<div class="max-w-6xl mx-auto px-4 space-y-16">
+	<div class="max-w-6xl mx-auto px-5 space-y-16">
 		<!-- Free -->
 		<section aria-labelledby="free">
 			<h2 id="free" class="text-2xl md:text-3xl font-bold text-white mb-6">Completely free to take part</h2>
@@ -213,14 +213,14 @@
 	</div>
 
 	<!-- Gallery -->
-	<section class="max-w-4xl mx-auto px-4 mt-20">
+	<section class="max-w-4xl mx-auto px-5 mt-20">
 		<h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-8">Makers to Market in pictures</h2>
 		<ImageCarousel images={gallery} alt="Makers to Market" />
 	</section>
 
 	<!-- Meet Our Makers Section (hidden until the sellers pages show real makers; see $lib/features) -->
 	{#if SHOW_SELLERS}
-	<section class="max-w-6xl mx-auto px-4 mt-16">
+	<section class="max-w-6xl mx-auto px-5 mt-16">
 		<div class="rounded-2xl bg-gradient-to-br from-stone-800/80 to-stone-900/90 border border-stone-700/50 p-8 md:p-10">
 			<div class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
 				<div class="flex-1 text-center md:text-left">

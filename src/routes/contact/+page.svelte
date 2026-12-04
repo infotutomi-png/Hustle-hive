@@ -36,7 +36,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Hero Section -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
 		<p class="text-lg md:text-xl text-gray-300">
 			We'd love to hear from you
@@ -44,7 +44,7 @@
 	</section>
 
 	<!-- Which team? -->
-	<section aria-label="Contacts by area" class="max-w-6xl mx-auto px-4 mb-12 grid md:grid-cols-2 gap-4">
+	<section aria-label="Contacts by area" class="max-w-6xl mx-auto px-5 mb-12 grid md:grid-cols-2 gap-4">
 		<!-- Both cards jump down to the form on this page with the right subject chosen (they used to link away, which sent people round in a loop) -->
 		<a href={contactHref('general')} class="group rounded-2xl bg-stone-900/50 border border-stone-700/50 hover:border-brand-orange p-6 transition-colors duration-200">
 			<h2 class="text-xl font-bold text-white group-hover:text-brand-orange mb-1">Community &amp; Youth</h2>
@@ -59,12 +59,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Contact Section -->
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="grid md:grid-cols-2 gap-12">
 				<!-- Contact Info -->
 				<div>
@@ -279,7 +279,7 @@
 	</section>
 
 	<!-- Find Us -->
-	<section class="max-w-6xl mx-auto px-4 mt-16" aria-labelledby="find-us-heading">
+	<section class="max-w-6xl mx-auto px-5 mt-16" aria-labelledby="find-us-heading">
 		<div class="border-t border-stone-700/50 pt-12">
 			<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
 				<div>

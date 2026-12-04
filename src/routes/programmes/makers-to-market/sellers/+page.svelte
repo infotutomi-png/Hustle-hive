@@ -9,7 +9,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="flex items-center gap-3 mb-4">
 			<svg class="w-10 h-10 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -22,12 +22,12 @@
 	</section>
 
 	<!-- Divider -->
-	<div class="max-w-6xl mx-auto px-4">
+	<div class="max-w-6xl mx-auto px-5">
 		<div class="border-t border-stone-700/50 mb-12"></div>
 	</div>
 
 	<!-- Sellers Grid -->
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 			{#each sellers as seller}
 				<a href="/programmes/makers-to-market/sellers/{seller.id}" class="group rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 backdrop-blur-sm flex flex-col h-full hover:border-brand-orange/50 transition-colors duration-300">
@@ -73,7 +73,7 @@
 	</section>
 
 	<!-- Back Link -->
-	<section class="max-w-6xl mx-auto px-4 mt-12">
+	<section class="max-w-6xl mx-auto px-5 mt-12">
 		<a href="/programmes/makers-to-market" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors duration-200">
 			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />

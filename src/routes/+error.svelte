@@ -19,7 +19,7 @@
 </svelte:head>
 
 <main class="bg-black min-h-screen pt-36 pb-20">
-	<section class="max-w-3xl mx-auto px-4 text-center">
+	<section class="max-w-3xl mx-auto px-5 text-center">
 		<img src="/images/hustlehive-logo-160.webp" alt="" width="73" height="80" class="h-20 w-auto mx-auto mb-6 opacity-80" />
 		<p class="text-brand-orange font-semibold mb-2">{page.status}</p>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">

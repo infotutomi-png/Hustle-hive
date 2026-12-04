@@ -7,7 +7,7 @@
 </script>
 
 {#if rows.length}
-	<section aria-labelledby="hive-unlocked" class="max-w-6xl mx-auto px-4 mb-16">
+	<section aria-labelledby="hive-unlocked" class="max-w-6xl mx-auto px-5 mb-16">
 		<h2 id="hive-unlocked" class="text-2xl md:text-3xl font-bold text-white mb-2">Hive Unlocked: community funding</h2>
 		<p class="text-gray-300 text-lg mb-6 max-w-3xl">
 			Every pound sponsors give lowers the price for every learner in the cohort, and when a cohort is fully funded it's free for families. For schools' programmes, sponsorship pays for free places.

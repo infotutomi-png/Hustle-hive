@@ -33,7 +33,7 @@
 	<APNav />
 
 	<!-- Hero -->
-	<section class="max-w-6xl mx-auto px-4 mb-12 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+	<section class="max-w-6xl mx-auto px-5 mb-12 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
 		<div>
 			<p class="text-brand-orange font-semibold uppercase tracking-wide text-sm mb-3">Alternative Provision</p>
 			<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{o.heading}</h1>
@@ -51,10 +51,10 @@
 		</div>
 	</section>
 
-	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-4 mb-8" />
+	<JumpTo links={jumpLinks} class="max-w-6xl mx-auto px-5 mb-8" />
 
 	<!-- At a glance -->
-	<section aria-label="At a glance" class="max-w-6xl mx-auto px-4 mb-20">
+	<section aria-label="At a glance" class="max-w-6xl mx-auto px-5 mb-20">
 		<div class="rounded-2xl bg-stone-900/60 border border-stone-700/50 p-6 md:p-8 grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-10 items-center">
 			<div>
 				<div class="text-5xl font-bold text-brand-orange">{o.price}</div>
@@ -83,7 +83,7 @@
 	</section>
 
 	<!-- Why choose us -->
-	<section id="why" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28 grid md:grid-cols-2 gap-10 items-center">
+	<section id="why" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28 grid md:grid-cols-2 gap-10 items-center">
 		<div>
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.why.heading}</h2>
 			{#each o.why.paragraphs as p}<p class="text-gray-300 text-lg leading-relaxed mb-4">{p}</p>{/each}
@@ -93,7 +93,7 @@
 
 	<!-- Who we work with -->
 	<section id="who" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.who.heading}</h2>
 			<p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-3xl">{o.who.intro}</p>
 			<div class="grid lg:grid-cols-[1.2fr_1fr] gap-8">
@@ -108,7 +108,7 @@
 	</section>
 
 	<!-- Our offer -->
-	<section id="services" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28 grid md:grid-cols-2 gap-10 items-center">
+	<section id="services" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28 grid md:grid-cols-2 gap-10 items-center">
 		<img width="1200" height="900" src={o.offer.image} alt={o.offer.imageAlt} loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl border border-stone-700/50 md:order-1" />
 		<div class="md:order-2">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.offer.heading}</h2>
@@ -119,7 +119,7 @@
 
 	<!-- Experience & Engagement Days -->
 	<section id="days" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+		<div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center">
 			<div>
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.days.heading}</h2>
 				<p class="text-gray-300 text-lg leading-relaxed mb-6">{o.days.intro}</p>
@@ -139,7 +139,7 @@
 	</section>
 
 	<!-- Schools call to action -->
-	<section id="schools-cta" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="schools-cta" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<div class="rounded-2xl bg-brand-orange/10 border border-brand-orange/40 p-6 md:p-10 flex flex-col lg:flex-row lg:items-center gap-6">
 			<div class="flex-1">
 				<h2 class="text-3xl font-bold text-white mb-3">{o.schoolsCta.heading}</h2>
@@ -156,7 +156,7 @@
 	</section>
 
 	<!-- Gallery -->
-	<section id="gallery" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="gallery" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Gallery</h2>
 		<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
 			{#each o.gallery as img, i}
@@ -167,7 +167,7 @@
 	</section>
 
 	<!-- AP contact -->
-	<section id="contact" class="max-w-6xl mx-auto px-4 scroll-mt-28">
+	<section id="contact" class="max-w-6xl mx-auto px-5 scroll-mt-28">
 		<div class="rounded-2xl bg-stone-900/60 border border-stone-700/50 p-6 md:p-10">
 			<h2 class="text-3xl font-bold text-white mb-3">{o.contact.heading}</h2>
 			<p class="text-gray-300 text-lg mb-8">{o.contact.intro}</p>

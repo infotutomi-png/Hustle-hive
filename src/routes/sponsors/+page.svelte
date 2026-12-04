@@ -66,7 +66,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
-	<section class="max-w-6xl mx-auto px-4 mb-12">
+	<section class="max-w-6xl mx-auto px-5 mb-12">
 		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Sponsor a Programme</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{content.title}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">{content.intro}</p>
@@ -93,7 +93,7 @@
 	<HiveUnlockedOverview />
 
 	<!-- Story + what sponsors get -->
-	<section class="max-w-6xl mx-auto px-4 mb-16 grid md:grid-cols-2 gap-6">
+	<section class="max-w-6xl mx-auto px-5 mb-16 grid md:grid-cols-2 gap-6">
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8">
 			<h2 class="text-2xl md:text-3xl font-bold text-white mb-4">{content.story.heading}</h2>
 			<p class="text-gray-300 leading-relaxed">{content.story.text}</p>
@@ -113,7 +113,7 @@
 	</section>
 
 	<!-- Packages by programme -->
-	<section id="packages" class="max-w-6xl mx-auto px-4 mb-16 scroll-mt-28">
+	<section id="packages" class="max-w-6xl mx-auto px-5 mb-16 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Choose a programme to sponsor</h2>
 		<p class="text-lg text-gray-300 mb-6">Each programme has its own packages, so your support goes exactly where you want it.</p>
 
@@ -243,7 +243,7 @@
 
 	<!-- Sponsors -->
 	{#if supporters.length}
-		<section class="max-w-5xl mx-auto px-4 mb-16">
+		<section class="max-w-5xl mx-auto px-5 mb-16">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-3 text-center">{content.sponsorsHeading}</h2>
 			<p class="text-gray-300 text-lg mb-10 text-center">Choose a supporter to see what they made possible, or <a href={SUPPORTERS_URL} class="text-brand-orange font-semibold hover:underline">meet all our Hive Heroes</a>.</p>
 			<SupportersHive {supporters} />
@@ -251,7 +251,7 @@
 	{/if}
 
 	<!-- CTA -->
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-8 md:p-12 text-center">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{content.ctaHeading}</h2>
 			<p class="text-lg text-gray-300 mb-6">{content.ctaText}</p>

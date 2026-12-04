@@ -11,7 +11,7 @@
 	];
 </script>
 
-<nav aria-label="Alternative Provision" class="max-w-6xl mx-auto px-4 mb-10">
+<nav aria-label="Alternative Provision" class="max-w-6xl mx-auto px-5 mb-10">
 	<div class="text-sm text-gray-400 mb-3">
 		<a href="/" class="hover:text-brand-orange">Home</a> / <a href={AP_URL} class="hover:text-brand-orange">Alternative Provision</a>
 	</div>

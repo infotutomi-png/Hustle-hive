@@ -33,7 +33,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<APNav />
 
-	<section class="max-w-6xl mx-auto px-4 mb-14">
+	<section class="max-w-6xl mx-auto px-5 mb-14">
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{a.heading}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-6">{a.intro}</p>
 		<JumpTo links={jumpLinks} />
@@ -41,7 +41,7 @@
 
 	<!-- Mental health & resilience -->
 	<section id="approach" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.resilience.heading}</h2>
 			<p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-3xl">{a.resilience.intro}</p>
 			<ol class="grid md:grid-cols-3 gap-4 mb-10">
@@ -66,7 +66,7 @@
 	</section>
 
 	<!-- Activities -->
-	<section id="activities" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="activities" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.activities.heading}</h2>
 		<p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-3xl">{a.activities.intro}</p>
 		<div class="grid lg:grid-cols-2 gap-8">
@@ -90,7 +90,7 @@
 
 	<!-- A day in the life -->
 	<section id="day" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1fr_1.4fr] gap-10">
+		<div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1fr_1.4fr] gap-10">
 			<div>
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.day.heading}</h2>
 				<p class="text-gray-300 text-lg leading-relaxed mb-4">{a.day.intro}</p>
@@ -113,7 +113,7 @@
 	</section>
 
 	<!-- Curriculum -->
-	<section id="curriculum" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
+	<section id="curriculum" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-start">
 		<div>
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.curriculum.heading}</h2>
 			{#each a.curriculum.paragraphs as p}<p class="text-gray-300 text-lg leading-relaxed mb-4">{p}</p>{/each}
@@ -130,7 +130,7 @@
 
 	<!-- Hustle 100 -->
 	<section id="hustle-100" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-2">{a.hustle100.heading}</h2>
 			<p class="text-brand-orange font-semibold text-lg mb-5">{a.hustle100.tagline}</p>
 			{#each a.hustle100.paragraphs as p}<p class="text-gray-300 text-lg leading-relaxed mb-4 max-w-4xl">{p}</p>{/each}
@@ -162,7 +162,7 @@
 	</section>
 
 	<!-- Ambition / outcomes -->
-	<section id="ambition" class="max-w-6xl mx-auto px-4 scroll-mt-28">
+	<section id="ambition" class="max-w-6xl mx-auto px-5 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.ambition.heading}</h2>
 		<p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-3xl">{a.ambition.intro}</p>
 		<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

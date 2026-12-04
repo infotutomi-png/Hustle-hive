@@ -18,14 +18,14 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<APNav />
 
-	<section class="max-w-6xl mx-auto px-4 mb-14">
+	<section class="max-w-6xl mx-auto px-5 mb-14">
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{s.heading}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl">{s.intro}</p>
 	</section>
 
 	<!-- Referral & placement -->
 	<section id="referrals" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4">
+		<div class="max-w-6xl mx-auto px-5">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{s.referrals.heading}</h2>
 			<p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-3xl">{s.referrals.intro}</p>
 
@@ -77,7 +77,7 @@
 	</section>
 
 	<!-- Safeguarding, monitoring & quality -->
-	<section id="safeguarding" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="safeguarding" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-8">{s.monitoring.heading}</h2>
 		<div class="grid md:grid-cols-2 gap-4 mb-6">
 			<div class="rounded-2xl bg-stone-900/50 border border-brand-orange/40 p-6 md:col-span-2">
@@ -105,7 +105,7 @@
 
 	<!-- Pricing -->
 	<section id="pricing" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-4 grid md:grid-cols-[1.3fr_1fr] gap-10 items-center">
+		<div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1.3fr_1fr] gap-10 items-center">
 			<div>
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{s.pricing.heading}</h2>
 				<p class="text-gray-300 text-lg leading-relaxed">{s.pricing.text}</p>
@@ -120,7 +120,7 @@
 	</section>
 
 	<!-- Policies (now in the shared About section) -->
-	<section id="policies" class="max-w-6xl mx-auto px-4 mb-20 scroll-mt-28">
+	<section id="policies" class="max-w-6xl mx-auto px-5 mb-20 scroll-mt-28">
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
 			<div class="flex-1">
 				<h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Policies and procedures</h2>
@@ -131,7 +131,7 @@
 	</section>
 
 	<!-- FAQs -->
-	<section id="faqs" class="max-w-6xl mx-auto px-4 mb-16 scroll-mt-28">
+	<section id="faqs" class="max-w-6xl mx-auto px-5 mb-16 scroll-mt-28">
 		<h2 class="text-3xl md:text-4xl font-bold text-white mb-8">{s.faqs.heading}</h2>
 		<div class="space-y-3">
 			{#each s.faqs.items as faq}
@@ -143,7 +143,7 @@
 		</div>
 	</section>
 
-	<section class="max-w-6xl mx-auto px-4">
+	<section class="max-w-6xl mx-auto px-5">
 		<div class="flex flex-col sm:flex-row gap-3">
 			<a href={contactHref('school-referral')} class="inline-flex justify-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Discuss a placement</a>
 			<a href="{AP_URL}#contact" class="inline-flex justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Alternative Provision contacts</a>
