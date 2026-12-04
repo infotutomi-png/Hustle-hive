@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
 	import ImageCarousel from '$lib/components/ImageCarousel.svelte';
@@ -38,7 +39,7 @@
 </script>
 
 <Seo
-	title="Makers to Market - Free Course in Darlington - Hustle Hive"
+	title="Makers to Market: Free Adult Course, Darlington - Hustle Hive"
 	description="Free 12-week course in Darlington, Mondays 6pm to 8pm from 4 January 2027. Lottery funded: free materials, and keep or sell what you make."
 	image="/og/makers-to-market.jpg"
 	imageAlt="Makers to Market: a maker and mentor working on a printed tote bag"
@@ -240,4 +241,8 @@
 		</div>
 	</section>
 	{/if}
+
+	<div class="max-w-6xl mx-auto px-5 mt-16">
+		<MoreProgrammes />
+	</div>
 </main>

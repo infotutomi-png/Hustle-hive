@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	// ECO//FUTURE: programme page with Hive Unlocked community funding.
 	// Funding figures, cohorts and contributions: src/lib/content/funding.json (CMS: Hive Unlocked funding).
 	// Sponsor logos and links: the Hive Heroes list (CMS: Sponsors Page → Supporters).
@@ -77,7 +78,7 @@
 </script>
 
 <Seo
-	title="ECO//FUTURE: Sustainable Home Design and Engineering - Hustle Hive"
+	title="ECO//FUTURE Home Education Course in Darlington - Hustle Hive"
 	description={seoDescription}
 	image="/og/eco-future.jpg"
 	imageAlt="Scale model homes with a solar panel and rainwater butt beside a floor plan"
@@ -246,5 +247,7 @@
 				Register your interest
 			</a>
 		</section>
+
+		<MoreProgrammes />
 	</div>
 </main>

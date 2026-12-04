@@ -16,7 +16,7 @@
 </script>
 
 <Seo
-	title="Hustle Hive - Community, Youth & Alternative Provision in Darlington"
+	title="Hustle Hive Darlington: Makerspace & Alternative Provision"
 	description="Hands-on makerspace in Darlington: courses and programmes for young people and adults, and alternative provision for schools and local authorities."
 />
 

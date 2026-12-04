@@ -89,8 +89,8 @@
 {/snippet}
 
 <Seo
-	title="Community & Youth - Hustle Hive"
-	description="Hands-on programmes in Darlington: home-education courses, holiday clubs, day workshops and weekly courses for young people, families and adults."
+	title="Holiday Clubs, Workshops & Courses in Darlington - Hustle Hive"
+	description="Holiday clubs, home-education courses, workshops and weekly courses in Darlington: hands-on STEM, creative and outdoor learning for young people and adults."
 />
 
 <main class="bg-black min-h-screen pt-32 pb-20">

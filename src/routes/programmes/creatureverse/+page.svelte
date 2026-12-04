@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	// Creatureverse: Rift Battles: programme page with Hive Unlocked community funding.
 	// Funding figures, cohorts and contributions: src/lib/content/funding.json (CMS: Hive Unlocked funding).
 	// Sponsor logos and links: the Hive Heroes list (CMS: Sponsors Page → Supporters).
@@ -81,7 +82,7 @@
 </script>
 
 <Seo
-	title="Creatureverse: Design, 3D Print and Battle - Hustle Hive"
+	title="Creatureverse: 3D Printing Course in Darlington - Hustle Hive"
 	description={seoDescription}
 	image="/og/creatureverse.jpg"
 	imageAlt="Creatureverse 3D-printed creatures, collector boxes and trading cards"
@@ -294,5 +295,7 @@
 				Register your interest
 			</a>
 		</section>
+
+		<MoreProgrammes />
 	</div>
 </main>

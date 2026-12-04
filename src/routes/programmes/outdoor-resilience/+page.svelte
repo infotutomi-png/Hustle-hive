@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	// Outdoor Resilience & Mentoring: free for schools, with places paid for by sponsorship (Hive Unlocked, "places" model).
 	// Funding, groups and contributions: src/lib/content/funding.json (CMS: Hive Unlocked funding → Outdoor Resilience & Mentoring).
 	// Sponsor names, logos and links: the Hive Heroes list (CMS: Sponsors Page → Supporters).
@@ -190,5 +191,7 @@
 				Nominate students
 			</a>
 		</section>
+
+		<MoreProgrammes />
 	</div>
 </main>

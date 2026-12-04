@@ -58,7 +58,7 @@
 </script>
 
 <Seo
-	title="Sponsor a Programme - Hustle Hive"
+	title="Sponsor a Programme in Darlington - Hustle Hive"
 	description="Sponsor a Hustle Hive programme in Darlington: fund places, materials or a whole cohort, with an impact summary for your CSR reporting."
 	image="/og/sponsors.jpg"
 	imageAlt="Hustle Hive programmes: Creatureverse collectibles, an outdoor woodland walk and ECO//FUTURE scale model homes"

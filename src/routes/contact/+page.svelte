@@ -30,7 +30,7 @@
 </script>
 
 <Seo
-	title="Contact Us - Hustle Hive"
+	title="Contact Hustle Hive, Darlington"
 	description="Get in touch with Hustle Hive in Darlington about Makers to Market, holiday clubs and workshops, our programmes, or partnership opportunities."
 />
 
