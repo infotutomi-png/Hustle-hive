@@ -640,6 +640,15 @@ collections:
                   - { label: "Day workshop", value: day-workshop }
                   - { label: "Weekly course", value: weekly-course }
                   - { label: "After school", value: after-school }
+              - label: "Who it's for"
+                name: audience
+                widget: select
+                required: false
+                hint: "Puts the programme under one of the three 'Find your programme' routes at the top of the Community & Youth page"
+                options:
+                  - { label: "Children & young people", value: young-people }
+                  - { label: "Home education", value: home-education }
+                  - { label: "Adult learning & enterprise", value: adults }
               - { label: "Button label (optional — default is Find out more)", name: buttonLabel, widget: string, required: false }
               - { label: "Label on the card (optional, e.g. Dates to be confirmed)", name: badge, widget: string, required: false }
               - { label: "Image position (advanced — leave as-is)", name: imagePosition, widget: string, required: false }

@@ -6,30 +6,56 @@
 	import { BOOKINGS_URL, contactHref, isExternal } from '$lib/links';
 	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 	import { PROGRAMME_TYPES } from '$lib/programmeTypes';
+	import { AUDIENCES, audienceInfo } from '$lib/audiences';
 	import { onMount } from 'svelte';
 	import { replaceState } from '$app/navigation';
 
 	// Archived programmes are left out (see $lib/programmes)
-	const programmes = activeProgrammes as (typeof activeProgrammes[number] & { type?: string })[];
+	const programmes = activeProgrammes as (typeof activeProgrammes[number] & { type?: string; audience?: string })[];
 
 	// Filter buttons: only the types that live programmes actually use. Linkable as ?type=home-education
 	const types = PROGRAMME_TYPES.filter((t) => programmes.some((p) => p.type === t.value));
+	// "Find your programme" routes: only the audiences live programmes are for. Linkable as ?for=adults
+	const audiences = AUDIENCES.filter((a) => programmes.some((p) => p.audience === a.value));
+	// One filter at a time: either a type button or an audience route
 	let filter = $state('all');
-	const visible = $derived(filter === 'all' ? programmes : programmes.filter((p) => p.type === filter));
+	let audience = $state('');
+	const visible = $derived(
+		programmes.filter((p) => (filter === 'all' || p.type === filter) && (!audience || p.audience === audience))
+	);
+	const currentAudience = $derived(audienceInfo(audience));
 	const homeEd = programmes.filter((p) => p.type === 'home-education');
 
 	onMount(() => {
-		const t = new URL(location.href).searchParams.get('type');
+		const params = new URL(location.href).searchParams;
+		const t = params.get('type');
+		const a = params.get('for');
 		if (t && types.some((x) => x.value === t)) filter = t;
+		else if (a && audiences.some((x) => x.value === a)) audience = a;
 	});
+
+	function updateUrl() {
+		const url = new URL(location.href);
+		if (filter === 'all') url.searchParams.delete('type');
+		else url.searchParams.set('type', filter);
+		if (audience) url.searchParams.set('for', audience);
+		else url.searchParams.delete('for');
+		url.hash = '';
+		replaceState(url, {});
+	}
 
 	function choose(value: string) {
 		filter = value;
-		const url = new URL(location.href);
-		if (value === 'all') url.searchParams.delete('type');
-		else url.searchParams.set('type', value);
-		url.hash = '';
-		replaceState(url, {});
+		audience = '';
+		updateUrl();
+	}
+
+	function chooseAudience(e: MouseEvent, value: string) {
+		e.preventDefault();
+		audience = value;
+		filter = 'all';
+		updateUrl();
+		document.getElementById('programmes')?.scrollIntoView({ behavior: 'smooth' });
 	}
 
 	function showHomeEd(e: MouseEvent) {
@@ -83,6 +109,44 @@
 			<a href="#programmes" class="inline-flex justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Our programmes</a>
 		</div>
 
+		{#if audiences.length > 1}
+			<!-- Find your programme: one route per audience, each filters the programme list below -->
+			<nav aria-labelledby="find-programme" class="mt-10">
+				<h2 id="find-programme" class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-3">Find your programme</h2>
+				<ul class="grid md:grid-cols-3 rounded-2xl bg-stone-900/70 border border-stone-700/60 divide-y md:divide-y-0 md:divide-x divide-stone-700/60 overflow-hidden">
+					{#each audiences as a}
+						<li>
+							<a
+								href="?for={a.value}#programmes"
+								onclick={(e) => chooseAudience(e, a.value)}
+								class="group flex items-center gap-4 h-full px-4 py-4 md:px-5 md:py-5 hover:bg-stone-800/60 transition-colors duration-200"
+							>
+								<span class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+									<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										{#if a.icon === 'rocket'}
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+										{:else if a.icon === 'graduation'}
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z" />
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+										{:else}
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+										{/if}
+									</svg>
+								</span>
+								<span class="flex-1 min-w-0">
+									<span class="block text-white font-semibold text-lg leading-snug group-hover:text-brand-orange transition-colors duration-200">{a.title}</span>
+									<span class="block text-gray-300 leading-snug mt-0.5">{a.text}</span>
+								</span>
+								<svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange flex-shrink-0 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		{/if}
+
 		{#if homeEd.length && programmesContent.homeEducation}
 			<!-- Home education callout -->
 			<div class="mt-10 rounded-2xl border border-emerald-400/40 bg-emerald-400/5 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6">
@@ -113,11 +177,12 @@
 		{#if types.length > 1}
 			<div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Show programmes by type">
 				{#each [{ value: 'all', plural: 'All' }, ...types] as t}
+					{@const pressed = filter === t.value && (t.value !== 'all' || !audience)}
 					<button
 						type="button"
 						onclick={() => choose(t.value)}
-						aria-pressed={filter === t.value}
-						class="px-4 py-2 rounded-full border text-sm font-semibold transition-colors duration-200 {filter === t.value
+						aria-pressed={pressed}
+						class="px-4 py-2 rounded-full border text-sm font-semibold transition-colors duration-200 {pressed
 							? 'bg-brand-orange border-brand-orange text-black'
 							: 'border-stone-600 text-gray-200 hover:border-brand-orange'}"
 					>
@@ -125,6 +190,12 @@
 					</button>
 				{/each}
 			</div>
+		{/if}
+		{#if currentAudience}
+			<p class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6 text-gray-200">
+				<span>Showing: <strong class="text-white">{currentAudience.title}</strong></span>
+				<button type="button" onclick={() => choose('all')} class="text-brand-orange font-semibold hover:underline">Show all programmes</button>
+			</p>
 		{/if}
 		<p class="sr-only" aria-live="polite">{visible.length} programme{visible.length === 1 ? '' : 's'} shown</p>
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">

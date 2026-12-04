@@ -108,7 +108,7 @@
 					</li>
 				{/each}
 			</ul>
-			<p class="text-gray-400 text-sm">{content.cicNote}</p>
+			<p class="text-gray-300 text-sm">{content.cicNote}</p>
 		</div>
 	</section>
 
