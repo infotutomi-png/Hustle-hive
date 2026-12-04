@@ -2,6 +2,7 @@
 	import home from '$lib/content/home.json';
 	import { activeCards } from '$lib/happening-soon';
 	import { contactHref } from '$lib/links';
+	import TrustStrip from '$lib/components/TrustStrip.svelte';
 
 	const hero = home.hero;
 	// The last word of the second headline line (e.g. "Futures.") is shown in brand orange
@@ -14,7 +15,7 @@
 </script>
 
 <!-- Compact hero so the top of the Happening Soon cards shows on a typical laptop screen -->
-<section class="relative overflow-hidden bg-black pt-32 pb-10 md:pt-36 md:pb-12">
+<section class="relative overflow-hidden bg-black pt-28 pb-8 md:pt-36 md:pb-12">
 	<!-- Subtle orange honeycomb (inline SVG), fading out towards the edges -->
 	<svg class="honeycomb absolute inset-0 w-full h-full text-brand-orange" aria-hidden="true">
 		<defs>
@@ -34,25 +35,27 @@
 	<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,147,30,0.10),transparent_60%)]" aria-hidden="true"></div>
 
 	<!-- Content -->
-	<div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
-		<h1 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+	<!-- Left-aligned on phones (reads like an app), centred on bigger screens -->
+	<div class="relative z-10 text-left md:text-center px-4 max-w-4xl mx-auto">
+		<h1 class="text-[2.3rem] md:text-5xl font-bold text-white mb-5 md:mb-6 leading-[1.1] md:leading-tight">
 			<span class="block text-balance">{hero.headingLine1}</span>
 			<span class="block text-balance">{line2Start} <span class="text-brand-orange">{line2Last}</span></span>
 		</h1>
 
-		<p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+		<p class="text-base md:text-xl text-gray-200 mb-6 md:mb-8 max-w-2xl md:mx-auto leading-relaxed">
 			{hero.subheading}
 		</p>
 
 		<!-- Two pathways: which part of Hustle Hive are you here for? -->
-		<div class="grid sm:grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-5 text-left">
-			{#each hero.pathways as pathway}
+		<!-- Phones: two compact buttons side by side. Bigger screens: cards with a short description. -->
+		<div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-5 text-left">
+			{#each hero.pathways as pathway, i}
 				<!-- Icon and "who it's for" label on top, so the title gets the full width and stays on one line -->
 				<a
 					href={pathway.href}
-					class="group flex flex-col rounded-2xl bg-stone-900/80 border-2 border-stone-700 hover:border-brand-orange p-4 sm:p-5 md:p-6 transition-colors duration-200"
+					class="group flex flex-col rounded-2xl {i === 0 ? 'bg-brand-orange sm:bg-stone-900/80 border-brand-orange sm:border-stone-700' : 'bg-stone-900/80 border-brand-orange sm:border-stone-700'} border-2 hover:border-brand-orange px-3 py-3 sm:p-5 md:p-6 transition-colors duration-200"
 				>
-					<span class="flex items-center gap-3 mb-2 sm:mb-3">
+					<span class="hidden sm:flex items-center gap-3 mb-2 sm:mb-3">
 						<span class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0" aria-hidden="true">
 						<svg class="w-5 h-5 md:w-6 md:h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							{#if pathway.icon === 'graduation'}
@@ -68,13 +71,13 @@
 						{/if}
 					</span>
 					<!-- On phones the arrow sits beside the title (keeps the cards short); bigger screens get an "Explore" line -->
-					<span class="flex items-center justify-between gap-3">
-						<span class="text-[1.4rem] sm:text-2xl md:text-[1.7rem] leading-tight font-bold text-white group-hover:text-brand-orange transition-colors duration-200">{pathway.title}</span>
-						<svg class="sm:hidden w-6 h-6 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+					<span class="flex items-center justify-between gap-2 h-full sm:h-auto">
+						<span class="text-[1.05rem] sm:text-2xl md:text-[1.7rem] leading-tight font-bold {i === 0 ? 'text-black sm:text-white' : 'text-white'} sm:group-hover:text-brand-orange transition-colors duration-200">{pathway.title}</span>
+						<svg class="sm:hidden w-5 h-5 {i === 0 ? 'text-black' : 'text-brand-orange'} flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
 						</svg>
 					</span>
-					<span class="block text-gray-300 text-[0.95rem] md:text-base leading-relaxed mt-1.5 sm:mt-2 sm:mb-4">{pathway.text}</span>
+					<span class="hidden sm:block text-gray-300 text-[0.95rem] md:text-base leading-relaxed mt-1.5 sm:mt-2 sm:mb-4">{pathway.text}</span>
 					<span class="hidden sm:inline-flex mt-auto items-center gap-2 text-brand-orange font-semibold" aria-hidden="true">
 						Explore
 						<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,18 +89,20 @@
 		</div>
 
 		<!-- Quick route for schools straight to a referral, and a gentle nudge down the page -->
-		<p class="text-gray-300">
+		<p class="text-gray-300 text-sm sm:text-base">
 			School or local authority?
 			<a href={contactHref('school-referral')} class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Make a referral <span aria-hidden="true">&rarr;</span></a>
 		</p>
 		{#if showButton}
-			<a href={hero.buttonHref} class="inline-flex items-center gap-2 mt-5 text-white font-semibold hover:text-brand-orange transition-colors duration-200">
+			<a href={hero.buttonHref} class="hidden md:inline-flex items-center gap-2 mt-5 text-white font-semibold hover:text-brand-orange transition-colors duration-200">
 				{hero.buttonLabel}
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
 				</svg>
 			</a>
 		{/if}
+
+		<TrustStrip class="mt-6 md:mt-8" />
 	</div>
 </section>
 

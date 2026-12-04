@@ -1,11 +1,12 @@
 <script lang="ts">
-	// Holiday club mailing list sign-up for the homepage (handled by the "subscribe" action in routes/+page.server.ts)
+	// Mailing list sign-up for the homepage: email address and consent only
+	// (handled by the "subscribe" action in routes/+page.server.ts, which must use the same consent wording).
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 
 	let isSubmitting = $state(false);
 
-	const heading = 'Be first to hear about new holiday clubs';
+	const heading = "Be first to hear what's happening at Hustle Hive";
 
 	const form = $derived(page.form as {
 		subscribed?: boolean;
@@ -14,9 +15,9 @@
 	} | null);
 </script>
 
-<section id="mailing-list" class="py-16 md:py-20 bg-black scroll-mt-24">
+<section id="mailing-list" class="py-8 md:py-16 bg-black scroll-mt-24">
 	<div class="max-w-3xl mx-auto px-4">
-		<div class="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-6 md:p-10">
+		<div class="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-5 md:p-10">
 			{#if form?.subscribed}
 				<div class="text-center py-4" role="status">
 					<div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -25,12 +26,17 @@
 						</svg>
 					</div>
 					<h2 class="text-2xl md:text-3xl font-bold text-white mb-2">You're on the list!</h2>
-					<p class="text-gray-300">We'll email you when the next holiday club dates are announced.</p>
+					<p class="text-gray-300">We'll email you when new holiday clubs, workshops and courses open.</p>
 				</div>
 			{:else}
-				<div class="text-center mb-8">
-					<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{heading}</h2>
-					<p class="text-gray-300">Join our mailing list and we'll let you know as soon as new holiday clubs and workshops open for booking.</p>
+				<div class="flex items-start gap-4 mb-5 md:mb-7">
+					<svg class="w-10 h-10 md:w-12 md:h-12 text-brand-orange flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+					</svg>
+					<div>
+						<h2 class="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">{heading}</h2>
+						<p class="text-gray-300">New holiday clubs, workshops, courses and funded places, straight to your inbox.</p>
+					</div>
 				</div>
 
 				<form
@@ -43,7 +49,7 @@
 							await update({ reset: false, invalidateAll: false });
 						};
 					}}
-					class="space-y-5"
+					class="space-y-4"
 					novalidate
 				>
 					<!-- Honeypot: hidden from people, bots tend to fill it in -->
@@ -52,26 +58,10 @@
 						<input type="text" id="signup-website" name="website" tabindex="-1" autocomplete="off" />
 					</div>
 
-					<div class="grid sm:grid-cols-2 gap-5">
-						<div>
-							<label for="signup-first-name" class="block text-sm font-medium text-gray-300 mb-2">First name</label>
-							<input
-								type="text"
-								id="signup-first-name"
-								name="firstName"
-								autocomplete="given-name"
-								required
-								value={form?.signupValues?.firstName ?? ''}
-								aria-invalid={!!form?.signupErrors?.firstName}
-								class="w-full px-4 py-3 bg-stone-800 border border-stone-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange transition-colors duration-200"
-								placeholder="Your first name"
-							/>
-							{#if form?.signupErrors?.firstName}
-								<p class="text-red-400 text-sm mt-1">{form.signupErrors.firstName}</p>
-							{/if}
-						</div>
-						<div>
-							<label for="signup-email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+					<div>
+						<label for="signup-email" class="sr-only">Email address</label>
+						<div class="flex gap-2">
+							<div class="flex-1 min-w-0">
 							<input
 								type="email"
 								id="signup-email"
@@ -81,12 +71,20 @@
 								value={form?.signupValues?.email ?? ''}
 								aria-invalid={!!form?.signupErrors?.email}
 								class="w-full px-4 py-3 bg-stone-800 border border-stone-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange transition-colors duration-200"
-								placeholder="your@email.com"
+								placeholder="Enter your email address"
 							/>
-							{#if form?.signupErrors?.email}
-								<p class="text-red-400 text-sm mt-1">{form.signupErrors.email}</p>
-							{/if}
+							</div>
+							<button
+								type="submit"
+								disabled={isSubmitting}
+								class="px-5 md:px-8 py-3 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-black font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap"
+							>
+								{isSubmitting ? 'Signing up...' : 'Sign up'}
+							</button>
 						</div>
+						{#if form?.signupErrors?.email}
+							<p class="text-red-400 text-sm mt-1">{form.signupErrors.email}</p>
+						{/if}
 					</div>
 
 					<div>
@@ -100,7 +98,7 @@
 								class="mt-1 w-5 h-5 flex-shrink-0 accent-brand-orange"
 							/>
 							<span class="text-gray-300 text-sm leading-relaxed">
-								I'm happy to receive emails from Hustle Hive about holiday clubs and workshops. I can unsubscribe at any time.
+								I'm happy to receive emails from Hustle Hive about new holiday clubs, workshops and courses. I can unsubscribe at any time.
 							</span>
 						</label>
 						{#if form?.signupErrors?.consent}
@@ -114,16 +112,8 @@
 						</div>
 					{/if}
 
-					<button
-						type="submit"
-						disabled={isSubmitting}
-						class="w-full sm:w-auto px-8 py-3 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-black font-semibold rounded-lg transition-colors duration-200"
-					>
-						{isSubmitting ? 'Signing up...' : 'Sign me up'}
-					</button>
-
 					<p class="text-gray-400 text-sm">
-						We'll only use your details to email you about holiday clubs and workshops. See our
+						We'll only use your email address for this. See our
 						<a href="/privacy" class="text-brand-orange hover:underline">Privacy Policy</a>.
 					</p>
 				</form>

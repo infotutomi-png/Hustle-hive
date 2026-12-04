@@ -1,53 +1,41 @@
 <script lang="ts">
-	// "About Hustle Hive" section for the homepage, with the National Lottery funding story
+	// "About Hustle Hive" section for the homepage: a short intro and three things we stand for.
+	// Intro text: src/lib/content/home.json → about (CMS: Home Page → About Hustle Hive section).
 	import home from '$lib/content/home.json';
 
 	const about = home.about;
-	const funding = about.funding;
+
+	const points = [
+		{ text: 'Creative, skills-based learning', path: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z' },
+		{ text: 'Community focused and inclusive', path: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z' },
+		{ text: 'Helping young people thrive', path: 'M12 21V11m0 0c0-3.5 2.5-6 7-6 0 4.5-2.5 6.5-7 6zm0 0C12 8 10 5.5 5 5.5c0 4 2.5 5.5 7 5.5z' }
+	];
 </script>
 
-<section class="py-16 md:py-20 bg-gradient-to-b from-black to-stone-950">
-	<div class="max-w-5xl mx-auto px-4">
-		<!-- Intro -->
-		<div class="max-w-3xl mx-auto text-center mb-8">
-			<div class="w-12 h-12 bg-brand-orange/20 rounded-full flex items-center justify-center mx-auto mb-5">
-				<svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-				</svg>
-			</div>
-			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{about.heading}</h2>
-			<p class="text-gray-300 text-lg leading-relaxed">
+<section aria-labelledby="about-home" class="py-12 md:py-20 bg-gradient-to-b from-black to-stone-950">
+	<div class="max-w-4xl mx-auto px-4">
+		<div class="md:text-center">
+			<h2 id="about-home" class="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-5 border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{about.heading}</h2>
+			<p class="text-gray-300 md:text-lg leading-relaxed">
 				{about.text}
 			</p>
 		</div>
 
-		<!-- Funder line (the Makers to Market details are on its own card and page) -->
-		<div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6 rounded-2xl bg-stone-900/50 border border-stone-700/50 px-5 py-4 text-center sm:text-left">
-			<img
-				src="/images/national-lottery-community-fund-digital-logo-black-background.webp"
-				alt="The National Lottery Community Fund"
-				width="800"
-				height="391"
-				loading="lazy"
-				class="h-12 w-auto flex-shrink-0"
-			/>
-			<p class="text-gray-300">
-				<strong class="text-white">{funding.heading}.</strong>
-				<a href="/programmes/makers-to-market" class="text-brand-orange font-semibold hover:underline whitespace-nowrap">Makers to Market <span aria-hidden="true">&rarr;</span></a>
-			</p>
-		</div>
+		<ul class="grid grid-cols-3 divide-x divide-stone-700/60 mt-7 md:mt-10">
+			{#each points as point}
+				<li class="flex flex-col md:flex-row items-center md:justify-center gap-2 md:gap-3 px-2 text-center md:text-left">
+					<svg class="w-8 h-8 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={point.path} />
+					</svg>
+					<span class="text-gray-200 text-sm md:text-base leading-snug">{point.text}</span>
+				</li>
+			{/each}
+		</ul>
 
-		<!-- Learn more -->
-		<div class="text-center mt-8">
-			<a
-				href={about.buttonHref}
-				class="inline-flex items-center gap-2 px-6 py-3 bg-stone-700/60 hover:bg-stone-600/60 text-white font-medium rounded-lg transition-colors duration-200 border border-stone-600/50"
-			>
-				{about.buttonLabel}
-				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-				</svg>
+		<p class="mt-8 md:text-center">
+			<a href={about.buttonHref} class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
+				{about.buttonLabel} <span aria-hidden="true">&rarr;</span>
 			</a>
-		</div>
+		</p>
 	</div>
 </section>

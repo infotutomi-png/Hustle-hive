@@ -1,40 +1,56 @@
 {
   "heading": "Inside Hustle HQ",
-  "caption": "3D printers, heat presses, vinyl cutters and more.",
+  "caption": "The tools and technology that turn ideas into real projects.",
   "buttonLabel": "See what's at Hustle HQ",
   "buttonHref": "/about#hustle-hq",
   "photos": [
     {
       "image": "/images/hq-room.webp",
-      "alt": "Hustle HQ, with the 3D printer, printers, cutting machine and heat presses along one wall and laptops on a central table"
+      "alt": "Hustle HQ, with the 3D printer, printers, cutting machine and heat presses along one wall and laptops on a central table",
+      "title": "",
+      "subtitle": ""
     },
     {
       "image": "/images/hq-3d-printer.webp",
-      "alt": "The Bambu Lab 3D printer printing a green part"
+      "alt": "The Bambu Lab 3D printer printing a green part",
+      "title": "3D printing",
+      "subtitle": "Bambu Lab multi-colour printer"
     },
     {
       "image": "/images/hq-cutting-machine.webp",
-      "alt": "A Cricut Maker 4 cutting machine with its safety rules on the wall above"
+      "alt": "A Cricut Maker 4 cutting machine with its safety rules on the wall above",
+      "title": "Create and cut",
+      "subtitle": "Cricut cutting machine"
     },
     {
       "image": "/images/hq-heat-press.webp",
-      "alt": "An auto heat press with heat-resistant gloves beside it"
+      "alt": "An auto heat press with heat-resistant gloves beside it",
+      "title": "Heat press",
+      "subtitle": "Custom T-shirts and products"
     },
     {
       "image": "/images/hq-mug-press.webp",
-      "alt": "A Cricut Mug Press on a heat-resistant mat"
+      "alt": "A Cricut Mug Press on a heat-resistant mat",
+      "title": "",
+      "subtitle": ""
     },
     {
       "image": "/images/hq-sublimation-printer.webp",
-      "alt": "The Epson sublimation printer with a Hustle Hive safety sheet on top"
+      "alt": "The Epson sublimation printer with a Hustle Hive safety sheet on top",
+      "title": "",
+      "subtitle": ""
     },
     {
       "image": "/images/hq-side-quest.webp",
-      "alt": "A printed T-shirt and mug made at Hustle HQ, next to a laptop showing the Hustle Hive logo"
+      "alt": "A printed T-shirt and mug made at Hustle HQ, next to a laptop showing the Hustle Hive logo",
+      "title": "",
+      "subtitle": ""
     },
     {
       "image": "/images/hq-3d-printer-boat.webp",
-      "alt": "The 3D printer and its four-colour filament system, with a small printed boat on top"
+      "alt": "The 3D printer and its four-colour filament system, with a small printed boat on top",
+      "title": "",
+      "subtitle": ""
     }
   ]
 }
