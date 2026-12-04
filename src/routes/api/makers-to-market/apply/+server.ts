@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
 import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
+import { shortFieldError, timingError } from '$lib/server/spam';
 import type { RequestHandler } from './$types';
 
 const VALID_AREAS = [
@@ -10,7 +11,13 @@ const VALID_AREAS = [
 	'Other Craft Activities'
 ];
 
-export const POST: RequestHandler = async ({ request, platform }) => {
+export const POST: RequestHandler = async ({ request, platform, url }) => {
+	// Only accept applications sent from our own pages. (SvelteKit checks this for normal forms,
+	// but not for this JSON endpoint, so scripts could post to it directly.)
+	if (request.headers.get('origin') !== url.origin) {
+		return json({ error: 'Please apply using the form on our website.' }, { status: 403 });
+	}
+
 	let body: Record<string, unknown>;
 
 	try {
@@ -54,6 +61,17 @@ export const POST: RequestHandler = async ({ request, platform }) => {
 
 	if (!areaOfInterest || !VALID_AREAS.includes(areaOfInterest)) {
 		errors.areaOfInterest = 'Please select a valid area of interest';
+	}
+
+	// Spam checks (see $lib/server/spam.ts); each shows a message the person can act on
+	const spam = {
+		name: shortFieldError(name, 'name'),
+		location: shortFieldError(location, 'town or area'),
+		phone: shortFieldError(phone, 'phone number', 30),
+		form: timingError(body.form_ms)
+	};
+	for (const [field, problem] of Object.entries(spam)) {
+		if (problem && !errors[field]) errors[field] = problem;
 	}
 
 	if (Object.keys(errors).length > 0) {

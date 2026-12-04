@@ -4,6 +4,10 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import ClickToLoad from '$lib/components/ClickToLoad.svelte';
 	import { addEnquirySource } from '$lib/tracking';
+	import { startFormTimer } from '$lib/formTimer';
+
+	// Spam check: how long the form has been on screen (see $lib/server/spam.ts)
+	const formTimer = startFormTimer();
 	import { AP_SCHOOLS_URL, CONTACT_SUBJECTS, MAPS_DIRECTIONS_URL, MAPS_EMBED_URL, company, contactHref } from '$lib/links';
 
 	let isSubmitting = $state(false);
@@ -171,6 +175,7 @@
 							method="POST"
 							use:enhance={({ formData }) => {
 								addEnquirySource(formData);
+								formTimer.add(formData);
 								isSubmitting = true;
 								return async ({ update }) => {
 									isSubmitting = false;

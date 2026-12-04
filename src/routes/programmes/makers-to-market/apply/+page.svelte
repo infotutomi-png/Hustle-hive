@@ -1,6 +1,10 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import { enquirySource } from '$lib/tracking';
+	import { startFormTimer } from '$lib/formTimer';
+
+	// Spam check: how long the form has been on screen (see $lib/server/spam.ts)
+	const formTimer = startFormTimer();
 
 	// Form state
 	let formData = $state({
@@ -35,7 +39,7 @@
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				// Plus which pages led here, so we can see what brings applications in
-				body: JSON.stringify({ ...formData, ...enquirySource() })
+				body: JSON.stringify({ ...formData, ...enquirySource(), form_ms: formTimer.ms() })
 			});
 
 			const result = await response.json();
@@ -43,7 +47,7 @@
 			if (!response.ok) {
 				if (result.errors) {
 					const messages = Object.values(result.errors) as string[];
-					submitError = messages.join('. ');
+					submitError = messages.map((m) => m.replace(/\.$/, '')).join('. ') + '.';
 				} else {
 					submitError = result.error || 'Something went wrong. Please try again.';
 				}
