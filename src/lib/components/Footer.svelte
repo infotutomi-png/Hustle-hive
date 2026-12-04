@@ -53,15 +53,15 @@
 	<!-- Honeycomb pattern overlay -->
 	<div class="absolute inset-0 opacity-5" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;"></div>
 
-	<div class="relative z-10 max-w-6xl mx-auto px-6 py-16">
-		<!-- Main Footer Content -->
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.9fr_1fr_1.3fr] gap-10 mb-12">
+	<div class="relative z-10 max-w-6xl mx-auto px-5 md:px-6 py-10 md:py-16">
+		<!-- Main Footer Content. Phones: logo row, then the link lists two across, then contact. -->
+		<div class="grid grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.9fr_1fr_1.3fr] gap-x-6 gap-y-8 md:gap-10 mb-8 md:mb-12">
 			<!-- Brand Column -->
-			<div>
-				<a href="/" class="inline-block mb-4">
-					<img src="/images/logo-full-160.webp" alt="Hustle Hive" width="229" height="160" class="h-20 w-auto" />
+			<div class="col-span-2 lg:col-span-1 flex lg:block items-center justify-between gap-4">
+				<a href="/" class="inline-block lg:mb-4">
+					<img src="/images/logo-full-160.webp" alt="Hustle Hive" width="229" height="160" class="h-14 md:h-20 w-auto" />
 				</a>
-				<p class="text-gray-400 text-sm leading-relaxed mb-6">
+				<p class="hidden lg:block text-gray-400 text-sm leading-relaxed mb-6">
 					A community-powered makerspace and enterprise hub in Darlington, helping people of all ages build confidence, skills and real-world opportunities.
 				</p>
 				<!-- Social Icons -->
@@ -81,10 +81,10 @@
 			</div>
 
 			<!-- Link columns -->
-			{#each columns as column}
-				<div>
-					<h2 class="text-white font-semibold text-lg mb-4">{column.title}</h2>
-					<ul class="space-y-3">
+			{#each columns as column, i}
+				<div class={i === columns.length - 1 ? 'col-span-2 sm:col-span-1' : ''}>
+					<h2 class="text-white font-semibold text-base md:text-lg mb-3 md:mb-4">{column.title}</h2>
+					<ul class="space-y-2 md:space-y-3 text-sm md:text-base {i === columns.length - 1 ? 'grid grid-cols-2 sm:block gap-x-6 space-y-0 gap-y-2 sm:space-y-2 md:space-y-3' : ''}">
 						{#each column.links as link}
 							<li>
 								<a
@@ -108,9 +108,9 @@
 			{/each}
 
 			<!-- Contact -->
-			<div>
-				<h2 class="text-white font-semibold text-lg mb-4">Contact</h2>
-				<ul class="space-y-4">
+			<div class="col-span-2 sm:col-span-1">
+				<h2 class="text-white font-semibold text-base md:text-lg mb-3 md:mb-4">Contact</h2>
+				<ul class="space-y-3 md:space-y-4">
 					<li class="flex items-center gap-3">
 						<svg class="w-5 h-5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -149,7 +149,7 @@
 		</div>
 
 		<!-- Divider -->
-		<div class="border-t border-stone-800 pt-8">
+		<div class="border-t border-stone-800 pt-6 md:pt-8">
 			<div class="flex flex-col md:flex-row items-center justify-between gap-4">
 				<p class="text-gray-400 text-sm">
 					&copy; {currentYear} {company.name}. All rights reserved.
@@ -160,7 +160,7 @@
 						alt="Supported by The National Lottery Community Fund"
 						width="800"
 						height="391"
-						class="h-16 w-auto"
+						class="h-12 md:h-16 w-auto"
 					/>
 					<div class="flex items-center gap-6">
 						<a href="/privacy" class="text-gray-400 hover:text-white text-sm transition-colors duration-200">
