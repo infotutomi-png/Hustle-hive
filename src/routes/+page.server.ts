@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
 import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
+import { shortFieldError, timingError } from '$lib/server/spam';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
@@ -25,6 +26,11 @@ export const actions: Actions = {
 		if (!consent) {
 			errors.consent = 'Please tick the box so we can email you';
 		}
+		// Spam checks (see $lib/server/spam.ts)
+		const nameProblem = firstName ? shortFieldError(firstName, 'first name', 50) : null;
+		if (nameProblem) errors.firstName = nameProblem;
+		const timing = timingError(data.get('form_ms'));
+		if (timing) errors.form = timing;
 		if (Object.keys(errors).length > 0) {
 			return fail(400, { signupErrors: errors, signupValues: { firstName, email } });
 		}

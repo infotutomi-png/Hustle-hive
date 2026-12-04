@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
 import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
+import { messageError, shortFieldError, timingError } from '$lib/server/spam';
 import type { Actions } from './$types';
 
 import { CONTACT_SUBJECTS } from '$lib/links';
@@ -43,6 +44,16 @@ export const actions: Actions = {
 
 		if (!message || message.length < 10) {
 			errors.message = 'Message must be at least 10 characters';
+		}
+
+		// Spam checks (see $lib/server/spam.ts); each shows a message the person can act on
+		const spam = {
+			name: shortFieldError(name, 'name'),
+			message: messageError(message),
+			form: timingError(data.get('form_ms'))
+		};
+		for (const [field, problem] of Object.entries(spam)) {
+			if (problem && !errors[field]) errors[field] = problem;
 		}
 
 		if (Object.keys(errors).length > 0) {

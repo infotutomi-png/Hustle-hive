@@ -4,6 +4,10 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { addEnquirySource } from '$lib/tracking';
+	import { startFormTimer } from '$lib/formTimer';
+
+	// Spam check: how long the form has been on screen (see $lib/server/spam.ts)
+	const formTimer = startFormTimer();
 
 	let isSubmitting = $state(false);
 
@@ -45,6 +49,7 @@
 					action="/?/subscribe"
 					use:enhance={({ formData }) => {
 						addEnquirySource(formData);
+						formTimer.add(formData);
 						isSubmitting = true;
 						return async ({ update }) => {
 							isSubmitting = false;
