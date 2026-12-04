@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
 	import { contactHref } from '$lib/links';
@@ -63,7 +64,7 @@
 </script>
 
 <Seo
-	title="Hustle Hive Rangers: Outdoor Skills for Ages 8–16 - Hustle Hive"
+	title="Hustle Hive Rangers: Outdoor Skills for Ages 8–16, Darlington"
 	description="10-week outdoor skills programme for ages 8–16 in Darlington: map reading, navigation, nature, bushcraft and first aid, led by qualified outdoor leaders."
 	image="/og/rangers.jpg"
 	imageAlt="Hustle Hive Rangers balancing across a fallen tree in the woods"
@@ -207,5 +208,7 @@
 				Rangers is led by our qualified outdoor team, including Gavin Copland: Mountain Leader, Designated Safeguarding Lead and outdoor first aider. All our leaders are DBS-checked. Every activity is risk assessed.
 			</p>
 		</section>
+
+		<MoreProgrammes />
 	</div>
 </main>

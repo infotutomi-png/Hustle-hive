@@ -11,7 +11,7 @@
 </script>
 
 <Seo
-	title="For Schools: Referrals, Safeguarding & Pricing - Hustle Hive"
+	title="Alternative Provision Referrals & Pricing - Hustle Hive"
 	description="How alternative provision referrals work at Hustle Hive, how we keep young people safe and report back, our £155 daily rate, due diligence documents and FAQs."
 />
 

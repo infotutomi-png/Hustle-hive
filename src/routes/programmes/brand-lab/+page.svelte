@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ClickToLoad from '$lib/components/ClickToLoad.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
@@ -48,7 +49,7 @@
 </script>
 
 <Seo
-	title="Brand Lab Holiday Club for Ages 8–11 - Hustle Hive"
+	title="Brand Lab Holiday Club in Darlington, Ages 8–11 - Hustle Hive"
 	description="Brand Lab, our Darlington holiday club for ages 8–11: see the mini brands, T-shirts and commercials young designers created, and register interest."
 	image="/og/brand-lab.jpg"
 	imageAlt="Children printing their own T-shirt designs with a heat press"
@@ -204,5 +205,7 @@
 			</p>
 			{@render interestButton()}
 		</section>
+
+		<MoreProgrammes />
 	</div>
 </main>

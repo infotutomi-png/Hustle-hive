@@ -45,8 +45,11 @@ export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponen
 // Structured data (JSON-LD) so search engines understand who we are and where we are
 export const organisationJsonLd = {
 	'@context': 'https://schema.org',
-	'@type': ['Organization', 'LocalBusiness'],
+	// EducationalOrganization is a kind of Organization, so search engines read us as a local education provider
+	'@type': ['EducationalOrganization', 'LocalBusiness'],
 	name: company.name,
+	description:
+		'Non-profit makerspace in Darlington: hands-on courses and programmes for young people and adults, and alternative provision for schools and local authorities.',
 	url: SITE_URL,
 	logo: `${SITE_URL}/images/logo-full.png`,
 	image: `${SITE_URL}/og-image.jpg`,

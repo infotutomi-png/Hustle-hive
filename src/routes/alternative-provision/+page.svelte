@@ -25,7 +25,7 @@
 </script>
 
 <Seo
-	title="Alternative Provision in Darlington - Hustle Hive"
+	title="Alternative Provision in Darlington & Tees Valley - Hustle Hive"
 	description="Small-group, hands-on alternative provision in Darlington for Years 5 to 11. £155 per learner per day including transport, for schools and local authorities."
 />
 
