@@ -8,6 +8,10 @@ interface SendEmailOptions {
 	htmlBody: string;
 	textBody: string;
 	replyTo?: string;
+	/** One label per email (e.g. contact-school-referral), so Postmark can count each kind of enquiry */
+	tag?: string;
+	/** Extra searchable details in Postmark (at most 10; names up to 20 characters, values up to 80) */
+	metadata?: Record<string, string>;
 }
 
 interface PostmarkResponse {
@@ -19,7 +23,13 @@ export async function sendEmail(
 	apiToken: string,
 	options: SendEmailOptions
 ): Promise<{ success: boolean; error?: string }> {
-	const { subject, htmlBody, textBody, replyTo } = options;
+	const { subject, htmlBody, textBody, replyTo, tag } = options;
+	// Keep metadata within Postmark's limits: no empty values, names up to 20 characters, values up to 80
+	const metadata = Object.fromEntries(
+		Object.entries(options.metadata ?? {})
+			.filter(([, value]) => value)
+			.map(([key, value]) => [key.slice(0, 20), value.slice(0, 80)])
+	);
 
 	try {
 		const response = await fetch(POSTMARK_API_URL, {
@@ -36,6 +46,8 @@ export async function sendEmail(
 				HtmlBody: htmlBody,
 				TextBody: textBody,
 				...(replyTo ? { ReplyTo: replyTo } : {}),
+				...(tag ? { Tag: tag } : {}),
+				...(Object.keys(metadata).length ? { Metadata: metadata } : {}),
 				MessageStream: 'outbound'
 			})
 		});

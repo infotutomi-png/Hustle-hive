@@ -25,7 +25,7 @@
 </script>
 
 {#if cards.length}
-<section id="happening-soon" class="relative pt-8 pb-10 md:pt-12 md:pb-16 overflow-hidden scroll-mt-24">
+<section id="happening-soon" data-track="happening-soon" class="relative pt-8 pb-10 md:pt-12 md:pb-16 overflow-hidden scroll-mt-24">
 	<div class="absolute inset-0 bg-gradient-to-b from-black via-stone-950 to-black">
 		<div class="absolute inset-0 opacity-10" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;"></div>
 		<div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black to-transparent"></div>

@@ -9,7 +9,7 @@
 	description="How Hustle Hive CIC collects, uses and protects personal information sent through this website."
 />
 
-<LegalPage title="Privacy Policy" updated="23 November 2026">
+<LegalPage title="Privacy Policy" updated="4 December 2026">
 	<p>
 		This policy explains how {company.name} ("Hustle Hive", "we", "us") uses the personal information you give us
 		through this website. We are a community interest company registered in England and Wales
@@ -36,6 +36,11 @@
 		</li>
 		<li><strong>Emails and phone calls:</strong> anything you tell us when you contact us directly.</li>
 	</ul>
+	<p>
+		When you send one of these forms, it also tells us the page you were on just before it, the first page you opened on
+		this website, and how you found us (for example Google, Facebook, or typing in our address). Your browser works
+		this out while you're on our site; nothing is saved on your device to do it.
+	</p>
 
 	<h2>How we use it</h2>
 	<ul>
@@ -43,9 +48,11 @@
 		<li>To assess your Makers to Market application, contact you about it and, if you join, run the programme.</li>
 		<li>To keep a record of our conversations with you.</li>
 		<li>If you join our mailing list, to email you about holiday clubs and workshops.</li>
+		<li>To see which pages on our website help people get in touch or book, so we can improve it.</li>
 	</ul>
 	<p>
-		We use your information because we have a legitimate interest in responding to people who contact us, and, for
+		We use your information because we have a legitimate interest in responding to people who contact us and in
+		improving our website, and, for
 		applications, because you have asked us to consider you for a programme. We will not sell your information or use
 		it for marketing without your permission.
 	</p>
@@ -90,7 +97,8 @@
 	<p>
 		This website doesn't use advertising or tracking cookies. To understand which pages are useful, we use Cloudflare Web
 		Analytics, which counts page visits without cookies and doesn't track you across other websites or build a profile of you.
-		Cloudflare may also set strictly necessary cookies to protect the site. Our fonts are stored on our own website, so loading them doesn't share your details with anyone else. The map on our Contact page is provided by Google Maps and only loads if you choose to show it; when it loads, Google receives your
+		When you follow a link from this website to our bookings site, the link carries the name of the page you clicked it
+		on, so we can see which pages lead to bookings; this doesn't use cookies either. Cloudflare may also set strictly necessary cookies to protect the site. Our fonts are stored on our own website, so loading them doesn't share your details with anyone else. The map on our Contact page is provided by Google Maps and only loads if you choose to show it; when it loads, Google receives your
 		IP address and may set its own cookies, as described in Google's privacy policy. The Google reviews on our homepage are shown using WeWidget; when they load, WeWidget receives your IP address and an anonymous view count, but it doesn't set cookies.
 	</p>
 

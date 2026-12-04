@@ -1,5 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
+import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
@@ -42,9 +43,13 @@ export const actions: Actions = {
 		const consentText =
 			"I'm happy to receive emails from Hustle Hive about new holiday clubs, workshops and courses. I can unsubscribe at any time.";
 
+		const source = enquirySourceDetails(readEnquirySource(data), 'the sign-up form');
+
 		const result = await sendEmail(apiToken, {
 			subject: `Mailing list sign-up - ${firstName || email}`,
 			replyTo: email,
+			tag: 'mailing-list-signup',
+			metadata: source.metadata,
 			htmlBody: `
 				<h2>Mailing list sign-up</h2>
 				<table style="border-collapse: collapse; width: 100%;">
@@ -64,9 +69,10 @@ export const actions: Actions = {
 						<td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Signed up</td>
 						<td style="padding: 8px; border: 1px solid #ddd;">${consentedAt}</td>
 					</tr>
+					${source.html}
 				</table>
 			`,
-			textBody: `Mailing list sign-up\n\nFirst name: ${firstName}\nEmail: ${email}\nConsent: Ticked: "${consentText}"\nSigned up: ${consentedAt}`
+			textBody: `Mailing list sign-up\n\nFirst name: ${firstName}\nEmail: ${email}\nConsent: Ticked: "${consentText}"\nSigned up: ${consentedAt}${source.text}`
 		});
 
 		if (!result.success) {

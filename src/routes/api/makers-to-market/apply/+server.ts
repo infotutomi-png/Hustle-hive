@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { sendEmail, escapeHtml } from '$lib/server/email';
+import { enquirySourceDetails, readEnquirySource } from '$lib/server/enquirySource';
 import type { RequestHandler } from './$types';
 
 const VALID_AREAS = [
@@ -65,9 +66,13 @@ export const POST: RequestHandler = async ({ request, platform }) => {
 		return json({ error: 'Email service is not configured' }, { status: 500 });
 	}
 
+	const source = enquirySourceDetails(readEnquirySource(body), 'the application form');
+
 	const result = await sendEmail(apiToken, {
 		subject: `Makers to Market Application - ${name}`,
 		replyTo: email,
+		tag: 'makers-to-market-application',
+		metadata: source.metadata,
 		htmlBody: `
 			<h2>New Makers to Market Application</h2>
 			<table style="border-collapse: collapse; width: 100%;">
@@ -95,9 +100,10 @@ export const POST: RequestHandler = async ({ request, platform }) => {
 					<td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Area of Interest</td>
 					<td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(areaOfInterest)}</td>
 				</tr>
+				${source.html}
 			</table>
 		`,
-		textBody: `New Makers to Market Application\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nAge: ${ageNum}\nLocation: ${location}\nArea of Interest: ${areaOfInterest}`
+		textBody: `New Makers to Market Application\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nAge: ${ageNum}\nLocation: ${location}\nArea of Interest: ${areaOfInterest}${source.text}`
 	});
 
 	if (!result.success) {

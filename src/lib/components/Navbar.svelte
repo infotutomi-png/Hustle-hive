@@ -45,7 +45,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<nav class="fixed top-0 left-0 right-0 z-50">
+<nav class="fixed top-0 left-0 right-0 z-50" data-track="menu">
 	<div class="mx-5 mt-4">
 		<div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3">
 			<div class="flex items-center justify-between max-w-7xl mx-auto">
@@ -105,7 +105,7 @@
 
 <!-- Mobile Menu Overlay -->
 {#if mobileMenuOpen}
-	<div id="mobile-menu" class="fixed inset-0 z-40 lg:hidden overflow-y-auto">
+	<div id="mobile-menu" class="fixed inset-0 z-40 lg:hidden overflow-y-auto" data-track="mobile-menu">
 		<!-- Backdrop -->
 		<button
 			transition:fade={{ duration: 250, easing: cubicOut }}

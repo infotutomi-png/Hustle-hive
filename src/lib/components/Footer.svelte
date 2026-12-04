@@ -49,7 +49,7 @@
 	];
 </script>
 
-<footer class="relative bg-black border-t border-stone-800">
+<footer class="relative bg-black border-t border-stone-800" data-track="footer">
 	<!-- Honeycomb pattern overlay -->
 	<div class="absolute inset-0 opacity-5" style="background-image: url('/images/honeycomb-pattern.svg'); background-size: 60px 60px;"></div>
 

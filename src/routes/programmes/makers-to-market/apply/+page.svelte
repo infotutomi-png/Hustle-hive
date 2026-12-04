@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
+	import { enquirySource } from '$lib/tracking';
 
 	// Form state
 	let formData = $state({
@@ -33,7 +34,8 @@
 			const response = await fetch('/api/makers-to-market/apply', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(formData)
+				// Plus which pages led here, so we can see what brings applications in
+				body: JSON.stringify({ ...formData, ...enquirySource() })
 			});
 
 			const result = await response.json();

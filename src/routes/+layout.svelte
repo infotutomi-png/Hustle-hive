@@ -5,12 +5,19 @@
 	import BackToTop from '$lib/components/BackToTop.svelte';
 	import MobileBookBar from '$lib/components/MobileBookBar.svelte';
 	import { organisationJsonLd } from '$lib/links';
+	import { afterNavigate } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { recordNavigation, watchBookingsLinks } from '$lib/tracking';
 
 	// Titles, descriptions and social sharing tags are set per page with <Seo />.
 	let { children } = $props();
 
 	// Escape "<" so the JSON can't close the script tag early
 	const jsonLd = JSON.stringify(organisationJsonLd).replace(/</g, '\\u003c');
+
+	// Which pages bring bookings and enquiries (in memory only: see $lib/tracking)
+	afterNavigate(({ type, from, to }) => recordNavigation(type, from?.url, to?.url));
+	onMount(watchBookingsLinks);
 </script>
 
 <svelte:head>
