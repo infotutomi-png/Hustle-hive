@@ -47,6 +47,23 @@
 	--font-body: 'Inter', sans-serif;
 }
 
+/* Orange bar beside a section heading on phones. It hangs in the page margin (12px left of the text),
+   so the heading lines up exactly with the text and cards below it. Hide it where the heading is centred,
+   e.g. class="section-heading-bar md:before:hidden". */
+@utility section-heading-bar {
+	position: relative;
+	&::before {
+		content: '';
+		position: absolute;
+		left: -0.75rem;
+		top: 0.15em;
+		bottom: 0.15em;
+		width: 0.25rem;
+		border-radius: 9999px;
+		background-color: var(--color-brand-orange);
+	}
+}
+
 html {
 	scroll-behavior: smooth;
 	background-color: black;

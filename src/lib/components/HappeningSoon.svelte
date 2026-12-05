@@ -9,6 +9,7 @@
 	import content from '$lib/content/happening-soon.json';
 	import { activeCards } from '$lib/happening-soon';
 	import { isExternal } from '$lib/links';
+	import { splitLastWord } from '$lib/text';
 
 	const cards = activeCards();
 
@@ -34,17 +35,20 @@
 
 	<div class="relative z-10 max-w-6xl mx-auto px-5">
 		<div class="mb-6 md:mb-10 md:text-center">
-			<h2 class="text-3xl md:text-5xl font-bold text-white border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">
+			<h2 class="section-heading-bar md:before:hidden text-[clamp(1.5rem,8vw,1.875rem)] md:text-5xl font-bold text-white">
 				{content.heading}
 			</h2>
-			<p class="text-gray-200 mt-2 md:mt-3 md:text-lg">Upcoming programmes, workshops and opportunities at Hustle Hive.</p>
+			<p class="text-gray-200 mt-2 md:mt-3 md:text-lg text-pretty">Upcoming programmes, workshops and opportunities at Hustle Hive.</p>
 		</div>
 
-		<ul class="grid gap-3 md:gap-4 lg:gap-5 {gridClass}" aria-label={content.heading}>
+		<!-- Each card is a subgrid of its row (image, title, short text, details, link), so neighbouring cards'
+		     titles, text and links line up even when one title wraps onto more lines -->
+		<ul class="grid gap-x-3 md:gap-x-4 lg:gap-x-5 gap-y-3 md:gap-y-4 lg:gap-y-5 {gridClass}" aria-label={content.heading}>
 			{#each cards as card}
 				{@const external = isExternal(card.buttonHref)}
-				<li>
-					<article class="group relative rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 flex flex-col h-full hover:border-brand-orange/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-orange transition-colors duration-200">
+				{@const label = splitLastWord(card.buttonLabel)}
+				<li class="grid grid-rows-subgrid row-span-5 gap-y-0">
+					<article class="group relative row-span-5 grid grid-rows-subgrid gap-y-0 rounded-2xl overflow-hidden bg-stone-900/50 border border-stone-700/50 hover:border-brand-orange/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-orange transition-colors duration-200">
 						<!-- Image (branded placeholder until one is set) -->
 						<div class="relative h-28 sm:h-36 md:h-44 overflow-hidden bg-stone-900">
 							{#if card.image}
@@ -60,13 +64,13 @@
 							</span>
 						</div>
 
-						<div class="p-3.5 sm:p-4 md:p-5 bg-gradient-to-b from-stone-800/80 to-stone-900/90 flex-1 flex flex-col">
-							<h3 class="text-[1.1rem] sm:text-lg md:text-xl font-bold md:uppercase md:tracking-wide text-white md:text-brand-orange mb-1.5 md:mb-2 leading-tight">
+						<div class="row-span-4 grid grid-rows-subgrid gap-y-0 p-4 md:p-5 bg-gradient-to-b from-stone-800/80 to-stone-900/90">
+							<h3 class="row-start-1 text-[1.1rem] sm:text-lg md:text-xl font-bold md:uppercase md:tracking-wide text-white md:text-brand-orange mb-2 leading-tight text-balance">
 								{card.title}
 							</h3>
 
 							<!-- Phones: the tagline as one short line -->
-							<p class="md:hidden flex items-start gap-1.5 text-gray-100 text-[0.9375rem] leading-snug mb-3">
+							<p class="row-start-2 md:hidden flex items-start gap-1.5 text-gray-100 text-[0.9375rem] leading-snug text-balance mb-4">
 								<svg class="w-4 h-4 mt-0.5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
 								</svg>
@@ -74,11 +78,12 @@
 							</p>
 
 							<!-- Bigger screens: a short description and the first two details -->
-							<p class="hidden md:block text-gray-300 mb-4 line-clamp-3">
+							<!-- md:line-clamp-3 (not md:block) so the three-line limit isn't overridden -->
+							<p class="row-start-2 hidden md:line-clamp-3 text-gray-300 mb-4">
 								{card.text}
 							</p>
 							{#if card.details.length}
-								<ul class="hidden md:flex flex-wrap gap-1.5 mb-5">
+								<ul class="row-start-3 hidden md:flex flex-wrap content-start gap-2 mb-5">
 									{#each card.details.slice(0, 2) as detail}
 										<li class="px-2.5 py-1 rounded-md bg-stone-700/50 border border-stone-600/50 text-white text-sm font-medium">
 											{detail}
@@ -91,17 +96,12 @@
 								href={card.buttonHref}
 								target={external ? '_blank' : undefined}
 								rel={external ? 'noopener noreferrer' : undefined}
-								class="mt-auto inline-flex items-center gap-1.5 text-brand-orange text-[0.9375rem] md:text-base font-semibold underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
+								class="row-start-4 self-end text-brand-orange text-[0.9375rem] md:text-base font-semibold text-balance underline-offset-4 group-hover:underline focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
 							>
-								{card.buttonLabel}
+								<!-- The icon stays with the last word, so it never wraps onto a line by itself -->
+								{label.start}
+								<span class="whitespace-nowrap">{label.last}{#if external}<svg class="inline-block align-[-0.15em] w-[1.1em] h-[1.1em] ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>{:else}<span aria-hidden="true">&nbsp;&rarr;</span>{/if}</span>
 								<span class="sr-only">: {card.title}{external ? ' (opens in a new tab)' : ''}</span>
-								{#if external}
-									<svg class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-									</svg>
-								{:else}
-									<span aria-hidden="true">&rarr;</span>
-								{/if}
 							</a>
 						</div>
 					</article>
@@ -109,7 +109,7 @@
 			{/each}
 		</ul>
 
-		<p class="text-center mt-6 md:mt-8">
+		<p class="mt-6 md:mt-8 md:text-center">
 			<a href="/community#programmes" class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
 				See all programmes <span aria-hidden="true">&rarr;</span>
 			</a>

@@ -4,6 +4,7 @@
 	import { contactHref } from '$lib/links';
 	import TrustStrip from '$lib/components/TrustStrip.svelte';
 	import Honeycomb from '$lib/components/Honeycomb.svelte';
+	import { noOrphan, splitLastWord } from '$lib/text';
 
 	const hero = home.hero;
 	// The last word of the second headline line (e.g. "Futures.") is shown in brand orange
@@ -27,23 +28,27 @@
 	<!-- Content -->
 	<!-- Left-aligned on phones (reads like an app), centred on bigger screens -->
 	<div class="relative z-10 text-left md:text-center px-5 max-w-4xl mx-auto">
-		<h1 class="text-[2.75rem] md:text-5xl font-bold text-white mb-5 md:mb-6 leading-[1.05] md:leading-tight">
+		<h1 class="text-[clamp(2.25rem,12.4vw,2.75rem)] md:text-5xl font-bold text-white mb-5 md:mb-6 leading-[1.05] md:leading-tight">
 			<span class="block text-balance">{hero.headingLine1}</span>
 			<span class="block text-balance">{line2Start} <span class="text-brand-orange">{line2Last}</span></span>
 		</h1>
 
-		<p class="text-base md:text-xl text-gray-200 mb-6 md:mb-8 max-w-2xl md:mx-auto leading-normal md:leading-relaxed">
-			{hero.subheading}
+		<p class="text-base md:text-xl text-gray-200 mb-6 md:mb-8 max-w-2xl md:mx-auto leading-normal md:leading-relaxed text-pretty">
+			{noOrphan(hero.subheading)}
 		</p>
 
 		<!-- Two pathways: which part of Hustle Hive are you here for? -->
 		<!-- Phones: two compact buttons side by side. Bigger screens: cards with a short description. -->
-		<div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-5 text-left">
+		<!-- Each card is a subgrid of the row, so the two cards' titles, labels, text and "Explore" links
+		     line up with each other even when one title wraps onto more lines than the other -->
+		<div class="grid grid-cols-2 gap-x-3 sm:gap-x-4 max-w-3xl mx-auto mb-6 text-left">
 			{#each hero.pathways as pathway, i}
+				<!-- Phones: the arrow follows the last word of the title, so it never sits on a line by itself -->
+				{@const title = splitLastWord(pathway.title)}
 				<!-- Icon and "who it's for" label on top, so the title gets the full width and stays on one line -->
 				<a
 					href={pathway.href}
-					class="group flex flex-col rounded-2xl {i === 0 ? 'bg-brand-orange sm:bg-stone-900/80 border-brand-orange sm:border-stone-700' : 'bg-stone-900/80 border-brand-orange sm:border-stone-700'} border-2 hover:border-brand-orange px-3 py-3 sm:p-5 md:p-6 transition-colors duration-200"
+					class="group grid grid-rows-subgrid row-span-2 sm:row-span-4 content-start rounded-2xl {i === 0 ? 'bg-brand-orange sm:bg-stone-900/80 border-brand-orange sm:border-stone-700' : 'bg-stone-900/80 border-brand-orange sm:border-stone-700'} border-2 hover:border-brand-orange p-4 sm:p-5 md:p-6 transition-colors duration-200"
 				>
 					<span class="hidden sm:flex items-center gap-3 mb-2 sm:mb-3">
 						<span class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0" aria-hidden="true">
@@ -60,19 +65,17 @@
 							<span class="text-xs md:text-sm font-bold uppercase tracking-wider text-brand-orange">{pathway.audience}</span>
 						{/if}
 					</span>
-					<!-- On phones the arrow sits beside the title (keeps the cards short); bigger screens get an "Explore" line -->
-					<span class="flex items-center justify-between gap-2">
-						<span class="text-[1.05rem] sm:text-2xl md:text-[1.7rem] leading-tight font-bold {i === 0 ? 'text-black sm:text-white' : 'text-white'} sm:group-hover:text-brand-orange transition-colors duration-200">{pathway.title}</span>
-						<svg class="sm:hidden w-5 h-5 {i === 0 ? 'text-black' : 'text-brand-orange'} flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-						</svg>
+					<!-- On phones the arrow follows the title's last word (keeps the cards short); bigger screens get an "Explore" line -->
+					<span class="block text-[1.05rem] sm:text-2xl md:text-[1.7rem] leading-tight font-bold text-balance {i === 0 ? 'text-black sm:text-white' : 'text-white'} sm:group-hover:text-brand-orange transition-colors duration-200">
+						{title.start}
+						<span class="whitespace-nowrap">{title.last}<svg class="sm:hidden inline-block align-[-0.2em] w-[1.1em] h-[1.1em] ml-0.5 {i === 0 ? 'text-black' : 'text-brand-orange'}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg></span>
 					</span>
 					<!-- Phones: who it's for, under the title (bigger screens show it above, with the icon) -->
 					{#if pathway.audience}
-						<span class="sm:hidden mt-1 text-[0.8125rem] leading-snug font-medium {i === 0 ? 'text-black/80' : 'text-gray-300'}">{pathway.audience}</span>
+						<span class="sm:hidden mt-1 text-[0.8125rem] leading-snug font-medium text-balance {i === 0 ? 'text-black/80' : 'text-gray-300'}">{pathway.audience}</span>
 					{/if}
-					<span class="hidden sm:block text-gray-300 text-[0.95rem] md:text-base leading-relaxed mt-1.5 sm:mt-2 sm:mb-4">{pathway.text}</span>
-					<span class="hidden sm:inline-flex mt-auto items-center gap-2 text-brand-orange font-semibold" aria-hidden="true">
+					<span class="hidden sm:block text-gray-300 text-[0.95rem] md:text-base leading-relaxed mt-2 mb-4">{pathway.text}</span>
+					<span class="hidden sm:inline-flex self-end items-center gap-2 text-brand-orange font-semibold" aria-hidden="true">
 						Explore
 						<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />

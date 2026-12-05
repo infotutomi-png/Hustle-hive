@@ -2,6 +2,7 @@
 	// "About Hustle Hive" section for the homepage: a short intro and three things we stand for.
 	// Intro text: src/lib/content/home.json → about (CMS: Home Page → About Hustle Hive section).
 	import home from '$lib/content/home.json';
+	import { noOrphan } from '$lib/text';
 
 	const about = home.about;
 
@@ -15,24 +16,26 @@
 <section aria-labelledby="about-home" class="pt-8 pb-6 md:pt-12 md:pb-20 bg-gradient-to-b from-black to-stone-950">
 	<div class="max-w-4xl mx-auto px-5">
 		<div class="md:text-center">
-			<h2 id="about-home" class="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-5 border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{about.heading}</h2>
-			<p class="text-gray-300 md:text-lg leading-relaxed">
-				{about.text}
+			<h2 id="about-home" class="section-heading-bar md:before:hidden text-[clamp(1.5rem,8vw,1.875rem)] md:text-4xl font-bold text-white mb-4 md:mb-5">{about.heading}</h2>
+			<p class="text-gray-300 md:text-lg leading-relaxed text-pretty">
+				{noOrphan(about.text)}
 			</p>
 		</div>
 
-		<ul class="grid grid-cols-3 divide-x divide-stone-700/60 mt-7 md:mt-10">
+		<!-- Phones: a left-aligned list, icon beside each line, so each point reads on one line.
+		     Bigger screens: three across with dividers, centred like the heading above. -->
+		<ul class="grid gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-stone-700/60 mt-8 md:mt-10">
 			{#each points as point}
-				<li class="flex flex-col md:flex-row items-center md:justify-center gap-2 md:gap-3 px-2 text-center md:text-left">
+				<li class="flex items-center sm:flex-col md:flex-row sm:justify-center gap-3 sm:gap-2 md:gap-3 sm:px-2 sm:text-center md:text-left">
 					<svg class="w-8 h-8 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={point.path} />
 					</svg>
-					<span class="text-gray-200 text-sm md:text-base leading-snug">{point.text}</span>
+					<span class="text-gray-200 md:text-base leading-snug text-balance">{point.text}</span>
 				</li>
 			{/each}
 		</ul>
 
-		<p class="mt-7 md:mt-8 md:text-center">
+		<p class="mt-8 md:text-center">
 			<a href={about.buttonHref} class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
 				{about.buttonLabel} <span aria-hidden="true">&rarr;</span>
 			</a>
