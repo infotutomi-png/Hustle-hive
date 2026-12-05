@@ -39,13 +39,14 @@
 				Free for schools
 			</p>
 
+			<!-- The figures scale with the screen, so a larger total (e.g. £12,500) still fits its half on a small phone -->
 			<div class="grid grid-cols-2 gap-4 mb-6">
 				<div>
-					<p class="text-4xl md:text-5xl font-bold text-green-300">{funding.placesFunded}</p>
+					<p class="text-[clamp(1.5rem,7.5vw,2.25rem)] md:text-5xl font-bold text-green-300">{funding.placesFunded}</p>
 					<p class="text-gray-300">funded places so far</p>
 				</div>
 				<div>
-					<p class="text-4xl md:text-5xl font-bold text-white">{money(funding.totalReceived)}</p>
+					<p class="text-[clamp(1.5rem,7.5vw,2.25rem)] md:text-5xl font-bold text-white">{money(funding.totalReceived)}</p>
 					<p class="text-gray-300">raised by our Hive Heroes</p>
 				</div>
 			</div>

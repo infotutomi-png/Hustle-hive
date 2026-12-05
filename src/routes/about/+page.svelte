@@ -70,7 +70,7 @@
 	</section>
 
 	<!-- On this page -->
-	<JumpTo links={sections} label="About sections" class="max-w-4xl mx-auto px-5 pt-8 md:pt-10 md:[&_ul]:justify-center" />
+	<JumpTo links={sections} label="About sections" class="max-w-4xl mx-auto px-5 pt-8 md:pt-10 lg:[&_ul]:justify-center" />
 
 	<!-- Mission Statement Section -->
 	<section id="story" class="py-14 md:py-20 bg-gradient-to-b from-black via-stone-950 to-black scroll-mt-24">

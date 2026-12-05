@@ -69,6 +69,14 @@ html {
 	background-color: black;
 }
 
+/* Anything a link can jump to (#section) stops 6rem from the top, so its heading isn't hidden under the floating
+   menu bar. In the base layer, so a section's own scroll-mt-* class still wins. */
+@layer base {
+	[id] {
+		scroll-margin-top: 6rem;
+	}
+}
+
 body {
 	font-family: var(--font-body);
 }

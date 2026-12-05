@@ -2,7 +2,7 @@
 	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
-	import ImageCarousel from '$lib/components/ImageCarousel.svelte';
+	import PhotoGrid from '$lib/components/PhotoGrid.svelte';
 	import home from '$lib/content/home.json';
 	import { SHOW_SELLERS } from '$lib/features';
 	import { MAKERS_APPLY_URL } from '$lib/links';
@@ -216,7 +216,7 @@
 	<!-- Gallery -->
 	<section class="max-w-4xl mx-auto px-5 mt-20">
 		<h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-8">Makers to Market in pictures</h2>
-		<ImageCarousel images={gallery} alt="Makers to Market" />
+		<PhotoGrid images={gallery} alt="Makers to Market" />
 	</section>
 
 	<!-- Meet Our Makers Section (hidden until the sellers pages show real makers; see $lib/features) -->

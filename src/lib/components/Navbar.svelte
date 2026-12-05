@@ -54,10 +54,10 @@
 		<!-- Dark frosted glass, so the logo stays readable over bright photos -->
 		<div class="backdrop-blur-md backdrop-saturate-150 bg-stone-900/75 border border-white/15 shadow-lg shadow-black/30 rounded-xl px-4 sm:px-6 transition-[padding] duration-200 {compact ? 'py-1.5' : 'py-2.5 sm:py-3'}">
 			<div class="flex items-center justify-between max-w-7xl mx-auto">
-				<!-- Logo -->
+				<!-- Logo (the wordmark is a little smaller on phones under 360px wide, so it clears the menu button) -->
 				<a href="/" class="flex items-center gap-2.5">
 					<img src="/images/hustlehive-logo-160.webp" alt="Hustle Hive" width="146" height="160" class="{compact ? 'h-9' : 'h-12'} w-auto transition-[height] duration-200" />
-					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="{compact ? 'h-6' : 'h-[1.85rem]'} w-auto transition-[height] duration-200" />
+					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="{compact ? 'h-6' : 'h-[1.6rem] min-[360px]:h-[1.85rem]'} w-auto transition-[height] duration-200" />
 				</a>
 
 				<!-- Navigation Links -->
