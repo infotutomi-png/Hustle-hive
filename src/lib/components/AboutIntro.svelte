@@ -12,7 +12,7 @@
 	];
 </script>
 
-<section aria-labelledby="about-home" class="pt-8 pb-6 md:py-20 bg-gradient-to-b from-black to-stone-950">
+<section aria-labelledby="about-home" class="pt-8 pb-6 md:pt-12 md:pb-20 bg-gradient-to-b from-black to-stone-950">
 	<div class="max-w-4xl mx-auto px-5">
 		<div class="md:text-center">
 			<h2 id="about-home" class="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-5 border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{about.heading}</h2>

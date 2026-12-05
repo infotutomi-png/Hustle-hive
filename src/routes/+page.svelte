@@ -26,7 +26,8 @@
 	<ReviewsBadge />
 	<APHomeSection />
 	<InsideTheHive />
-	<HiveHeroCTA />
+	<!-- Who we are, then the ask: About comes before the sponsorship box -->
 	<AboutIntro />
+	<HiveHeroCTA />
 	<EmailSignup />
 </main>
