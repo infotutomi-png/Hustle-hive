@@ -1,0 +1,112 @@
+{
+  "community": {
+    "heading": "Questions from parents",
+    "intro": "The things families usually ask before booking.",
+    "items": [
+      {
+        "q": "What ages are your programmes for?",
+        "a": "Our young people's programmes are for ages 8 to 16, and each programme page shows its exact age range. Brand Lab is for ages 8–11, Creatureverse and ECO//FUTURE are for ages 8–14, and Hustle Hive Rangers is for ages 8–16, in two groups by school year so everyone is with children their own age."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the programme and are shown on each programme page and on our bookings site. For example, Hustle Hive Rangers is £40 a week (£400 for all 10 weeks). Creatureverse and ECO//FUTURE are currently estimated at £250 for 7 weeks, and that price falls as local businesses sponsor the course: we'll confirm the final price before you book. Makers to Market, our programme for adults, is free."
+      },
+      {
+        "q": "How do I book a place?",
+        "a": "Holiday clubs and workshops are booked and paid for online on our bookings site, and you'll get a confirmation email once payment has gone through. For courses that don't have dates yet, register your interest or get in touch from the programme page, and we'll let you know as soon as dates are set.",
+        "linkLabel": "See dates and book",
+        "linkHref": "https://hustlehivebookings.com"
+      },
+      {
+        "q": "Where are you, and is there parking?",
+        "a": "Our workshop is at Unit 6 Paramo House, Denmark Street, Darlington, DL3 0LP, and there's parking on the road along Denmark Street. Our outdoor courses head out into the countryside around Darlington, and Hustle Hive Rangers includes pick-up and drop-off from home within Darlington.",
+        "linkLabel": "Map and directions",
+        "linkHref": "/contact"
+      },
+      {
+        "q": "Do I need to stay with my child?",
+        "a": "No. Children are dropped off and collected at the times given for the session, by a parent, guardian or another responsible adult. When you book, we'll ask for an emergency contact who can be reached throughout the session."
+      },
+      {
+        "q": "Who runs the sessions, and how do you keep children safe?",
+        "a": "Hustle Hive is run by experienced teachers: our directors include a former Executive Headteacher and a former Head of Secondary School. Gavin Copland, our Designated Safeguarding Lead, is also a qualified Mountain Leader and outdoor first aider. All our leaders are DBS-checked, every activity is risk assessed, and our adult programmes never mix with young people's sessions.",
+        "linkLabel": "Safeguarding and policies",
+        "linkHref": "/about/safeguarding"
+      },
+      {
+        "q": "What if my child has additional needs, allergies or a medical condition?",
+        "a": "Please tell us about any allergies, medical or support needs when you book, so we can plan and keep everyone safe, and get in touch first if you'd like to talk anything through. Our groups are small, and some of our courses are designed for young people who find a traditional classroom hard. Our Denmark Street workshop isn't currently wheelchair accessible."
+      },
+      {
+        "q": "What does my child need to bring?",
+        "a": "On our making courses, materials and equipment are included. For outdoor courses like Hustle Hive Rangers, bring a waterproof jacket, sturdy footwear, warm layers, a water bottle and a packed lunch (nut-free, please). Check the programme page for anything else."
+      },
+      {
+        "q": "Will my child get a certificate?",
+        "a": "On many of our courses, yes. Hustle Hive is an AQA Unit Award Scheme registered centre (no. 85724), so learners can work towards AQA Unit Awards: nationally recognised certificates for the units of work they complete. Each programme page says whether it includes one."
+      },
+      {
+        "q": "Do you run courses for home-educated children?",
+        "a": "Yes. Creatureverse: Rift Battles and ECO//FUTURE are daytime courses for home-educated young people aged 8–14: 7 weekly sessions of 2 hours, in a small group of 10 at our Darlington workshop, with an AQA Unit Award to work towards.",
+        "linkLabel": "Show home-education courses",
+        "linkHref": "/community?for=home-education#programmes"
+      },
+      {
+        "q": "What if I need to cancel, or a session doesn't go ahead?",
+        "a": "For bookings made on our bookings site, you'll get a full refund if you cancel by 11:59pm, 7 days before the session; the exact deadline is shown before you pay. After that there's no automatic refund, but contact us and we'll look at your circumstances. If a session doesn't reach its minimum numbers, we'll tell you at least 7 days before and either refund you in full or move you to another date. If we cancel for any reason, you'll get a full refund.",
+        "linkLabel": "Cancellation and refund policy",
+        "linkHref": "https://hustlehivebookings.com/policies/cancellation"
+      },
+      {
+        "q": "Will you take photos of my child?",
+        "a": "Only with your permission. Photo and video consent is asked for separately when you book, and saying no doesn't affect your booking. We don't publish children's full names alongside images, and you can withdraw consent at any time."
+      }
+    ]
+  },
+  "alternativeProvision": {
+    "heading": "Questions from parents and carers",
+    "intro": "Placements are arranged with your child's school or local authority. Here's what families usually want to know.",
+    "items": [
+      {
+        "q": "How does my child get a place?",
+        "a": "Placements are arranged by a school or local authority, as part of an agreed plan for your child's education. If you think Hustle Hive could help your child, the first step is to talk to their school. You're also welcome to contact us with any questions."
+      },
+      {
+        "q": "Who pays for the placement?",
+        "a": "The school or local authority that arranges the placement pays for it. Our daily rate includes transport, snacks and refreshments."
+      },
+      {
+        "q": "Will we get to meet you first?",
+        "a": "Yes. Before a placement starts, we meet parents and carers so you can see the building, meet the staff and ask questions. Your child then has an induction to get to know the space, the staff and the routines."
+      },
+      {
+        "q": "What does a day look like?",
+        "a": "Days run Monday to Friday, 9:30am to 2:30pm, with up to six learners. Each day starts with a check-in and ends with a reflection, with practical sessions in between: English and maths through projects, STEM, design, enterprise and learning outdoors. Mobile phones are handed in while on the premises.",
+        "linkLabel": "See a typical day",
+        "linkHref": "/alternative-provision/approach"
+      },
+      {
+        "q": "How will my child get there?",
+        "a": "Transport is included, along with snacks and refreshments, and lunch can be provided by agreement. Transport arrangements are agreed before the placement starts."
+      },
+      {
+        "q": "How will I know how my child is getting on?",
+        "a": "Named contacts are agreed for you, the school and Hustle Hive before the placement starts. Progress, attendance and wellbeing are reviewed every 6 weeks with the school, your family and your child, and any absence is reported to the school by 10am the same morning."
+      },
+      {
+        "q": "Can my child gain qualifications?",
+        "a": "Learners can earn AQA Unit Awards, nationally recognised certificates for the units of work they complete, and where appropriate our Hustle 100 activities count towards recognised awards and certificates of achievement. English and maths are built into practical projects."
+      },
+      {
+        "q": "How do you keep young people safe?",
+        "a": "Safeguarding is led by Gavin Copland, our Designated Safeguarding Lead, and follows Keeping Children Safe in Education. All staff in regulated activity have the right safer-recruitment and safeguarding checks, groups are small, and Key Stages are taught separately.",
+        "linkLabel": "Safeguarding and policies",
+        "linkHref": "/about/safeguarding"
+      },
+      {
+        "q": "Will my child go back to school?",
+        "a": "That depends on the plan agreed for your child. Every placement has clear objectives, which can include getting ready to return to school or move on to a new placement, college or training, and the end of the placement is planned with clear next steps."
+      }
+    ]
+  }
+}
