@@ -53,7 +53,7 @@
       "imageAlt": "A group of students hiking beside a lake with backpacks"
     },
     "days": {
-      "heading": "Experience & Engagement Days",
+      "heading": "Experience & engagement days",
       "intro": "Not every school needs a full placement to see the benefit of what we do. Book a one-off session for a small group, without the commitment of an ongoing placement.",
       "types": [
         { "title": "STEM / Tech", "text": "A hands-on build, design or 3D-print challenge, using the same research, design, prototype and improve cycle as our Hustle 100 curriculum." },
@@ -92,7 +92,7 @@
     "heading": "Our approach & the Hustle 100",
     "intro": "Regulate, relate, reason: how we support young people, what a day looks like, and the curriculum behind it.",
     "resilience": {
-      "heading": "Supporting Mental Health & Resilience",
+      "heading": "Supporting mental health & resilience",
       "intro": "We understand that a young person's behaviour and engagement are often the visible signs of much deeper experiences of stress, disruption or trauma. So our sessions are built in a clear order.",
       "steps": [
         { "label": "Step 1", "word": "Regulate.", "text": "Through movement, rhythm, routine and calm relationships." },
@@ -146,7 +146,7 @@
       ]
     },
     "curriculum": {
-      "heading": "Our Unique Curriculum",
+      "heading": "Our unique curriculum",
       "paragraphs": [
         "We deliver a broad, balanced and engaging curriculum designed around each learner. Core academic development is combined with practical, real-world experiences that build confidence, resilience and essential life skills.",
         "Learners keep developing literacy, numeracy, communication and problem-solving through meaningful projects, alongside enterprise, STEM, creative technologies, outdoor education, wellbeing and personal development."

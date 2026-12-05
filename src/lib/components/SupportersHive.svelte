@@ -66,9 +66,9 @@
 									<span class="absolute inset-0 transition-colors duration-200 {isOpen ? 'bg-brand-orange' : 'bg-brand-orange/50 group-hover:bg-brand-orange group-focus-visible:bg-white'}"></span>
 									<span class="absolute inset-[3px] flex items-center justify-center {!s.anonymous && s.logo ? 'px-[7%] bg-white' : isOpen ? 'p-[18%] bg-stone-800' : 'p-[18%] bg-stone-900'}" style="clip-path: {HEX};">
 										{#if s.anonymous}
-											<span class="flex flex-col items-center gap-1 text-center">
-												<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" class="w-8 h-auto opacity-80" />
-												<span class="text-[11px] leading-tight text-gray-300">{displayName(s)}</span>
+											<span class="flex flex-col items-center gap-0.5 sm:gap-1 text-center">
+												<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" class="w-6 sm:w-8 h-auto opacity-80" />
+												<span class="text-xs leading-tight text-gray-300">{displayName(s)}</span>
 											</span>
 										{:else if s.logo}
 											<img src={s.logo} alt={s.name} loading="lazy" class="w-full h-auto max-h-full object-contain" />
@@ -83,7 +83,7 @@
 									<span class="absolute inset-0 bg-stone-700/60 group-hover:bg-brand-orange/60 group-focus-visible:bg-white transition-colors duration-200"></span>
 									<span class="absolute inset-[3px] flex flex-col items-center justify-center gap-1 bg-black text-center p-[18%]" style="clip-path: {HEX};">
 										<span class="text-2xl leading-none text-brand-orange" aria-hidden="true">+</span>
-										<span class="text-[11px] leading-tight text-gray-300 group-hover:text-white">Your business here</span>
+										<span class="text-xs leading-tight text-gray-300 group-hover:text-white">Your business here</span>
 									</span>
 								</a>
 							{/if}

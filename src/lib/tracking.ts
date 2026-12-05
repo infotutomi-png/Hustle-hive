@@ -75,7 +75,7 @@ export function addEnquirySource(formData: FormData) {
  * Label links to the bookings site with the page (and part of the page) they were clicked on, using
  * standard utm_ tags that the bookings site's analytics records. The label is added at the moment of
  * clicking, so it covers every Book link, including ones added later in the CMS.
- * Mark a part of the page with data-track="name" to tell its links apart (e.g. menu, footer, sticky-bar).
+ * Mark a part of the page with data-track="name" to tell its links apart (e.g. menu, footer).
  */
 function tagBookingsLink(link: HTMLAnchorElement) {
 	let url: URL;

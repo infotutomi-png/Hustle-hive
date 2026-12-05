@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
@@ -60,7 +61,7 @@
 	];
 
 	const ctaClass =
-		'inline-flex items-center gap-2 px-6 sm:px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-base sm:text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+		'w-full sm:w-auto justify-center text-center inline-flex items-center gap-2 px-6 sm:px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-base sm:text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
 </script>
 
 <Seo
@@ -97,6 +98,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
+		<Breadcrumbs trail={[{ label: 'Community & Youth', href: '/community' }, { label: 'Hustle Hive Rangers' }]} />
 		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			<svg class="w-10 h-10 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

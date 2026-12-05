@@ -43,8 +43,8 @@
 			<p class="text-xl md:text-2xl text-gray-200 mb-4">{o.subheading}</p>
 			<p class="text-gray-300 text-lg leading-relaxed mb-8">{o.intro}</p>
 			<div class="flex flex-col sm:flex-row gap-3">
-				<a href={enquireHref} class="inline-flex justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Contact us about a placement</a>
-				<a href="tel:+447593975681" class="inline-flex justify-center items-center gap-2 px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Call {company.phone}</a>
+				<a href={enquireHref} class="inline-flex text-center justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Contact us about a placement</a>
+				<a href="tel:+447593975681" class="inline-flex text-center justify-center items-center gap-2 px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Call {company.phone}</a>
 			</div>
 		</div>
 		<div class="grid grid-cols-3 gap-3">
@@ -58,13 +58,13 @@
 
 	<!-- At a glance -->
 	<section aria-label="At a glance" class="max-w-6xl mx-auto px-5 mb-20">
-		<div class="rounded-2xl bg-stone-900/60 border border-stone-700/50 p-6 md:p-8 grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-10 items-center">
+		<div class="rounded-2xl bg-stone-900/60 border border-stone-700/50 p-6 md:p-8 grid md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] gap-6 md:gap-x-10 md:gap-y-6 items-center">
 			<div>
 				<div class="text-5xl font-bold text-brand-orange">{o.price}</div>
 				<div class="text-white font-medium">{o.priceUnit}</div>
 				<div class="text-gray-300 text-sm mt-1">{o.priceNote}</div>
 			</div>
-			<dl class="grid sm:grid-cols-2 gap-4">
+			<dl class="grid sm:grid-cols-2 gap-4 md:row-span-2 lg:row-span-1">
 				{#each o.facts as fact}
 					<div>
 						<dt class="text-sm font-semibold uppercase tracking-wide text-brand-orange">{fact.label}</dt>
@@ -72,7 +72,7 @@
 					</div>
 				{/each}
 			</dl>
-			<a href="/about#accreditation" class="block w-28 md:w-32 justify-self-start md:justify-self-end">
+			<a href="/about#accreditation" class="block w-28 md:w-32 justify-self-start lg:justify-self-end">
 				<img
 					src="/images/aqa-uas-registered-centre.webp"
 					alt="AQA Unit Award Scheme registered centre, centre number {company.aqaCentreNumber}"
@@ -116,13 +116,13 @@
 		<div class="md:order-2">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.offer.heading}</h2>
 			{#each o.offer.paragraphs as p}<p class="text-gray-300 text-lg leading-relaxed mb-4">{p}</p>{/each}
-			<a href={enquireHref} class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 mt-2">Contact us about a placement</a>
+			<a href={enquireHref} class="w-full sm:w-auto inline-flex justify-center items-center text-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 mt-2">Contact us about a placement</a>
 		</div>
 	</section>
 
 	<!-- Experience & Engagement Days -->
 	<section id="days" class="bg-stone-950 border-y border-stone-800 py-16 mb-20 scroll-mt-28">
-		<div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center">
+		<div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center">
 			<div>
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{o.days.heading}</h2>
 				<p class="text-gray-300 text-lg leading-relaxed mb-6">{o.days.intro}</p>
@@ -135,7 +135,7 @@
 					{/each}
 				</div>
 				<p class="text-gray-300 mb-6">{o.days.note}</p>
-				<a href={enquireHref} class="inline-flex items-center gap-2 px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Enquire about a day</a>
+				<a href={enquireHref} class="w-full sm:w-auto inline-flex justify-center items-center text-center gap-2 px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Enquire about a day</a>
 			</div>
 			<img width="1200" height="900" src={o.days.image} alt={o.days.imageAlt} loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl border border-stone-700/50" />
 		</div>
@@ -149,8 +149,8 @@
 				<p class="text-gray-300 text-lg">{o.schoolsCta.text}</p>
 			</div>
 			<div class="flex flex-col sm:flex-row gap-3">
-				<a href={AP_SCHOOLS_URL} class="inline-flex justify-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Information for schools</a>
-				<a href={COMMISSIONER_PACK_URL} download="Hustle-Hive-Commissioner-Pack.pdf" class="inline-flex justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Download commissioner pack</a>
+				<a href={AP_SCHOOLS_URL} class="inline-flex text-center justify-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Information for schools</a>
+				<a href={COMMISSIONER_PACK_URL} download="Hustle-Hive-Commissioner-Pack.pdf" class="inline-flex text-center justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Download commissioner pack</a>
 			</div>
 		</div>
 		<p class="text-gray-300 mt-4">
@@ -191,7 +191,7 @@
 					<a href="tel:+447593975681" class="text-brand-orange hover:underline">{company.phone}</a>
 				</div>
 			</div>
-			<a href={enquireHref} class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Send an enquiry</a>
+			<a href={enquireHref} class="w-full sm:w-auto inline-flex justify-center items-center text-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Send an enquiry</a>
 		</div>
 	</section>
 </main>

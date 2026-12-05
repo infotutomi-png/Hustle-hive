@@ -9,7 +9,7 @@
 </script>
 
 <section id="hustle-hq" class="mb-12 md:mb-16 scroll-mt-28" aria-labelledby="hustle-hq-heading">
-	<div class="text-center mb-10">
+	<div class="text-left md:text-center mb-10">
 		<h2 id="hustle-hq-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">{hq.title}</h2>
 		<p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">{hq.intro}</p>
 	</div>
@@ -63,14 +63,14 @@
 		{/each}
 	</ul>
 
-	<div class="text-center mt-10">
+	<div class="text-left md:text-center mt-10">
 		<p class="text-gray-300 text-lg mb-6">{hq.outro}</p>
 		<div class="flex flex-col sm:flex-row gap-4 justify-center">
 			<a
 				href={hq.primaryButtonHref}
 				target={isExternal(hq.primaryButtonHref) ? '_blank' : undefined}
 				rel={isExternal(hq.primaryButtonHref) ? 'noopener noreferrer' : undefined}
-				class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200"
+				class="inline-flex text-center items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200"
 			>
 				{hq.primaryButtonLabel}
 				{#if isExternal(hq.primaryButtonHref)}
@@ -81,7 +81,7 @@
 			</a>
 			<a
 				href={hq.secondaryButtonHref}
-				class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-stone-700/60 hover:bg-stone-600/60 text-white font-semibold rounded-lg transition-colors duration-200 border border-stone-600/50"
+				class="inline-flex text-center items-center justify-center gap-2 px-6 py-3 bg-stone-700/60 hover:bg-stone-600/60 text-white font-semibold rounded-lg transition-colors duration-200 border border-stone-600/50"
 			>
 				{hq.secondaryButtonLabel}
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

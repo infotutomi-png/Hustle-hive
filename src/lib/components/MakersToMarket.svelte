@@ -305,7 +305,7 @@
 		<div class="text-center">
 			<a
 				href={content.ctaHref}
-				class="inline-flex items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-lg transition-colors duration-200 text-lg"
+				class="inline-flex items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg"
 			>
 				{content.ctaLabel}
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

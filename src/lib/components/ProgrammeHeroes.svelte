@@ -78,7 +78,7 @@
 					<p class="text-white text-xl font-bold mb-1">Be the first {programmeName} Hive Hero</p>
 					<p class="text-gray-300">Your business could be the first name here, helping every family in the cohort.</p>
 				</div>
-				<a href={sponsorHref} class="inline-flex justify-center items-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Become a sponsor</a>
+				<a href={sponsorHref} class="inline-flex text-center justify-center items-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Become a sponsor</a>
 			</div>
 		{/if}
 		<a href={SUPPORTERS_URL} class="inline-flex items-center gap-2 text-brand-orange font-semibold hover:underline">
