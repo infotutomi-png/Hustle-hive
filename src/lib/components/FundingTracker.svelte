@@ -65,15 +65,15 @@
 					<div class="absolute inset-y-0 bg-brand-orange/35 transition-all duration-200" style="left: {c.percent}%; width: {pretendPercent}%" aria-hidden="true"></div>
 				{/if}
 			</div>
-			<p class="text-sm text-gray-400 mt-2">{c.percent}% funded · {c.learners} learners · {funding.weeks} weeks</p>
+			<p class="text-sm text-gray-300 mt-2">{c.percent}% funded · {c.learners} learners · {funding.weeks} weeks</p>
 
 			<div class="grid grid-cols-2 gap-4 border-t border-stone-700/60 mt-6 pt-6">
 				<div>
-					<p class="text-gray-400 text-sm mb-1">Full programme price</p>
+					<p class="text-gray-300 text-sm mb-1">Full programme price</p>
 					<p class="text-2xl md:text-3xl font-bold text-gray-300 {c.saving > 0 ? 'line-through decoration-2' : ''}">{money(c.fullPrice)}</p>
 				</div>
 				<div>
-					<p class="text-gray-400 text-sm mb-1">{c.priceConfirmed ? 'Confirmed price' : 'Current estimated price'}</p>
+					<p class="text-gray-300 text-sm mb-1">{c.priceConfirmed ? 'Confirmed price' : 'Current estimated price'}</p>
 					<p class="text-2xl md:text-3xl font-bold {c.price === 0 ? 'text-green-300' : 'text-brand-orange'}">{c.price === 0 ? 'Free' : money(c.price)}</p>
 				</div>
 			</div>
@@ -88,7 +88,7 @@
 				{/if}
 			</p>
 			{#if !c.priceConfirmed && c.price > 0}
-				<p class="text-gray-400 text-sm mt-2">The price may fall further as sponsorship comes in. We'll confirm the final price before anyone books.</p>
+				<p class="text-gray-300 text-sm mt-2">The price may fall further as sponsorship comes in. We'll confirm the final price before anyone books.</p>
 			{/if}
 
 			<div class="grid sm:grid-cols-2 gap-3 mt-6">
@@ -149,7 +149,7 @@
 							{#if u.approved && u.secured > 0}
 								<span class="text-gray-300">{money(u.secured)} raised · {u.percent}% funded</span>
 							{:else}
-								<span class="text-gray-400">Future funding opportunity</span>
+								<span class="text-gray-300">Future funding opportunity</span>
 							{/if}
 						</li>
 					{/each}
@@ -157,7 +157,7 @@
 						<li class="text-gray-300">{money(funding.heldForFuture)} held for a future cohort</li>
 					{/if}
 				</ul>
-				<p class="text-gray-400 text-xs mt-3">When a cohort is fully funded, eligible extra sponsorship rolls on to the next cohort.</p>
+				<p class="text-gray-300 text-sm mt-3">When a cohort is fully funded, eligible extra sponsorship rolls on to the next cohort.</p>
 			</div>
 		{/if}
 	</div>

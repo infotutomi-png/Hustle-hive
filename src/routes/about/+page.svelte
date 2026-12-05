@@ -111,7 +111,7 @@
 							</div>
 							<div>
 								<h3 class="text-xl font-bold text-brand-orange mb-2 md:mb-3">{value.title}</h3>
-								<p class="text-gray-400">
+								<p class="text-gray-300">
 									{value.text}
 								</p>
 							</div>
@@ -137,7 +137,7 @@
 							<h3 class="text-2xl font-bold text-white">{founder.name}</h3>
 							<p class="text-brand-orange font-semibold mb-3">{founder.role}</p>
 							<p class="text-gray-300 text-sm font-medium mb-4">{founder.tagline}</p>
-							<p id="bio-{i}" class="text-gray-400 leading-relaxed text-left md:text-center {openBios[i] ? '' : 'line-clamp-4 md:line-clamp-none'}">{founder.bio}</p>
+							<p id="bio-{i}" class="text-gray-300 leading-relaxed text-left md:text-center {openBios[i] ? '' : 'line-clamp-4 md:line-clamp-none'}">{founder.bio}</p>
 							<button
 								type="button"
 								aria-expanded={!!openBios[i]}

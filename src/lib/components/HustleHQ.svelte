@@ -53,7 +53,7 @@
 					{/if}
 					<h3 class="text-xl font-bold text-brand-orange uppercase tracking-wide mb-2">{card.title}</h3>
 					<p class="text-gray-300 leading-relaxed mb-4 flex-1">{card.description}</p>
-					<p class="text-gray-400 text-sm border-t border-stone-700/50 pt-3">
+					<p class="text-gray-300 text-sm border-t border-stone-700/50 pt-3">
 						<span class="font-semibold text-gray-300">Kit:</span>
 						{card.kit.join(' · ')}
 					</p>
@@ -62,7 +62,7 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="md:hidden text-sm text-gray-400 text-center mt-3" aria-hidden="true">Swipe to see more &rarr;</p>
+	<p class="md:hidden text-sm text-gray-300 text-center mt-3" aria-hidden="true">Swipe to see more &rarr;</p>
 
 	<div class="text-center mt-10">
 		<p class="text-gray-300 text-lg mb-6">{hq.outro}</p>

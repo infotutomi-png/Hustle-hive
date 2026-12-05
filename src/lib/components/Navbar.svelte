@@ -47,7 +47,8 @@
 
 <nav class="fixed top-0 left-0 right-0 z-50" data-track="menu">
 	<div class="mx-5 mt-4">
-		<div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3">
+		<!-- Dark frosted glass, so the logo stays readable over bright photos -->
+		<div class="backdrop-blur-md backdrop-saturate-150 bg-stone-900/75 border border-white/15 shadow-lg shadow-black/30 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3">
 			<div class="flex items-center justify-between max-w-7xl mx-auto">
 				<!-- Logo -->
 				<a href="/" class="flex items-center gap-2.5">
@@ -160,11 +161,11 @@
 
 						<!-- Arrow -->
 						{#if item.external}
-							<svg class="w-5 h-5 text-gray-400 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-5 h-5 text-gray-300 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
 							</svg>
 						{:else}
-							<svg class="w-5 h-5 text-gray-400 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<svg class="w-5 h-5 text-gray-300 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 							</svg>
 						{/if}

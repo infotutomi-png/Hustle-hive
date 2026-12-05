@@ -3,6 +3,7 @@
 	import { activeCards } from '$lib/happening-soon';
 	import { contactHref } from '$lib/links';
 	import TrustStrip from '$lib/components/TrustStrip.svelte';
+	import Honeycomb from '$lib/components/Honeycomb.svelte';
 
 	const hero = home.hero;
 	// The last word of the second headline line (e.g. "Futures.") is shown in brand orange
@@ -17,20 +18,9 @@
 <!-- Compact hero so the top of the Happening Soon cards shows on a typical laptop screen -->
 <section class="relative overflow-hidden bg-black pt-28 pb-8 md:pt-36 md:pb-12">
 	<!-- Subtle orange honeycomb (inline SVG), fading out towards the edges -->
-	<svg class="honeycomb absolute inset-0 w-full h-full text-brand-orange" aria-hidden="true">
-		<defs>
-			<!-- One pointy-top hexagon plus the vertical link to the next row tiles into a full honeycomb -->
-			<pattern id="hero-honeycomb" width="56" height="97" patternUnits="userSpaceOnUse">
-				<path
-					d="M28 0 L56 16.17 V48.5 L28 64.67 L0 48.5 V16.17 Z M28 64.67 V97"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.2"
-				/>
-			</pattern>
-		</defs>
-		<rect width="100%" height="100%" fill="url(#hero-honeycomb)" />
-	</svg>
+	<div class="honeycomb absolute inset-0" aria-hidden="true">
+		<Honeycomb id="hero-honeycomb" />
+	</div>
 	<!-- Soft orange glow behind the headline -->
 	<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,147,30,0.10),transparent_60%)]" aria-hidden="true"></div>
 
@@ -42,7 +32,7 @@
 			<span class="block text-balance">{line2Start} <span class="text-brand-orange">{line2Last}</span></span>
 		</h1>
 
-		<p class="text-base md:text-xl text-gray-200 mb-6 md:mb-8 max-w-2xl md:mx-auto leading-relaxed">
+		<p class="text-base md:text-xl text-gray-200 mb-6 md:mb-8 max-w-2xl md:mx-auto leading-normal md:leading-relaxed">
 			{hero.subheading}
 		</p>
 

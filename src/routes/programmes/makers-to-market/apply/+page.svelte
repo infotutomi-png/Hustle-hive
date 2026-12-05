@@ -82,7 +82,7 @@
 		<div class="text-center mb-10">
 			<a
 				href="/programmes/makers-to-market"
-				class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors mb-6"
+				class="inline-flex items-center gap-2 text-gray-300 hover:text-brand-orange transition-colors mb-6"
 			>
 				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path
@@ -298,7 +298,7 @@
 					{/if}
 				</button>
 
-				<p class="text-gray-500 text-sm text-center mt-4">
+				<p class="text-gray-400 text-sm text-center mt-4">
 					By submitting this form, you agree to be contacted about the Makers to Market programme.
 				</p>
 			</form>

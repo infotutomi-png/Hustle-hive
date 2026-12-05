@@ -22,7 +22,7 @@
 						{/if}
 						<div class="flex-1 min-w-0">
 							<div class="flex flex-wrap items-baseline justify-between gap-x-3">
-								<h3 class="text-lg font-bold text-white group-hover:text-brand-orange transition-colors">{p.name} <span class="text-gray-400 font-normal text-sm">{c.name}</span></h3>
+								<h3 class="text-lg font-bold text-white group-hover:text-brand-orange transition-colors">{p.name} <span class="text-gray-300 font-normal text-sm">{c.name}</span></h3>
 								<p class="text-sm text-gray-300">{#if p.model === 'places'}{money(p.totalReceived)} raised{:else}{money(c.secured)} / {money(c.target)} funded{/if}</p>
 							</div>
 							<div class="h-2 rounded-full bg-stone-700 overflow-hidden my-2" aria-hidden="true">

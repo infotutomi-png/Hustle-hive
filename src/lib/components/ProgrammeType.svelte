@@ -18,7 +18,7 @@
 {#if info}
 	<span
 		class="inline-flex items-center rounded-full border font-semibold {info.classes} {size === 'sm'
-			? 'px-2.5 py-0.5 text-xs'
+			? 'px-2.5 py-0.5 text-[0.8125rem]'
 			: 'px-3.5 py-1 text-sm'} {className}"
 	>
 		{info.label}

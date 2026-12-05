@@ -47,7 +47,7 @@
 			<ol class="grid md:grid-cols-3 gap-4 mb-10">
 				{#each a.resilience.steps as step}
 					<li class="rounded-2xl bg-stone-900/70 border border-stone-700/50 p-6">
-						<div class="text-sm font-semibold uppercase tracking-wide text-gray-400">{step.label}</div>
+						<div class="text-sm font-semibold uppercase tracking-wide text-gray-300">{step.label}</div>
 						<div class="text-3xl font-bold text-brand-orange my-2">{step.word}</div>
 						<p class="text-gray-300">{step.text}</p>
 					</li>
@@ -78,7 +78,7 @@
 							<article class="rounded-xl bg-stone-900/50 border border-stone-700/50 p-5 {folded(i, 2, allActivities, 'lg')}">
 								<h4 class="text-lg font-semibold text-brand-orange mb-1">{item.title}</h4>
 								<p class="text-gray-300 mb-3">{item.text}</p>
-								<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-800 text-gray-300 border border-stone-700">{item.tag}</span>
+								<span class="inline-block text-[0.8125rem] font-semibold px-2.5 py-1 rounded-full bg-stone-800 text-gray-300 border border-stone-700">{item.tag}</span>
 							</article>
 						{/each}
 					</div>
@@ -94,7 +94,7 @@
 			<div>
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.day.heading}</h2>
 				<p class="text-gray-300 text-lg leading-relaxed mb-4">{a.day.intro}</p>
-				<p class="text-gray-400">{a.day.note}</p>
+				<p class="text-gray-300">{a.day.note}</p>
 			</div>
 			<div>
 			<ol class="relative border-l border-stone-700 ml-2 space-y-6">
@@ -117,7 +117,7 @@
 		<div>
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-5">{a.curriculum.heading}</h2>
 			{#each a.curriculum.paragraphs as p}<p class="text-gray-300 text-lg leading-relaxed mb-4">{p}</p>{/each}
-			<p class="text-gray-400 mb-8">{a.curriculum.note}</p>
+			<p class="text-gray-300 mb-8">{a.curriculum.note}</p>
 			<h3 class="text-xl font-bold text-white mb-4">{a.curriculum.areasHeading}</h3>
 			<ul class="flex flex-wrap gap-2" aria-label={a.curriculum.areasHeading}>
 				{#each a.curriculum.areas as area}
@@ -147,7 +147,7 @@
 						<h4 class="text-lg font-semibold text-brand-orange mb-2">{pathway.title}</h4>
 						<p class="text-gray-300 text-sm mb-3">{pathway.text}</p>
 						<ul class="flex flex-wrap gap-1.5">
-							{#each pathway.areas as area}<li class="text-xs px-2 py-1 rounded bg-stone-800 text-gray-300">{area}</li>{/each}
+							{#each pathway.areas as area}<li class="text-[0.8125rem] px-2 py-1 rounded bg-stone-800 text-gray-300">{area}</li>{/each}
 						</ul>
 					</article>
 				{/each}

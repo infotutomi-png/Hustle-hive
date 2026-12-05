@@ -69,7 +69,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Creative Projects</h3>
-							<p class="text-gray-400">Design, make, and take home your own creations each week</p>
+							<p class="text-gray-300">Design, make, and take home your own creations each week</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -80,7 +80,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Skill Building</h3>
-							<p class="text-gray-400">Learn practical skills from experienced makers and mentors</p>
+							<p class="text-gray-300">Learn practical skills from experienced makers and mentors</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -91,7 +91,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Team Challenges</h3>
-							<p class="text-gray-400">Work with others on group projects and friendly competitions</p>
+							<p class="text-gray-300">Work with others on group projects and friendly competitions</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -102,7 +102,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Showcase Events</h3>
-							<p class="text-gray-400">Share your work with family and friends at our termly showcases</p>
+							<p class="text-gray-300">Share your work with family and friends at our termly showcases</p>
 						</div>
 					</li>
 				</ul>

@@ -76,7 +76,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Nature Activities</h3>
-							<p class="text-gray-400">Bushcraft, foraging, wildlife observation, and outdoor cooking</p>
+							<p class="text-gray-300">Bushcraft, foraging, wildlife observation, and outdoor cooking</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -87,7 +87,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Mindfulness & Wellbeing</h3>
-							<p class="text-gray-400">Guided meditation, breathing exercises, and reflective journaling</p>
+							<p class="text-gray-300">Guided meditation, breathing exercises, and reflective journaling</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -98,7 +98,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Team Challenges</h3>
-							<p class="text-gray-400">Problem-solving activities that build trust and communication</p>
+							<p class="text-gray-300">Problem-solving activities that build trust and communication</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -109,7 +109,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Community Connection</h3>
-							<p class="text-gray-400">Build lasting friendships in a supportive outdoor environment</p>
+							<p class="text-gray-300">Build lasting friendships in a supportive outdoor environment</p>
 						</div>
 					</li>
 				</ul>

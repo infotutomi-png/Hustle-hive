@@ -26,13 +26,13 @@
 {#if ids.length}
 	<div class={className}>
 		{#if size === 'md'}
-			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Subjects covered</p>
+			<p class="text-sm font-bold uppercase tracking-wider text-gray-300 mb-2">Subjects covered</p>
 		{/if}
 		<ul class="flex flex-wrap {size === 'sm' ? 'gap-1.5' : 'gap-2'}" aria-label={size === 'sm' ? 'Subjects covered' : undefined}>
 			{#each ids as id}
 				<li
 					class="inline-flex items-center rounded-full border border-brand-orange/40 bg-brand-orange/10 text-gray-100 font-medium {size === 'sm'
-						? 'gap-1.5 px-2.5 py-1 text-xs'
+						? 'gap-1.5 px-2.5 py-1 text-[0.8125rem]'
 						: 'gap-2 px-3.5 py-1.5 text-sm'}"
 				>
 					<svg class="{size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4'} text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

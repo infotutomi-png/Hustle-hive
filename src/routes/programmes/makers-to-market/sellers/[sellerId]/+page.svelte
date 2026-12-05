@@ -18,7 +18,7 @@
 	{#if seller}
 		<!-- Back Link -->
 		<section class="max-w-6xl mx-auto px-5 mb-8">
-			<a href="/programmes/makers-to-market/sellers" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors duration-200">
+			<a href="/programmes/makers-to-market/sellers" class="inline-flex items-center gap-2 text-gray-300 hover:text-brand-orange transition-colors duration-200">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
 				</svg>
@@ -68,7 +68,7 @@
 			<h2 class="text-2xl md:text-3xl font-bold text-white">
 				Products by {seller.name}
 			</h2>
-			<p class="text-gray-400 mt-2">
+			<p class="text-gray-300 mt-2">
 				{seller.products.length} handmade {seller.products.length === 1 ? 'item' : 'items'} available
 			</p>
 		</section>
@@ -93,7 +93,7 @@
 							<h3 class="text-xl font-bold text-white mb-2">
 								{product.name}
 							</h3>
-							<p class="text-gray-400 text-sm mb-4 flex-1">
+							<p class="text-gray-300 text-sm mb-4 flex-1">
 								{product.description}
 							</p>
 
@@ -130,7 +130,7 @@
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 			</svg>
 			<h1 class="text-3xl font-bold text-white mb-4">Seller Not Found</h1>
-			<p class="text-gray-400 mb-8">
+			<p class="text-gray-300 mb-8">
 				We couldn't find the seller you're looking for.
 			</p>
 			<a href="/programmes/makers-to-market/sellers" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">

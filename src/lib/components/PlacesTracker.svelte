@@ -76,7 +76,7 @@
 			</ul>
 
 			<p class="text-white text-lg mt-6">{whoText}</p>
-			<p class="text-gray-400 text-sm mt-2">
+			<p class="text-gray-300 text-sm mt-2">
 				A place costs about {money(Math.round(funding.placeCost))}, and {money(c.target)} takes a whole group of {c.learners} out for the day.
 			</p>
 
@@ -115,7 +115,7 @@
 		</div>
 
 		<div class="bg-black/40 border-t border-stone-700/60 px-6 md:px-8 py-4">
-			<p class="text-gray-400 text-xs">We only offer places that sponsorship has already paid for. When a group is fully funded, extra sponsorship rolls on to the next group.</p>
+			<p class="text-gray-300 text-sm">We only offer places that sponsorship has already paid for. When a group is fully funded, extra sponsorship rolls on to the next group.</p>
 		</div>
 	</div>
 {/if}

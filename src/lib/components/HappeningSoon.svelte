@@ -55,7 +55,7 @@
 									<img src="/images/hustlehive-logo-160.webp" alt="" width="146" height="160" class="relative h-12 md:h-16 w-auto opacity-60" />
 								</div>
 							{/if}
-							<span class="hidden md:inline-block absolute top-3 left-3 px-3 py-1 bg-brand-orange text-black text-xs font-bold rounded-full">
+							<span class="hidden md:inline-block absolute top-3 left-3 px-3 py-1 bg-brand-orange text-black text-sm font-bold rounded-full">
 								{card.tagline}
 							</span>
 						</div>
@@ -80,7 +80,7 @@
 							{#if card.details.length}
 								<ul class="hidden md:flex flex-wrap gap-1.5 mb-5">
 									{#each card.details.slice(0, 2) as detail}
-										<li class="px-2.5 py-1 rounded-md bg-stone-700/50 border border-stone-600/50 text-white text-xs font-medium">
+										<li class="px-2.5 py-1 rounded-md bg-stone-700/50 border border-stone-600/50 text-white text-sm font-medium">
 											{detail}
 										</li>
 									{/each}

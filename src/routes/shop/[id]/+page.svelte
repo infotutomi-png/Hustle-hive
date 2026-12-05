@@ -14,7 +14,7 @@
 	{#if product}
 		<div class="max-w-6xl mx-auto px-5">
 			<!-- Back Link -->
-			<a href="/shop" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
+			<a href="/shop" class="inline-flex items-center gap-2 text-gray-300 hover:text-white transition-colors mb-8">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
 				</svg>
@@ -37,7 +37,7 @@
 					<h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
 						{product.name}
 					</h1>
-					<p class="text-gray-400 mb-6">
+					<p class="text-gray-300 mb-6">
 						Made by {product.maker}
 					</p>
 
@@ -47,7 +47,7 @@
 
 					<!-- Product Details -->
 					<div class="mb-8">
-						<h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Details</h3>
+						<h3 class="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-3">Details</h3>
 						<ul class="space-y-2">
 							{#each product.details as detail}
 								<li class="flex items-center gap-2 text-gray-300">
@@ -73,7 +73,7 @@
 								Buy Now
 							</button>
 						</div>
-						<p class="text-gray-500 text-sm mt-4">
+						<p class="text-gray-400 text-sm mt-4">
 							Free UK shipping on all orders
 						</p>
 					</div>
@@ -84,7 +84,7 @@
 		<!-- Product Not Found -->
 		<div class="max-w-6xl mx-auto px-5 text-center">
 			<h1 class="text-3xl font-bold text-white mb-4">Product Not Found</h1>
-			<p class="text-gray-400 mb-8">Sorry, we couldn't find that product.</p>
+			<p class="text-gray-300 mb-8">Sorry, we couldn't find that product.</p>
 			<a href="/shop" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors">
 				Back to Shop
 			</a>

@@ -67,7 +67,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Sponsor a Programme</div>
+		<div class="text-sm text-gray-300 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Sponsor a Programme</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{content.title}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">{content.intro}</p>
 		<div class="flex flex-col sm:flex-row gap-3">
@@ -225,7 +225,7 @@
 				{/if}
 
 				{#if selected.packagesNote}
-					<p class="text-gray-400 mt-6 {selected.packages.length ? 'text-sm' : ''}">{selected.packagesNote}</p>
+					<p class="text-gray-300 mt-6 {selected.packages.length ? 'text-sm' : ''}">{selected.packagesNote}</p>
 				{/if}
 				{#if !selected.packages.length}
 					<a href={enquiryHref(selected)} class="inline-flex mt-5 items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
@@ -235,7 +235,7 @@
 			</div>
 		{/key}
 
-		<p class="text-gray-400 mt-8">
+		<p class="text-gray-300 mt-8">
 			Something else in mind, like donating kit or giving your team's time?
 			<a href={enquiryHref()} class="text-brand-orange hover:underline">Talk to us</a>.
 		</p>
@@ -259,7 +259,7 @@
 				Request our sponsor briefing
 			</a>
 			{#if content.thanks}
-				<p class="text-gray-400 text-sm mt-8">{content.thanks}</p>
+				<p class="text-gray-300 text-sm mt-8">{content.thanks}</p>
 			{/if}
 		</div>
 	</section>

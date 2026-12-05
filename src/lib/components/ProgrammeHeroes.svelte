@@ -24,7 +24,7 @@
 {#if variant === 'row'}
 	<div class="mt-4 flex flex-wrap items-center gap-3">
 		{#if heroes.length}
-			<p class="text-sm text-gray-400 mr-1">Supported by</p>
+			<p class="text-sm text-gray-300 mr-1">Supported by</p>
 			{#each heroes as h}
 				{@const label = displayName(h)}
 				{#if !h.anonymous && h.logo}
@@ -36,7 +36,7 @@
 				{/if}
 			{/each}
 		{:else}
-			<p class="text-sm text-gray-400">
+			<p class="text-sm text-gray-300">
 				No Hive Heroes for {programmeName} yet. <a href={sponsorHref} class="text-brand-orange font-semibold hover:underline">Could your business be the first?</a>
 			</p>
 		{/if}
@@ -62,7 +62,7 @@
 							</div>
 						</div>
 						{#if h.supported}<p class="text-gray-300 text-sm leading-relaxed mb-2">{h.supported}</p>{/if}
-						{#if h.cohorts.length}<p class="text-gray-400 text-xs mb-2">Supported {programmeName}: {h.cohorts.join(', ')}</p>{/if}
+						{#if h.cohorts.length}<p class="text-gray-300 text-sm mb-2">Supported {programmeName}: {h.cohorts.join(', ')}</p>{/if}
 						{#if !h.anonymous && h.url}
 							<a href={h.url} target="_blank" rel="noopener noreferrer" class="mt-auto text-brand-orange text-sm font-semibold hover:underline">
 								Visit {h.name}<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>

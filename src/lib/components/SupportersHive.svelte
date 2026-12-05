@@ -83,7 +83,7 @@
 									<span class="absolute inset-0 bg-stone-700/60 group-hover:bg-brand-orange/60 group-focus-visible:bg-white transition-colors duration-200"></span>
 									<span class="absolute inset-[3px] flex flex-col items-center justify-center gap-1 bg-black text-center p-[18%]" style="clip-path: {HEX};">
 										<span class="text-2xl leading-none text-brand-orange" aria-hidden="true">+</span>
-										<span class="text-[11px] leading-tight text-gray-400 group-hover:text-white">Your business here</span>
+										<span class="text-[11px] leading-tight text-gray-300 group-hover:text-white">Your business here</span>
 									</span>
 								</a>
 							{/if}
@@ -97,7 +97,7 @@
 	<div id="supporter-panel" aria-live="polite">
 		{#if current}
 			<div class="mt-10 max-w-2xl mx-auto rounded-2xl bg-stone-900/70 border border-brand-orange/40 p-6 md:p-8 relative">
-				<button type="button" onclick={() => (selected = null)} class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-stone-800" aria-label="Close">
+				<button type="button" onclick={() => (selected = null)} class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-stone-800" aria-label="Close">
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
 				</button>
 				<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5 pr-10">
@@ -106,7 +106,7 @@
 					{/if}
 					<div>
 						<h3 class="text-2xl font-bold text-white">{displayName(current)}</h3>
-						{#if current.when}<p class="text-gray-400 text-sm">{current.when}</p>{/if}
+						{#if current.when}<p class="text-gray-300 text-sm">{current.when}</p>{/if}
 					</div>
 				</div>
 				{#if currentProgramme || current.supported}

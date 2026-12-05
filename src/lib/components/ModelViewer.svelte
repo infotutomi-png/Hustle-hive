@@ -62,6 +62,6 @@
 		<img src={poster} {alt} width="800" height="800" loading="lazy" class="w-full h-full object-contain" />
 	{/if}
 	{#if failed}
-		<p class="absolute inset-x-0 bottom-4 text-center text-gray-400 text-sm">The 3D view couldn't load on this device.</p>
+		<p class="absolute inset-x-0 bottom-4 text-center text-gray-300 text-sm">The 3D view couldn't load on this device.</p>
 	{/if}
 </div>
