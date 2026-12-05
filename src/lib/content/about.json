@@ -1,13 +1,13 @@
 {
   "heroImage": "/images/founders-darlington.webp",
   "heroImageAlt": "Hustle Hive founders Gavin Copland and Kieron Davis in Darlington",
-  "heroTitle": "About Us",
+  "heroTitle": "About us",
   "heroSubtitle": "Building futures, one skill at a time",
-  "missionTitle": "Our Mission",
+  "missionTitle": "Our mission",
   "missionText": "Hustle Hive CIC empowers people of all ages through hands-on learning, enterprise and wellbeing. We provide alternative provision for young people, creative spaces for homeschool families, and skills, mentoring and resources for adults to launch businesses. By combining entrepreneurship, innovation and mindfulness we help our community grow in confidence, resilience and opportunity.",
-  "visionTitle": "Our Vision",
+  "visionTitle": "Our vision",
   "visionText": "To create a vibrant community hub where enterprise, education, and wellbeing connect, inspiring young people and adults alike to learn by doing, build their futures, and thrive together.",
-  "valuesTitle": "Our Values",
+  "valuesTitle": "Our values",
   "values": [
     {
       "icon": "people",

@@ -93,16 +93,16 @@
 
 			<div class="grid sm:grid-cols-2 gap-3 mt-6">
 				{#if !c.fullyFunded}
-					<a href={sponsorHref} class="inline-flex justify-center items-center px-6 py-3.5 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
+					<a href={sponsorHref} class="inline-flex text-center justify-center items-center px-6 py-3.5 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
 						Help fund this programme
 					</a>
 				{/if}
 				{#if canBook}
-					<a href={c.bookingUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3.5 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 {c.fullyFunded ? 'sm:col-span-2' : ''}">
+					<a href={c.bookingUrl} target="_blank" rel="noopener noreferrer" class="inline-flex text-center justify-center items-center px-6 py-3.5 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 {c.fullyFunded ? 'sm:col-span-2' : ''}">
 						Book a place<span class="sr-only"> (opens in a new tab)</span>
 					</a>
 				{:else}
-					<a href={interestHref} class="inline-flex justify-center items-center px-6 py-3.5 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 {c.fullyFunded ? 'sm:col-span-2' : ''}">
+					<a href={interestHref} class="inline-flex text-center justify-center items-center px-6 py-3.5 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 {c.fullyFunded ? 'sm:col-span-2' : ''}">
 						Register your interest
 					</a>
 				{/if}
@@ -120,7 +120,7 @@
 						max={sliderMax}
 						{step}
 						bind:value={pretend}
-						class="w-full accent-[var(--color-brand-orange)] h-2 cursor-pointer"
+						class="w-full accent-[var(--color-brand-orange)] h-8 -my-3 cursor-pointer"
 						aria-describedby="pretend-result-{funding.id}"
 					/>
 					<p id="pretend-result-{funding.id}" class="text-white mt-3" aria-live="polite">

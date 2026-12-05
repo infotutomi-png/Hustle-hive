@@ -142,9 +142,9 @@
 				</p>
 				<a
 					href="/"
-					class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-lg transition-colors"
+					class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors"
 				>
-					Return to Homepage
+					Return to homepage
 					<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path
 							stroke-linecap="round"
@@ -266,7 +266,7 @@
 				<button
 					type="submit"
 					disabled={isSubmitting}
-					class="w-full flex items-center justify-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors duration-200 text-lg mt-6"
+					class="w-full flex items-center justify-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-black font-semibold rounded-lg transition-colors duration-200 text-lg mt-6"
 				>
 					{#if isSubmitting}
 						<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">

@@ -3,7 +3,6 @@
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import BackToTop from '$lib/components/BackToTop.svelte';
-	import MobileBookBar from '$lib/components/MobileBookBar.svelte';
 	import { organisationJsonLd } from '$lib/links';
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -36,5 +35,4 @@
 	{@render children()}
 </div>
 <Footer />
-<MobileBookBar />
 <BackToTop />

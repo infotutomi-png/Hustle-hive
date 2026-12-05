@@ -18,7 +18,7 @@
 	type="button"
 	aria-expanded={open}
 	onclick={() => (open = !open)}
-	class="{from === 'lg' ? 'lg:hidden' : 'md:hidden'} mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-stone-600 text-white font-semibold text-sm hover:border-brand-orange transition-colors duration-200 {className}"
+	class="{from === 'lg' ? 'lg:hidden' : 'md:hidden'} mt-4 inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg border border-stone-600 text-white font-semibold text-sm hover:border-brand-orange transition-colors duration-200 {className}"
 >
 	{open ? 'Show fewer' : `Show all ${total} ${noun}`}
 	<svg class="w-4 h-4 transition-transform {open ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

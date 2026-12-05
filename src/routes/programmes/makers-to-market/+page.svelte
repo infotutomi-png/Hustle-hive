@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
@@ -85,6 +86,7 @@
 
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
+		<Breadcrumbs trail={[{ label: 'Community & Youth', href: '/community' }, { label: 'Makers to Market' }]} />
 		<ProgrammeType class="mb-4" />
 		<div class="flex items-center gap-3 mb-4">
 			{@render icon('pencil', 'w-10 h-10 text-brand-orange flex-shrink-0')}
@@ -209,7 +211,7 @@
 		<section class="text-center">
 			<h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Ready to take your products to market?</h2>
 			<p class="text-gray-300 text-lg mb-8">Places are free and limited. Apply now to join the programme starting Monday 4 January 2027, running on Mondays from 6pm to 8pm.</p>
-			{@render applyButton('px-8 py-4 text-lg')}
+			{@render applyButton('w-full sm:w-auto px-8 py-4 text-lg')}
 		</section>
 	</div>
 
@@ -225,7 +227,7 @@
 		<div class="rounded-2xl bg-gradient-to-br from-stone-800/80 to-stone-900/90 border border-stone-700/50 p-8 md:p-10">
 			<div class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
 				<div class="flex-1 text-center md:text-left">
-					<h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Meet Our Makers</h2>
+					<h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Meet our makers</h2>
 					<p class="text-gray-300">
 						Browse products from our talented Makers to Market graduates. Each purchase supports a local maker on their business journey.
 					</p>

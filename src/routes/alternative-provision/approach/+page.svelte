@@ -156,7 +156,7 @@
 
 			<div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
 				<p class="text-2xl font-bold text-white">"{a.hustle100.quote}"</p>
-				<a href={a.hustle100.overviewImage} target="_blank" rel="noopener" class="inline-flex justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">View the full Hustle 100 overview</a>
+				<a href={a.hustle100.overviewImage} target="_blank" rel="noopener" class="inline-flex text-center justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">View the full Hustle 100 overview</a>
 			</div>
 		</div>
 	</section>

@@ -76,7 +76,7 @@
 	<section id="story" class="py-14 md:py-20 bg-gradient-to-b from-black via-stone-950 to-black scroll-mt-24">
 		<div class="max-w-4xl mx-auto px-5">
 			<!-- Mission Statement -->
-			<div class="text-center mb-12 md:mb-16">
+			<div class="text-left md:text-center mb-12 md:mb-16">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{about.missionTitle}</h2>
 				<p class="text-gray-300 text-lg md:text-xl leading-relaxed">
 					{about.missionText}
@@ -84,7 +84,7 @@
 			</div>
 
 			<!-- Vision -->
-			<div class="text-center mb-12 md:mb-16">
+			<div class="text-left md:text-center mb-12 md:mb-16">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{about.visionTitle}</h2>
 				<p class="text-gray-300 text-lg md:text-xl leading-relaxed">
 					{about.visionText}
@@ -93,7 +93,7 @@
 
 			<!-- Values -->
 			<div class="mb-12 md:mb-16">
-				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8 md:mb-10">{about.valuesTitle}</h2>
+				<h2 class="text-3xl md:text-4xl font-bold text-white md:text-center mb-8 md:mb-10">{about.valuesTitle}</h2>
 				<div class="grid md:grid-cols-3 gap-4 md:gap-6">
 					{#each about.values as value}
 						<!-- Phones: icon beside the text to keep the cards short -->
@@ -122,7 +122,7 @@
 
 			<!-- Meet the Team -->
 			<div id="team" class="mb-12 md:mb-16 scroll-mt-28">
-				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-8 md:mb-10">{about.foundersTitle}</h2>
+				<h2 class="text-3xl md:text-4xl font-bold text-white md:text-center mb-8 md:mb-10">{about.foundersTitle}</h2>
 				<div class="grid md:grid-cols-2 gap-6">
 					{#each about.founders as founder, i}
 						<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl p-6 md:p-8 flex flex-col items-center text-center">
@@ -143,7 +143,7 @@
 								aria-expanded={!!openBios[i]}
 								aria-controls="bio-{i}"
 								onclick={() => (openBios[i] = !openBios[i])}
-								class="md:hidden self-start mt-2 text-brand-orange font-semibold text-sm hover:underline"
+								class="md:hidden self-start -mt-1 py-3 -mb-3 text-brand-orange font-semibold text-sm hover:underline"
 							>
 								{openBios[i] ? 'Show less' : 'Read more'}
 							</button>
@@ -161,7 +161,7 @@
 					<h2 class="text-2xl md:text-3xl font-bold text-white mb-2">{about.safeguarding.heading}</h2>
 					<p class="text-gray-300">Designated Safeguarding Lead: <strong class="text-white">{about.safeguarding.dsl}</strong>. Read how we keep everyone safe and find all of our policies, including privacy and data protection.</p>
 				</div>
-				<a href={SAFEGUARDING_URL} class="inline-flex justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">Safeguarding &amp; policies</a>
+				<a href={SAFEGUARDING_URL} class="inline-flex text-center justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">Safeguarding &amp; policies</a>
 			</div>
 
 			<!-- Accreditation (whole organisation, not just Alternative Provision) -->
@@ -184,7 +184,7 @@
 
 			<!-- Partners & funders -->
 			<div id="partners" class="mb-16 scroll-mt-28">
-				<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10">Partners &amp; funders</h2>
+				<h2 class="text-3xl md:text-4xl font-bold text-white md:text-center mb-10">Partners &amp; funders</h2>
 				<div class="bg-stone-900/50 border border-stone-700/50 rounded-2xl p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
 					<img src={funding.image} alt={funding.imageAlt} width="615" height="410" loading="lazy" class="w-full max-w-[615px] mx-auto rounded-xl" />
 					<div>
@@ -207,7 +207,7 @@
 			<div class="flex flex-col sm:flex-row gap-4 justify-center">
 				<a
 					href={about.ctaHref}
-					class="inline-flex justify-center items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg"
+					class="inline-flex text-center justify-center items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg"
 				>
 					{about.ctaLabel}
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -216,7 +216,7 @@
 				</a>
 				<a
 					href={AP_URL}
-					class="inline-flex justify-center items-center gap-2 px-8 py-4 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 text-lg"
+					class="inline-flex text-center justify-center items-center gap-2 px-8 py-4 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 text-lg"
 				>
 					Explore Alternative Provision
 				</a>

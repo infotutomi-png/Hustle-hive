@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import { page } from '$app/state';
 	import Seo from '$lib/components/Seo.svelte';
 	import content from '$lib/content/sponsors.json';
@@ -6,6 +7,7 @@
 	import SupportersHive from '$lib/components/SupportersHive.svelte';
 	import HiveUnlockedOverview from '$lib/components/HiveUnlockedOverview.svelte';
 	import { SUPPORTERS_URL, supporters } from '$lib/supporters';
+	import { getFunding, money } from '$lib/funding';
 
 	type Package = { name: string; price: string; funds: string; featured?: boolean; label?: string };
 	type SupportOption = { title: string; text: string; icon?: string };
@@ -34,6 +36,16 @@
 	const fromUrl = page.url.searchParams.get('programme');
 	let selectedId = $state(programmes.some((p) => p.id === fromUrl) ? fromUrl! : programmes[0]?.id);
 	const selected = $derived(programmes.find((p) => p.id === selectedId) ?? programmes[0]);
+
+	// 'Raised so far' line: worked out from the Hive Unlocked funding records, so it always matches the programme
+	// pages. The CMS text is only used for a programme with no received payments recorded there.
+	function raisedText(p: Programme): string {
+		const f = getFunding(p.id);
+		if (!f || f.totalReceived <= 0) return p.raised ?? '';
+		const places = f.model === 'places' && f.placesFunded > 0 ? `: ${f.placesFunded} funded place${f.placesFunded === 1 ? '' : 's'}` : '';
+		return `${money(f.totalReceived)} raised so far${places}. Thank you!`;
+	}
+	const raised = $derived(raisedText(selected));
 
 	/** Contact form link with the sponsorship subject and a starter message filled in. */
 	function enquiryHref(programme?: Programme, pkg?: Package, option?: SupportOption) {
@@ -67,14 +79,14 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<div class="text-sm text-gray-300 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Sponsor a Programme</div>
+		<Breadcrumbs trail={[{ label: 'Sponsor a programme' }]} />
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{content.title}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">{content.intro}</p>
 		<div class="flex flex-col sm:flex-row gap-3">
-			<a href="#packages" class="inline-flex justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
+			<a href="#packages" class="inline-flex text-center justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
 				See sponsor packages
 			</a>
-			<a href={enquiryHref()} class="inline-flex justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">
+			<a href={enquiryHref()} class="inline-flex text-center justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">
 				Request our sponsor briefing
 			</a>
 		</div>
@@ -148,8 +160,8 @@
 						{#if selected.programmeHref}
 							<a href={selected.programmeHref} class="inline-flex items-center gap-2 mt-3 text-brand-orange font-semibold hover:underline">About this programme <span aria-hidden="true">&rarr;</span></a>
 						{/if}
-						{#if selected.raised}
-							<p class="inline-block mt-4 px-4 py-2 rounded-full bg-green-500/15 border border-green-500/30 text-green-300 font-semibold text-sm">{selected.raised}</p>
+						{#if raised}
+							<p class="inline-block mt-4 px-4 py-2 rounded-full bg-green-500/15 border border-green-500/30 text-green-300 font-semibold text-sm">{raised}</p>
 						{/if}
 					</div>
 				</div>
@@ -228,7 +240,7 @@
 					<p class="text-gray-300 mt-6 {selected.packages.length ? 'text-sm' : ''}">{selected.packagesNote}</p>
 				{/if}
 				{#if !selected.packages.length}
-					<a href={enquiryHref(selected)} class="inline-flex mt-5 items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
+					<a href={enquiryHref(selected)} class="w-full sm:w-auto justify-center text-center inline-flex mt-5 items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
 						Ask about sponsoring {selected.name}
 					</a>
 				{/if}
@@ -255,7 +267,7 @@
 		<div class="rounded-2xl bg-stone-900/50 border border-stone-700/50 p-8 md:p-12 text-center">
 			<h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{content.ctaHeading}</h2>
 			<p class="text-lg text-gray-300 mb-6">{content.ctaText}</p>
-			<a href={enquiryHref()} class="inline-flex justify-center items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+			<a href={enquiryHref()} class="w-full sm:w-auto text-center inline-flex justify-center items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
 				Request our sponsor briefing
 			</a>
 			{#if content.thanks}

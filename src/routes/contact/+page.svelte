@@ -42,7 +42,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Hero Section -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
+		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact us</h1>
 		<p class="text-lg md:text-xl text-gray-300">
 			We'd love to hear from you
 		</p>
@@ -73,7 +73,7 @@
 		<div class="grid md:grid-cols-2 gap-12">
 				<!-- Contact Info -->
 				<div>
-					<h2 class="text-3xl font-bold text-white mb-6">Get in Touch</h2>
+					<h2 class="text-3xl font-bold text-white mb-6">Get in touch</h2>
 					<p class="text-gray-300 text-lg mb-8">
 						Whether you have questions about our programmes, want to partner with us, or just want to say hello, we're here to help.
 					</p>
@@ -117,7 +117,7 @@
 								</svg>
 							</div>
 							<div>
-								<h3 class="text-xl font-semibold text-white mb-1">Call Us</h3>
+								<h3 class="text-xl font-semibold text-white mb-1">Call us</h3>
 								<a href="tel:+447593975681" class="text-gray-300 hover:text-brand-orange transition-colors duration-200">
 									07593 975681
 								</a>
@@ -133,7 +133,7 @@
 								</svg>
 							</div>
 							<div>
-								<h3 class="text-xl font-semibold text-white mb-1">Visit Us</h3>
+								<h3 class="text-xl font-semibold text-white mb-1">Visit us</h3>
 								<address class="not-italic text-gray-300">
 									{company.businessAddress}
 								</address>
@@ -155,22 +155,22 @@
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 								</svg>
 							</div>
-							<h2 class="text-2xl font-bold text-white mb-2">Message Sent!</h2>
+							<h2 class="text-2xl font-bold text-white mb-2">Message sent!</h2>
 							<p class="text-gray-300 mb-6">
 								Thank you for getting in touch. We'll get back to you as soon as possible.
 							</p>
 							<a
 								href="/"
-								class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-lg transition-colors"
+								class="inline-flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors"
 							>
-								Return to Homepage
+								Return to homepage
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
 								</svg>
 							</a>
 						</div>
 					{:else}
-						<h2 class="text-2xl font-bold text-white mb-6">Send us a Message</h2>
+						<h2 class="text-2xl font-bold text-white mb-6">Send us a message</h2>
 						<form
 							method="POST"
 							use:enhance={({ formData }) => {
@@ -290,7 +290,7 @@
 		<div class="border-t border-stone-700/50 pt-12">
 			<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
 				<div>
-					<h2 id="find-us-heading" class="text-3xl font-bold text-white mb-3">Find Us</h2>
+					<h2 id="find-us-heading" class="text-3xl font-bold text-white mb-3">Find us</h2>
 					<address class="not-italic text-gray-300 text-lg">{company.businessAddress}</address>
 					<p class="text-gray-300 mt-2">{arrivalInfo}</p>
 				</div>
@@ -298,7 +298,7 @@
 					href={MAPS_DIRECTIONS_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 w-full md:w-auto flex-shrink-0"
+					class="inline-flex text-center items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 w-full md:w-auto flex-shrink-0"
 				>
 					Get directions
 					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

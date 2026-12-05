@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SubjectTags from '$lib/components/SubjectTags.svelte';
 	import programmesContent from '$lib/content/programmes.json';
@@ -98,17 +99,17 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<div class="text-sm text-gray-300 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Community &amp; Youth</div>
+		<Breadcrumbs trail={[{ label: 'Community & Youth' }]} />
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{programmesContent.communityTitle}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">
 			{programmesContent.communityIntro}
 		</p>
 		<div class="flex flex-col sm:flex-row gap-3">
-			<a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
+			<a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex text-center justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">
 				Book a course
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
 			</a>
-			<a href="#programmes" class="inline-flex justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Our programmes</a>
+			<a href="#programmes" class="inline-flex text-center justify-center items-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Our programmes</a>
 		</div>
 
 		{#if audiences.length > 1}
@@ -160,7 +161,7 @@
 						{#each homeEd as p, i}<a href={p.href} class="text-emerald-300 font-semibold hover:underline">{p.title}</a>{i < homeEd.length - 2 ? ', ' : i === homeEd.length - 2 ? ' and ' : ''}{/each}
 					</p>
 				</div>
-				<a href="?type=home-education#programmes" onclick={showHomeEd} class="inline-flex justify-center items-center px-6 py-3 rounded-lg border border-emerald-400 text-emerald-300 hover:bg-emerald-400 hover:text-black font-semibold transition-colors duration-200 flex-shrink-0">
+				<a href="?type=home-education#programmes" onclick={showHomeEd} class="inline-flex text-center justify-center items-center px-6 py-3 rounded-lg border border-emerald-400 text-emerald-300 hover:bg-emerald-400 hover:text-black font-semibold transition-colors duration-200 flex-shrink-0">
 					Show home-education courses
 				</a>
 			</div>
@@ -184,7 +185,7 @@
 						type="button"
 						onclick={() => choose(t.value)}
 						aria-pressed={pressed}
-						class="px-4 py-2 rounded-full border text-sm font-semibold transition-colors duration-200 {pressed
+						class="inline-flex items-center min-h-11 px-4 py-2 rounded-full border text-sm font-semibold transition-colors duration-200 {pressed
 							? 'bg-brand-orange border-brand-orange text-black'
 							: 'border-stone-600 text-gray-200 hover:border-brand-orange'}"
 					>
@@ -323,7 +324,7 @@
 				<h2 class="text-3xl font-bold text-white mb-3">Holiday clubs, workshops &amp; courses</h2>
 				<p class="text-gray-300 text-lg">See what's coming up, check availability and book a place online.</p>
 			</div>
-			<a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">
+			<a href={BOOKINGS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex text-center justify-center items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">
 				See dates &amp; book
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
 			</a>
@@ -340,7 +341,7 @@
 				<h2 class="text-3xl font-bold text-white mb-3">Get in touch</h2>
 				<p class="text-gray-300 text-lg">Questions about a programme, a holiday club, or getting involved? We'd love to hear from you.</p>
 			</div>
-			<a href={contactHref('general')} class="inline-flex justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">Contact us</a>
+			<a href={contactHref('general')} class="inline-flex text-center justify-center px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">Contact us</a>
 		</div>
 	</section>
 </main>

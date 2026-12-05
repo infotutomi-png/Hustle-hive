@@ -21,10 +21,10 @@
 		{
 			title: 'About',
 			links: [
-				{ label: 'About Us', href: '/about' },
+				{ label: 'About us', href: '/about' },
 				{ label: 'Meet the team', href: '/about#team' },
 				{ label: 'Safeguarding & policies', href: SAFEGUARDING_URL },
-				{ label: 'Contact Us', href: '/contact' }
+				{ label: 'Contact us', href: '/contact' }
 			]
 		},
 		{
@@ -92,7 +92,7 @@
 									target={link.external ? '_blank' : undefined}
 									rel={link.external ? 'noopener noreferrer' : undefined}
 									download={link.download ? 'Hustle-Hive-Commissioner-Pack.pdf' : undefined}
-									class="inline-flex items-center gap-1.5 text-gray-300 hover:text-brand-orange transition-colors duration-200"
+									class="inline-flex items-center gap-1.5 py-1 -my-1 text-gray-300 hover:text-brand-orange transition-colors duration-200"
 								>
 									{link.label}
 									{#if link.external}

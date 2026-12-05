@@ -3,7 +3,6 @@
 	// appears while they scroll back up (once well down a page) and fades away about 2.5 seconds after they stop.
 	// It stays while the pointer is over it or it has keyboard focus.
 	import { fade } from 'svelte/transition';
-	import { bookBar } from '$lib/bookBar.svelte';
 
 	const HIDE_AFTER_MS = 2500;
 
@@ -49,7 +48,7 @@
 		onfocus={() => (held = true)}
 		onblur={() => (held = false)}
 		aria-label="Back to top"
-		class="fixed {bookBar.visible ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]'} right-4 z-30 w-10 h-10 rounded-full bg-stone-900/85 border border-stone-600 text-brand-orange backdrop-blur-sm shadow-lg hover:border-brand-orange hover:bg-stone-800 transition-[color,background-color,border-color,bottom] duration-200 flex items-center justify-center"
+		class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 w-10 h-10 rounded-full bg-stone-900/85 border border-stone-600 text-brand-orange backdrop-blur-sm shadow-lg hover:border-brand-orange hover:bg-stone-800 transition-colors duration-200 flex items-center justify-center"
 	>
 		<svg class="w-[1.125rem] h-[1.125rem]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />

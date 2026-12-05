@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import MoreProgrammes from '$lib/components/MoreProgrammes.svelte';
 	// Creatureverse: Rift Battles: programme page with Hive Unlocked community funding.
 	// Funding figures, cohorts and contributions: src/lib/content/funding.json (CMS: Hive Unlocked funding).
@@ -106,13 +107,11 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-14">
-		<div class="text-sm text-gray-300 mb-3">
-			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / Creatureverse: Rift Battles
-		</div>
+		<Breadcrumbs trail={[{ label: 'Community & Youth', href: '/community' }, { label: 'Creatureverse: Rift Battles' }]} />
 		<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 			<div>
 				<ProgrammeType class="mb-4" />
-				<h1 class="text-4xl md:text-6xl font-bold text-white mb-3">Creatureverse: Rift Battles</h1>
+				<h1 class="text-4xl md:text-6xl lg:text-5xl xl:text-6xl font-bold text-white mb-3">Creatureverse: Rift Battles</h1>
 				<p class="text-2xl md:text-3xl font-bold text-brand-orange leading-tight mb-5">Imagine it. Design it. Create it. Battle it.</p>
 				<p class="text-gray-300 text-lg leading-relaxed mb-6">
 					Young people design their own creature, turn it into a 3D-printed collectible, create its trading card, then take it into battle. They don't just collect: they become the creators.
@@ -124,10 +123,10 @@
 				</ul>
 				<SubjectTags class="mb-7" />
 				<div class="flex flex-col sm:flex-row gap-3">
-					<a href={interestHref} class="inline-flex justify-center items-center gap-2 px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+					<a href={interestHref} class="inline-flex text-center justify-center items-center gap-2 px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
 						Register your interest
 					</a>
-					<a href={sponsorHref} class="inline-flex justify-center items-center gap-2 px-7 py-4 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+					<a href={sponsorHref} class="inline-flex text-center justify-center items-center gap-2 px-7 py-4 border border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
 						Become a sponsor
 					</a>
 				</div>
@@ -291,7 +290,7 @@
 			<p class="text-gray-300 text-lg leading-relaxed mb-6 max-w-3xl">
 				Registering interest is free and there's nothing to pay now. As sponsorship comes in, the price can keep falling. We'll confirm the dates and the final price before you book.
 			</p>
-			<a href={interestHref} class="inline-flex justify-center items-center px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
+			<a href={interestHref} class="w-full sm:w-auto text-center inline-flex justify-center items-center px-7 py-4 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 text-lg">
 				Register your interest
 			</a>
 		</section>
