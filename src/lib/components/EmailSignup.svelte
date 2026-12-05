@@ -20,7 +20,7 @@
 	} | null);
 </script>
 
-<section id="mailing-list" class="pt-6 pb-8 md:py-16 bg-black scroll-mt-24">
+<section id="mailing-list" class="py-6 md:py-16 bg-black scroll-mt-24">
 	<div class="max-w-3xl mx-auto px-5">
 		<div class="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-5 md:p-10">
 			{#if form?.subscribed}
@@ -34,14 +34,13 @@
 					<p class="text-gray-300">We'll email you when new holiday clubs, workshops and courses open.</p>
 				</div>
 			{:else}
-				<div class="flex items-start gap-4 mb-5 md:mb-7">
-					<svg class="w-10 h-10 md:w-12 md:h-12 text-brand-orange flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+				<!-- Envelope above the heading, so the heading, text, field, checkbox and privacy note all share one left edge -->
+				<div class="mb-6 md:mb-8">
+					<svg class="w-8 h-8 md:w-10 md:h-10 text-brand-orange mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
 					</svg>
-					<div>
-						<h2 class="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">{heading}</h2>
-						<p class="text-gray-300">New holiday clubs, workshops, courses and funded places, straight to your inbox.</p>
-					</div>
+					<h2 class="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight text-balance">{heading}</h2>
+					<p class="text-gray-300 text-pretty">New holiday clubs, workshops, courses and funded places, straight to your&nbsp;inbox.</p>
 				</div>
 
 				<form
@@ -67,8 +66,8 @@
 
 					<div>
 						<label for="signup-email" class="sr-only">Email address</label>
-						<div class="flex gap-2">
-							<div class="flex-1 min-w-0">
+						<!-- Phones: field and button each full width, stacked. Bigger screens: side by side. Both 48px tall. -->
+						<div class="flex flex-col sm:flex-row gap-3">
 							<input
 								type="email"
 								id="signup-email"
@@ -77,20 +76,19 @@
 								required
 								value={form?.signupValues?.email ?? ''}
 								aria-invalid={!!form?.signupErrors?.email}
-								class="w-full px-4 py-3 bg-stone-800 border border-stone-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange transition-colors duration-200"
-								placeholder="Enter your email address"
+								class="w-full sm:flex-1 min-w-0 h-12 px-4 bg-stone-800 border border-stone-600 rounded-lg text-base text-white placeholder-gray-400 focus:outline-none focus:border-brand-orange transition-colors duration-200"
+								placeholder="Your email address"
 							/>
-							</div>
 							<button
 								type="submit"
 								disabled={isSubmitting}
-								class="px-5 md:px-8 py-3 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-black font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap"
+								class="w-full sm:w-auto h-12 px-8 bg-brand-orange hover:bg-brand-orange-dark disabled:bg-brand-orange/50 disabled:cursor-not-allowed text-black text-base font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap"
 							>
 								{isSubmitting ? 'Signing up...' : 'Sign up'}
 							</button>
 						</div>
 						{#if form?.signupErrors?.email}
-							<p class="text-red-400 text-sm mt-1">{form.signupErrors.email}</p>
+							<p class="text-red-400 text-sm mt-2">{form.signupErrors.email}</p>
 						{/if}
 					</div>
 
@@ -102,14 +100,14 @@
 								value="yes"
 								required
 								aria-invalid={!!form?.signupErrors?.consent}
-								class="mt-1 w-5 h-5 flex-shrink-0 accent-brand-orange"
+								class="m-0 mt-0.5 w-5 h-5 flex-shrink-0 accent-brand-orange"
 							/>
-							<span class="text-gray-300 text-sm leading-relaxed">
+							<span class="text-gray-300 text-sm leading-relaxed text-pretty">
 								I'm happy to receive emails from Hustle Hive about new holiday clubs, workshops and courses. I can unsubscribe at any time.
 							</span>
 						</label>
 						{#if form?.signupErrors?.consent}
-							<p class="text-red-400 text-sm mt-1">{form.signupErrors.consent}</p>
+							<p class="text-red-400 text-sm mt-2">{form.signupErrors.consent}</p>
 						{/if}
 					</div>
 

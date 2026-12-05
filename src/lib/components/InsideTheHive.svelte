@@ -1,42 +1,41 @@
 <script lang="ts">
-	// "Inside Hustle HQ" for the homepage: three labelled photos of the kit.
-	// Edit in src/lib/content/inside-the-hive.json (or the CMS). The first three photos with a label are shown.
+	// "Inside Hustle HQ" for the homepage: up to four labelled photos of the real kit.
+	// Edit in src/lib/content/inside-the-hive.json (or the CMS). The first four photos with a label are shown.
 	import content from '$lib/content/inside-the-hive.json';
+	import { noOrphan } from '$lib/text';
 
-	const photos = content.photos.filter((p) => p.title?.trim()).slice(0, 3);
+	const photos = content.photos.filter((p) => p.title?.trim()).slice(0, 4);
+	// Phones show two per row, so with an odd number the last one is left out there (it shows on bigger screens)
+	const hideLastOnPhones = photos.length > 1 && photos.length % 2 === 1;
+	const desktopCols = photos.length >= 4 ? 'md:grid-cols-4' : photos.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
 </script>
 
 {#if photos.length}
 	<section aria-labelledby="hq-home" class="py-6 md:py-20 bg-gradient-to-b from-stone-950 to-black">
 		<div class="max-w-6xl mx-auto px-5">
-			<div class="mb-5 md:mb-8 md:text-center">
-				<h2 id="hq-home" class="text-3xl md:text-4xl font-bold text-white border-l-4 border-brand-orange pl-3 md:border-0 md:pl-0">{content.heading}</h2>
-				<p class="text-gray-200 mt-2 md:text-lg">{content.caption}</p>
+			<div class="mb-6 md:mb-8 md:text-center">
+				<h2 id="hq-home" class="section-heading-bar md:before:hidden text-[clamp(1.5rem,8vw,1.875rem)] md:text-4xl font-bold text-white">{content.heading}</h2>
+				<p class="text-gray-200 mt-2 md:text-lg text-pretty">{noOrphan(content.caption)}</p>
 			</div>
 
-			<!-- Phones: a row you swipe through, about two cards on screen with the next one peeking in.
-			     Bigger screens: three across. Focusable so keyboard users can scroll it too. -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<ul
-				tabindex="0"
-				class="flex md:grid md:grid-cols-3 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 -mx-5 px-5 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl"
-				aria-label={content.heading}
-			>
-				{#each photos as photo}
-					<li class="w-[58%] sm:w-[40%] md:w-auto flex-shrink-0 snap-start rounded-xl md:rounded-2xl overflow-hidden bg-stone-900/70 border border-stone-700/60 flex flex-col">
+			<!-- Two by two on phones, one row on bigger screens. Every photo is cropped to the same 4:3 shape,
+			     and each card is a subgrid of its row (photo, label, small line) so neighbouring labels line up. -->
+			<ul class="grid grid-cols-2 {desktopCols} gap-3 md:gap-5" aria-label={content.heading}>
+				{#each photos as photo, i}
+					<li
+						class="{hideLastOnPhones && i === photos.length - 1 ? 'hidden md:grid' : 'grid'} grid-rows-subgrid row-span-3 gap-y-0 rounded-xl md:rounded-2xl overflow-hidden bg-stone-900/70 border border-stone-700/60"
+					>
 						<img
 							src={photo.image}
 							alt={photo.alt}
 							loading="lazy"
 							decoding="async"
-							width="400"
-							height="400"
-							class="w-full aspect-square object-cover"
+							width="900"
+							height="675"
+							class="w-full aspect-[4/3] object-cover"
 						/>
-						<div class="px-3.5 py-3 md:px-5 md:py-4">
-							<p class="text-white font-bold text-base md:text-lg leading-tight">{photo.title}</p>
-							{#if photo.subtitle}<p class="text-gray-200 text-sm leading-snug mt-1">{photo.subtitle}</p>{/if}
-						</div>
+						<p class="px-3 pt-3 md:px-4 md:pt-4 text-white font-bold text-base md:text-lg leading-tight text-balance">{photo.title}</p>
+						<p class="px-3 pt-1 pb-3 md:px-4 md:pb-4 text-gray-300 text-sm leading-snug text-balance">{photo.subtitle}</p>
 					</li>
 				{/each}
 			</ul>

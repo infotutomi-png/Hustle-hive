@@ -31,12 +31,12 @@
 	];
 </script>
 
-<!-- Phones: two by two, so the words can be bigger. Bigger screens: four across.
-     The 1px gap shows the background through as the dividing lines. -->
+<!-- Phones: two by two, so the words can be bigger, left-aligned like the rest of the hero.
+     Bigger screens: four across, centred like the hero there. The 1px gap shows the background through as the dividing lines. -->
 <ul class="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-stone-700/60 border border-stone-700/60 max-w-3xl mx-auto {className}" aria-label="Why choose Hustle Hive">
 	{#each items as item}
 		<li class="bg-stone-900">
-			<a href={item.href} class="flex flex-col items-center justify-start gap-1 sm:gap-1.5 h-full px-2 sm:px-1 py-2.5 sm:py-3 md:py-4 text-center hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange transition-colors duration-200">
+			<a href={item.href} class="flex flex-col items-start md:items-center gap-2 h-full p-3 md:py-4 md:px-2 text-left md:text-center text-balance hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange transition-colors duration-200">
 				<svg class="w-6 h-6 md:w-7 md:h-7 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					{#each item.paths as d}<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" {d} />{/each}
 				</svg>

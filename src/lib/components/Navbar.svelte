@@ -6,6 +6,10 @@
 
 	let mobileMenuOpen = $state(false);
 
+	// Once the page has scrolled, the bar slims down (smaller logo, less padding) so it covers less of the page
+	let scrollY = $state(0);
+	const compact = $derived(scrollY > 24);
+
 	function toggleMenu() {
 		mobileMenuOpen = !mobileMenuOpen;
 	}
@@ -43,17 +47,17 @@
 		item.section.some((s) => page.url.pathname === s || page.url.pathname.startsWith(s + '/'));
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} bind:scrollY />
 
 <nav class="fixed top-0 left-0 right-0 z-50" data-track="menu">
-	<div class="mx-5 mt-4">
+	<div class="mx-5 transition-[margin] duration-200 {compact ? 'mt-2' : 'mt-4'}">
 		<!-- Dark frosted glass, so the logo stays readable over bright photos -->
-		<div class="backdrop-blur-md backdrop-saturate-150 bg-stone-900/75 border border-white/15 shadow-lg shadow-black/30 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3">
+		<div class="backdrop-blur-md backdrop-saturate-150 bg-stone-900/75 border border-white/15 shadow-lg shadow-black/30 rounded-xl px-4 sm:px-6 transition-[padding] duration-200 {compact ? 'py-1.5' : 'py-2.5 sm:py-3'}">
 			<div class="flex items-center justify-between max-w-7xl mx-auto">
 				<!-- Logo -->
 				<a href="/" class="flex items-center gap-2.5">
-					<img src="/images/hustlehive-logo-160.webp" alt="Hustle Hive" width="146" height="160" class="h-12 w-auto" />
-					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="h-[1.85rem] w-auto" />
+					<img src="/images/hustlehive-logo-160.webp" alt="Hustle Hive" width="146" height="160" class="{compact ? 'h-9' : 'h-12'} w-auto transition-[height] duration-200" />
+					<img src="/images/logo-title-48.webp" alt="" width="268" height="48" class="{compact ? 'h-6' : 'h-[1.85rem]'} w-auto transition-[height] duration-200" />
 				</a>
 
 				<!-- Navigation Links -->

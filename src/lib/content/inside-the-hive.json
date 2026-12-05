@@ -14,29 +14,29 @@
       "image": "/images/hq-3d-printer.webp",
       "alt": "The Bambu Lab 3D printer printing a green part",
       "title": "3D printing",
-      "subtitle": "Bambu Lab multi-colour printer"
+      "subtitle": "Bambu Lab P2S"
     },
     {
       "image": "/images/hq-cutting-machine.webp",
       "alt": "A Cricut Maker 4 cutting machine with its safety rules on the wall above",
       "title": "Create and cut",
-      "subtitle": "Cricut cutting machine"
+      "subtitle": "Cricut Maker 4"
     },
     {
       "image": "/images/hq-heat-press.webp",
       "alt": "An auto heat press with heat-resistant gloves beside it",
       "title": "Heat press",
-      "subtitle": "Custom T-shirts and products"
-    },
-    {
-      "image": "/images/hq-mug-press.webp",
-      "alt": "A Cricut Mug Press on a heat-resistant mat",
-      "title": "",
-      "subtitle": ""
+      "subtitle": "Custom T-shirts"
     },
     {
       "image": "/images/hq-sublimation-printer.webp",
       "alt": "The Epson sublimation printer with a Hustle Hive safety sheet on top",
+      "title": "Sublimation printing",
+      "subtitle": "Epson printer"
+    },
+    {
+      "image": "/images/hq-mug-press.webp",
+      "alt": "A Cricut Mug Press on a heat-resistant mat",
       "title": "",
       "subtitle": ""
     },
