@@ -9,7 +9,7 @@
 	const r = home.reviews;
 </script>
 
-<section aria-labelledby="reviews-heading" class="py-4 md:py-8 bg-black">
+<section aria-labelledby="reviews-heading" class="py-6 md:py-8 bg-black">
 	<div class="max-w-4xl mx-auto px-5">
 		<div class="rounded-2xl bg-stone-900/70 border border-stone-700/60 p-5 md:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
 			<!-- Google "G" beside the heading, with the stars under the heading (so the heading keeps its full width) -->

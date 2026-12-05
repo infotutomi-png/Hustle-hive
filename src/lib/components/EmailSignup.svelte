@@ -20,7 +20,7 @@
 	} | null);
 </script>
 
-<section id="mailing-list" class="pt-6 pb-8 md:py-16 bg-black scroll-mt-24">
+<section id="mailing-list" class="py-6 md:py-16 bg-black scroll-mt-24">
 	<div class="max-w-3xl mx-auto px-5">
 		<div class="bg-brand-orange/10 border border-brand-orange/30 rounded-2xl p-5 md:p-10">
 			{#if form?.subscribed}

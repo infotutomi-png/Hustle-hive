@@ -17,7 +17,7 @@
 </script>
 
 <!-- Compact hero so the top of the Happening Soon cards shows on a typical laptop screen -->
-<section class="relative overflow-hidden bg-black pt-28 pb-8 md:pt-36 md:pb-12">
+<section class="relative overflow-hidden bg-black pt-28 pb-6 md:pt-36 md:pb-12">
 	<!-- Subtle orange honeycomb (inline SVG), fading out towards the edges -->
 	<div class="honeycomb absolute inset-0" aria-hidden="true">
 		<Honeycomb id="hero-honeycomb" />
@@ -48,7 +48,7 @@
 				<!-- Icon and "who it's for" label on top, so the title gets the full width and stays on one line -->
 				<a
 					href={pathway.href}
-					class="group grid grid-rows-subgrid row-span-2 sm:row-span-4 content-start rounded-2xl {i === 0 ? 'bg-brand-orange sm:bg-stone-900/80 border-brand-orange sm:border-stone-700' : 'bg-stone-900/80 border-brand-orange sm:border-stone-700'} border-2 hover:border-brand-orange p-4 sm:p-5 md:p-6 transition-colors duration-200"
+					class="group grid grid-rows-subgrid row-span-2 sm:row-span-4 content-start rounded-2xl {i === 0 ? 'bg-brand-orange sm:bg-stone-900/80 border-brand-orange sm:border-stone-700' : 'bg-stone-900/80 border-brand-orange sm:border-stone-700'} border-2 hover:border-brand-orange p-3 sm:p-5 md:p-6 transition-colors duration-200"
 				>
 					<span class="hidden sm:flex items-center gap-3 mb-2 sm:mb-3">
 						<span class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0" aria-hidden="true">

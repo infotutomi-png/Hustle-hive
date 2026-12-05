@@ -2,13 +2,12 @@
 	// "Become a Hive Hero" box for the homepage: points businesses and individuals to sponsorship
 	// and the people who already support us. "Become a Hive Hero" is the small label; the headline says why.
 	// An orange border, faint honeycomb and glow mark Hive Heroes out as its own initiative.
-	// data-book-bar="hide": the phone "Book a course" button steps aside here, so this box's button stands alone.
 	import { SPONSORS_URL } from '$lib/links';
 	import { SUPPORTERS_URL } from '$lib/supporters';
 	import Honeycomb from '$lib/components/Honeycomb.svelte';
 </script>
 
-<section aria-labelledby="hive-hero-home" data-book-bar="hide" class="py-4 md:py-10 bg-black">
+<section aria-labelledby="hive-hero-home" class="py-6 md:py-10 bg-black">
 	<div class="max-w-4xl mx-auto px-5">
 		<div class="relative overflow-hidden rounded-2xl bg-stone-900 border border-brand-orange/50 p-5 md:p-10">
 			<!-- Honeycomb strongest in the top-right corner, fading out before it reaches the text -->

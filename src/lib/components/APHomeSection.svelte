@@ -17,7 +17,7 @@
 	];
 </script>
 
-<section id="alternative-provision" aria-labelledby="ap-home" class="pt-10 pb-8 md:py-24 bg-stone-950 border-y border-stone-800 scroll-mt-24">
+<section id="alternative-provision" aria-labelledby="ap-home" class="py-10 md:py-24 bg-stone-950 border-y border-stone-800 scroll-mt-24">
 	<div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
 		<div>
 			<p class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-3 text-balance">For schools &amp; local authorities</p>

@@ -189,12 +189,12 @@ collections:
             name: photos
             widget: list
             summary: "{{fields.title}} {{fields.alt}}"
-            hint: "The homepage shows the first three photos that have a label"
+            hint: "The homepage shows the first four photos that have a label (cropped to a 4:3 landscape shape)"
             fields:
-              - { label: "Photo (square works best)", name: image, widget: image }
+              - { label: "Photo (keep the equipment in the middle)", name: image, widget: image }
               - { label: "Photo description (for screen readers)", name: alt, widget: string }
               - { label: "Label (shown on the homepage)", name: title, widget: string, required: false, hint: "e.g. 3D printing" }
-              - { label: "Small line under the label", name: subtitle, widget: string, required: false, hint: "e.g. Bambu Lab multi-colour printer" }
+              - { label: "Small line under the label", name: subtitle, widget: string, required: false, hint: "Keep it short, e.g. Cricut Maker 4" }
 
   # ---------------------------------------------------------------------------
   # ABOUT PAGE
