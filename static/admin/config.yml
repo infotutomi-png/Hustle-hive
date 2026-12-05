@@ -593,6 +593,50 @@ collections:
                       - { label: "Answer", name: a, widget: text }
 
   # ---------------------------------------------------------------------------
+  # PARENT FAQs (Community & Youth page and Alternative Provision page)
+  # ---------------------------------------------------------------------------
+  - name: parentFaqs
+    label: "Parent FAQs"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: parentFaqs
+        label: "Questions from parents"
+        file: "src/lib/content/parent-faqs.json"
+        fields:
+          - label: "Community & Youth page"
+            name: community
+            widget: object
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Intro", name: intro, widget: string, required: false }
+              - label: "Questions"
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: "Question", name: q, widget: string }
+                  - { label: "Answer", name: a, widget: text }
+                  - { label: "Link label (optional)", name: linkLabel, widget: string, required: false }
+                  - { label: "Link address (optional)", name: linkHref, widget: string, required: false }
+          - label: "Alternative Provision page (parents and carers)"
+            name: alternativeProvision
+            widget: object
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Intro", name: intro, widget: string, required: false }
+              - label: "Questions"
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: "Question", name: q, widget: string }
+                  - { label: "Answer", name: a, widget: text }
+                  - { label: "Link label (optional)", name: linkLabel, widget: string, required: false }
+                  - { label: "Link address (optional)", name: linkHref, widget: string, required: false }
+
+  # ---------------------------------------------------------------------------
   # PROGRAMMES LIST PAGE (now the Community & Youth page)
   # ---------------------------------------------------------------------------
   - name: programmes

@@ -4,6 +4,8 @@
 	import programmesContent from '$lib/content/programmes.json';
 	import { activeProgrammes } from '$lib/programmes';
 	import { BOOKINGS_URL, contactHref, isExternal } from '$lib/links';
+	import FaqSection from '$lib/components/FaqSection.svelte';
+	import parentFaqs from '$lib/content/parent-faqs.json';
 	import ProgrammeType from '$lib/components/ProgrammeType.svelte';
 	import { PROGRAMME_TYPES } from '$lib/programmeTypes';
 	import { AUDIENCES, audienceInfo } from '$lib/audiences';
@@ -327,6 +329,9 @@
 			</a>
 		</div>
 	</section>
+
+	<!-- Questions from parents (edit in parent-faqs.json / the CMS) -->
+	<FaqSection id="faqs" {...parentFaqs.community} class="mb-16" />
 
 	<!-- Community contact -->
 	<section id="contact" class="max-w-6xl mx-auto px-5 scroll-mt-28">

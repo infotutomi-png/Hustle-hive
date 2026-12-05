@@ -3,6 +3,8 @@
 	import APNav from '$lib/components/ap/APNav.svelte';
 	import TickList from '$lib/components/ap/TickList.svelte';
 	import JumpTo from '$lib/components/JumpTo.svelte';
+	import FaqSection from '$lib/components/FaqSection.svelte';
+	import parentFaqs from '$lib/content/parent-faqs.json';
 	import ShowAll from '$lib/components/ShowAll.svelte';
 	import { folded } from '$lib/showMore';
 	import content from '$lib/content/alternative-provision.json';
@@ -17,6 +19,7 @@
 		{ href: '#services', label: 'Placements' },
 		{ href: '#days', label: 'Experience days' },
 		{ href: '#gallery', label: 'Gallery' },
+		{ href: '#parents', label: 'Parents & carers' },
 		{ href: '#contact', label: 'Contact' }
 	];
 
@@ -165,6 +168,9 @@
 		</div>
 		<ShowAll bind:open={allPhotos} total={o.gallery.length} noun="photos" />
 	</section>
+
+	<!-- Questions from parents and carers (edit in parent-faqs.json / the CMS) -->
+	<FaqSection id="parents" {...parentFaqs.alternativeProvision} class="mb-20" />
 
 	<!-- AP contact -->
 	<section id="contact" class="max-w-6xl mx-auto px-5 scroll-mt-28">
