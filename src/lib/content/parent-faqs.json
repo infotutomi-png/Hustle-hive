@@ -65,11 +65,13 @@
   },
   "alternativeProvision": {
     "heading": "Questions from parents and carers",
-    "intro": "Placements are arranged with your child's school or local authority. Here's what families usually want to know.",
+    "intro": "Placements are usually arranged through your child's school or local authority. Here's what families usually want to know.",
     "items": [
       {
         "q": "How does my child get a place?",
-        "a": "Placements are arranged by a school or local authority, as part of an agreed plan for your child's education. If you think Hustle Hive could help your child, the first step is to talk to their school. You're also welcome to contact us with any questions."
+        "a": "Most placements come through a referral from your child's school or local authority, as part of an agreed plan for their education. If you think Hustle Hive could help your child, you're also welcome to speak to us directly, and we can talk it through with you.",
+        "linkLabel": "Talk to us about a placement",
+        "linkHref": "/contact?subject=school-referral#contact-form"
       },
       {
         "q": "Who pays for the placement?",
