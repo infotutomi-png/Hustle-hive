@@ -54,12 +54,12 @@
 						<p class="text-brand-orange text-sm font-medium mb-3">
 							by {seller.name}
 						</p>
-						<p class="text-gray-400 text-sm mb-4 flex-1">
+						<p class="text-gray-300 text-sm mb-4 flex-1">
 							{seller.bio}
 						</p>
 
 						<div class="flex items-center justify-between mt-auto">
-							<span class="text-sm text-gray-500">
+							<span class="text-sm text-gray-400">
 								{seller.products.length} products
 							</span>
 							<span class="px-5 py-2 bg-stone-700/60 group-hover:bg-stone-600/60 text-white font-medium rounded-lg transition-colors duration-200 border border-stone-600/50">
@@ -74,7 +74,7 @@
 
 	<!-- Back Link -->
 	<section class="max-w-6xl mx-auto px-5 mt-12">
-		<a href="/programmes/makers-to-market" class="inline-flex items-center gap-2 text-gray-400 hover:text-brand-orange transition-colors duration-200">
+		<a href="/programmes/makers-to-market" class="inline-flex items-center gap-2 text-gray-300 hover:text-brand-orange transition-colors duration-200">
 			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
 			</svg>

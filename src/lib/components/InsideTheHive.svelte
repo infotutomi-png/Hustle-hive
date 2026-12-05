@@ -14,9 +14,16 @@
 				<p class="text-gray-200 mt-2 md:text-lg">{content.caption}</p>
 			</div>
 
-			<ul class="grid grid-cols-3 gap-2.5 md:gap-5" aria-label={content.heading}>
+			<!-- Phones: a row you swipe through, about two cards on screen with the next one peeking in.
+			     Bigger screens: three across. Focusable so keyboard users can scroll it too. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<ul
+				tabindex="0"
+				class="flex md:grid md:grid-cols-3 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 -mx-5 px-5 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-xl"
+				aria-label={content.heading}
+			>
 				{#each photos as photo}
-					<li class="rounded-xl md:rounded-2xl overflow-hidden bg-stone-900/70 border border-stone-700/60 flex flex-col">
+					<li class="w-[58%] sm:w-[40%] md:w-auto flex-shrink-0 snap-start rounded-xl md:rounded-2xl overflow-hidden bg-stone-900/70 border border-stone-700/60 flex flex-col">
 						<img
 							src={photo.image}
 							alt={photo.alt}
@@ -26,9 +33,9 @@
 							height="400"
 							class="w-full aspect-square object-cover"
 						/>
-						<div class="px-2.5 py-2 md:px-5 md:py-4">
-							<p class="text-white font-bold text-sm md:text-lg leading-tight">{photo.title}</p>
-							{#if photo.subtitle}<p class="text-gray-300 text-[0.8rem] md:text-sm leading-snug mt-0.5">{photo.subtitle}</p>{/if}
+						<div class="px-3.5 py-3 md:px-5 md:py-4">
+							<p class="text-white font-bold text-base md:text-lg leading-tight">{photo.title}</p>
+							{#if photo.subtitle}<p class="text-gray-200 text-sm leading-snug mt-1">{photo.subtitle}</p>{/if}
 						</div>
 					</li>
 				{/each}

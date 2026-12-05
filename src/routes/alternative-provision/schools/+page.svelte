@@ -46,7 +46,7 @@
 				</a>
 				<div class="flex flex-col sm:flex-row sm:items-center gap-3">
 					<a href={PLACEMENT_GUIDE_URL} download="Hustle-Hive-Placing-a-Learner.pdf" class="inline-flex justify-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200">Download the one-page guide</a>
-					<span class="text-gray-400 text-sm">{s.referrals.guideMeta}</span>
+					<span class="text-gray-300 text-sm">{s.referrals.guideMeta}</span>
 				</div>
 			</div>
 
@@ -54,7 +54,7 @@
 				<div class="flex-1">
 					<h3 class="text-xl font-bold text-white mb-2">{s.referrals.packHeading}</h3>
 					<p class="text-gray-300 mb-2">{s.referrals.packText}</p>
-					<p class="text-gray-400 text-sm">{s.referrals.packMeta}</p>
+					<p class="text-gray-300 text-sm">{s.referrals.packMeta}</p>
 				</div>
 				<a href={COMMISSIONER_PACK_URL} download="Hustle-Hive-Commissioner-Pack.pdf" class="inline-flex justify-center px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-black font-semibold rounded-lg transition-colors duration-200 flex-shrink-0">Download the pack</a>
 			</div>
@@ -98,7 +98,7 @@
 			<summary class="cursor-pointer text-lg font-semibold text-white">{s.monitoring.ddHeading}</summary>
 			<div class="mt-5">
 				<TickList items={s.monitoring.dd} columns />
-				<p class="text-gray-400 mt-4">{s.monitoring.ddNote}</p>
+				<p class="text-gray-300 mt-4">{s.monitoring.ddNote}</p>
 			</div>
 		</details>
 	</section>

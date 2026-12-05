@@ -76,7 +76,7 @@
 							</div>
 							<div>
 								<h3 class="text-white font-semibold">{item.title}</h3>
-								<p class="text-gray-400">{item.text}</p>
+								<p class="text-gray-300">{item.text}</p>
 							</div>
 						</li>
 					{/each}

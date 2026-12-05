@@ -102,7 +102,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-14">
-		<div class="text-sm text-gray-400 mb-3">
+		<div class="text-sm text-gray-300 mb-3">
 			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / ECO//FUTURE
 		</div>
 		<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -160,7 +160,7 @@
 						<span class="w-8 h-8 rounded-full bg-brand-orange text-black font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{i + 1}</span>
 						<div>
 							<h3 class="text-white font-bold">{step.title}</h3>
-							<p class="text-gray-400">{step.text}</p>
+							<p class="text-gray-300">{step.text}</p>
 						</div>
 					</li>
 				{/each}

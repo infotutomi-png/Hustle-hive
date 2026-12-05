@@ -106,7 +106,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-14">
-		<div class="text-sm text-gray-400 mb-3">
+		<div class="text-sm text-gray-300 mb-3">
 			<a href="/" class="hover:text-brand-orange">Home</a> / <a href="/community" class="hover:text-brand-orange">Community &amp; Youth</a> / Creatureverse: Rift Battles
 		</div>
 		<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -164,7 +164,7 @@
 						<span class="w-8 h-8 rounded-full bg-brand-orange text-black font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{i + 1}</span>
 						<div>
 							<h3 class="text-white font-bold">{step.title}</h3>
-							<p class="text-gray-400">{step.text}</p>
+							<p class="text-gray-300">{step.text}</p>
 						</div>
 					</li>
 				{/each}
@@ -186,7 +186,7 @@
 					<p>Every Creatureverse creature starts as an idea on paper. This is Emberclaw, an example creature designed and modelled in 3D, just like the ones young people create on the programme.</p>
 					<p>Spin it round to see it from every angle. On many phones you can also place it in the room in front of you.</p>
 				</div>
-				<p class="mt-5 inline-flex items-center gap-2 text-sm text-gray-400">
+				<p class="mt-5 inline-flex items-center gap-2 text-sm text-gray-300">
 					<svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
 					Drag to spin, pinch or scroll to zoom
 				</p>
@@ -217,7 +217,7 @@
 						loading="lazy"
 						class="w-full h-auto rounded-[16px] md:rotate-3 hover:rotate-0 transition-transform duration-300 shadow-[0_0_40px_rgba(147,51,234,0.45)]"
 					/>
-					<figcaption class="text-gray-400 text-sm mt-4 leading-snug">The Creatureverse: Rift Battles card back. Every creature our learners design gets its own card in the game.</figcaption>
+					<figcaption class="text-gray-300 text-sm mt-4 leading-snug">The Creatureverse: Rift Battles card back. Every creature our learners design gets its own card in the game.</figcaption>
 				</figure>
 			</div>
 			<ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

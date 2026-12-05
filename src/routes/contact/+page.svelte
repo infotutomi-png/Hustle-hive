@@ -88,7 +88,7 @@
 							</div>
 							<div>
 								<h3 class="text-xl font-semibold text-white mb-1">Email - Kieron</h3>
-								<a href="mailto:kieron@hustlehive.co.uk" class="text-gray-400 hover:text-brand-orange transition-colors duration-200">
+								<a href="mailto:kieron@hustlehive.co.uk" class="text-gray-300 hover:text-brand-orange transition-colors duration-200">
 									kieron@hustlehive.co.uk
 								</a>
 							</div>
@@ -103,7 +103,7 @@
 							</div>
 							<div>
 								<h3 class="text-xl font-semibold text-white mb-1">Email - Gavin</h3>
-								<a href="mailto:gavin@hustlehive.co.uk" class="text-gray-400 hover:text-brand-orange transition-colors duration-200">
+								<a href="mailto:gavin@hustlehive.co.uk" class="text-gray-300 hover:text-brand-orange transition-colors duration-200">
 									gavin@hustlehive.co.uk
 								</a>
 							</div>
@@ -118,7 +118,7 @@
 							</div>
 							<div>
 								<h3 class="text-xl font-semibold text-white mb-1">Call Us</h3>
-								<a href="tel:+447593975681" class="text-gray-400 hover:text-brand-orange transition-colors duration-200">
+								<a href="tel:+447593975681" class="text-gray-300 hover:text-brand-orange transition-colors duration-200">
 									07593 975681
 								</a>
 							</div>
@@ -134,7 +134,7 @@
 							</div>
 							<div>
 								<h3 class="text-xl font-semibold text-white mb-1">Visit Us</h3>
-								<address class="not-italic text-gray-400">
+								<address class="not-italic text-gray-300">
 									{company.businessAddress}
 								</address>
 							</div>
@@ -292,7 +292,7 @@
 				<div>
 					<h2 id="find-us-heading" class="text-3xl font-bold text-white mb-3">Find Us</h2>
 					<address class="not-italic text-gray-300 text-lg">{company.businessAddress}</address>
-					<p class="text-gray-400 mt-2">{arrivalInfo}</p>
+					<p class="text-gray-300 mt-2">{arrivalInfo}</p>
 				</div>
 				<a
 					href={MAPS_DIRECTIONS_URL}

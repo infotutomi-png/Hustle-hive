@@ -14,7 +14,7 @@
 
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / <a href="/about" class="hover:text-brand-orange">About</a> / Safeguarding &amp; policies</div>
+		<div class="text-sm text-gray-300 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / <a href="/about" class="hover:text-brand-orange">About</a> / Safeguarding &amp; policies</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{sg.heading}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl">{sg.intro}</p>
 	</section>

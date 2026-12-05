@@ -69,7 +69,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Co-Working Space</h3>
-							<p class="text-gray-400">Flexible workspace with WiFi, meeting rooms, and hot desks</p>
+							<p class="text-gray-300">Flexible workspace with WiFi, meeting rooms, and hot desks</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -80,7 +80,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Mentorship</h3>
-							<p class="text-gray-400">One-to-one guidance from experienced business mentors</p>
+							<p class="text-gray-300">One-to-one guidance from experienced business mentors</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -91,7 +91,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Workshops & Training</h3>
-							<p class="text-gray-400">Regular sessions on marketing, finance, legal, and more</p>
+							<p class="text-gray-300">Regular sessions on marketing, finance, legal, and more</p>
 						</div>
 					</li>
 					<li class="flex items-start gap-3">
@@ -102,7 +102,7 @@
 						</div>
 						<div>
 							<h3 class="text-white font-semibold">Networking Events</h3>
-							<p class="text-gray-400">Connect with fellow entrepreneurs and potential collaborators</p>
+							<p class="text-gray-300">Connect with fellow entrepreneurs and potential collaborators</p>
 						</div>
 					</li>
 				</ul>

@@ -64,7 +64,7 @@
 					{/each}
 				</ul>
 				{#if amounts.length > 3}<ShowAll bind:open={allAmounts} total={amounts.length} noun="amounts" class="mt-3" />{/if}
-				<p class="text-gray-400 text-sm mt-3">
+				<p class="text-gray-300 text-sm mt-3">
 					{#if places}
 						Based on {money(c.target)} for a group of {c.learners}. Money towards a part-funded place rolls on until the place is fully paid for.
 					{:else}

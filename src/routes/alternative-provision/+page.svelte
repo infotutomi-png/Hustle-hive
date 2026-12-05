@@ -62,7 +62,7 @@
 			<div>
 				<div class="text-5xl font-bold text-brand-orange">{o.price}</div>
 				<div class="text-white font-medium">{o.priceUnit}</div>
-				<div class="text-gray-400 text-sm mt-1">{o.priceNote}</div>
+				<div class="text-gray-300 text-sm mt-1">{o.priceNote}</div>
 			</div>
 			<dl class="grid sm:grid-cols-2 gap-4">
 				{#each o.facts as fact}
@@ -134,7 +134,7 @@
 						</div>
 					{/each}
 				</div>
-				<p class="text-gray-400 mb-6">{o.days.note}</p>
+				<p class="text-gray-300 mb-6">{o.days.note}</p>
 				<a href={enquireHref} class="inline-flex items-center gap-2 px-6 py-3 border border-stone-600 hover:border-brand-orange text-white font-semibold rounded-lg transition-colors duration-200">Enquire about a day</a>
 			</div>
 			<img width="1200" height="900" src={o.days.image} alt={o.days.imageAlt} loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl border border-stone-700/50" />
@@ -181,13 +181,13 @@
 				{#each o.contact.people as person}
 					<div>
 						<div class="text-white font-semibold">{person.name}</div>
-						<div class="text-gray-400 text-sm mb-1">{person.role}</div>
+						<div class="text-gray-300 text-sm mb-1">{person.role}</div>
 						<a href="mailto:{person.email}" class="text-brand-orange hover:underline break-all">{person.email}</a>
 					</div>
 				{/each}
 				<div>
 					<div class="text-white font-semibold">Call us</div>
-					<div class="text-gray-400 text-sm mb-1">Placements and referrals</div>
+					<div class="text-gray-300 text-sm mb-1">Placements and referrals</div>
 					<a href="tel:+447593975681" class="text-brand-orange hover:underline">{company.phone}</a>
 				</div>
 			</div>

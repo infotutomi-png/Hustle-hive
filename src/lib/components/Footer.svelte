@@ -61,7 +61,7 @@
 				<a href="/" class="inline-block lg:mb-4">
 					<img src="/images/logo-full-160.webp" alt="Hustle Hive" width="229" height="160" class="h-14 md:h-20 w-auto" />
 				</a>
-				<p class="hidden lg:block text-gray-400 text-sm leading-relaxed mb-6">
+				<p class="hidden lg:block text-gray-300 text-sm leading-relaxed mb-6">
 					A community-powered makerspace and enterprise hub in Darlington, helping people of all ages build confidence, skills and real-world opportunities.
 				</p>
 				<!-- Social Icons -->
@@ -69,7 +69,7 @@
 					href={FACEBOOK_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-gray-400 hover:text-brand-orange hover:border-brand-orange/50 transition-colors duration-200"
+					class="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-gray-300 hover:text-brand-orange hover:border-brand-orange/50 transition-colors duration-200"
 					title="Hustle Hive on Facebook"
 				>
 					<!-- Label as real (visually hidden) text so screen readers and page-text tools read it instead of the URL -->
@@ -84,7 +84,7 @@
 			{#each columns as column, i}
 				<div class={i === columns.length - 1 ? 'col-span-2 sm:col-span-1' : ''}>
 					<h2 class="text-white font-semibold text-base md:text-lg mb-3 md:mb-4">{column.title}</h2>
-					<ul class="space-y-2 md:space-y-3 text-sm md:text-base {i === columns.length - 1 ? 'grid grid-cols-2 sm:block gap-x-6 space-y-0 gap-y-2 sm:space-y-2 md:space-y-3' : ''}">
+					<ul class="space-y-2 md:space-y-3 text-[0.9375rem] md:text-base {i === columns.length - 1 ? 'grid grid-cols-2 sm:block gap-x-6 space-y-0 gap-y-2 sm:space-y-2 md:space-y-3' : ''}">
 						{#each column.links as link}
 							<li>
 								<a
@@ -92,7 +92,7 @@
 									target={link.external ? '_blank' : undefined}
 									rel={link.external ? 'noopener noreferrer' : undefined}
 									download={link.download ? 'Hustle-Hive-Commissioner-Pack.pdf' : undefined}
-									class="inline-flex items-center gap-1.5 text-gray-400 hover:text-brand-orange transition-colors duration-200"
+									class="inline-flex items-center gap-1.5 text-gray-300 hover:text-brand-orange transition-colors duration-200"
 								>
 									{link.label}
 									{#if link.external}
@@ -115,7 +115,7 @@
 						<svg class="w-5 h-5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
 						</svg>
-						<a href="mailto:kieron@hustlehive.co.uk" class="text-gray-400 hover:text-brand-orange transition-colors duration-200 text-sm">
+						<a href="mailto:kieron@hustlehive.co.uk" class="text-gray-300 hover:text-brand-orange transition-colors duration-200 text-[0.9375rem]">
 							kieron@hustlehive.co.uk
 						</a>
 					</li>
@@ -123,7 +123,7 @@
 						<svg class="w-5 h-5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
 						</svg>
-						<a href="mailto:gavin@hustlehive.co.uk" class="text-gray-400 hover:text-brand-orange transition-colors duration-200 text-sm">
+						<a href="mailto:gavin@hustlehive.co.uk" class="text-gray-300 hover:text-brand-orange transition-colors duration-200 text-[0.9375rem]">
 							gavin@hustlehive.co.uk
 						</a>
 					</li>
@@ -131,7 +131,7 @@
 						<svg class="w-5 h-5 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
 						</svg>
-						<a href="tel:+447593975681" class="text-gray-400 hover:text-brand-orange transition-colors duration-200 text-sm">
+						<a href="tel:+447593975681" class="text-gray-300 hover:text-brand-orange transition-colors duration-200 text-[0.9375rem]">
 							07593 975681
 						</a>
 					</li>
@@ -140,7 +140,7 @@
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
 						</svg>
-						<address class="not-italic text-gray-400 text-sm">
+						<address class="not-italic text-gray-300 text-[0.9375rem]">
 							{company.businessAddress}
 						</address>
 					</li>
@@ -151,7 +151,7 @@
 		<!-- Divider -->
 		<div class="border-t border-stone-800 pt-6 md:pt-8">
 			<div class="flex flex-col md:flex-row items-center justify-between gap-4">
-				<p class="text-gray-400 text-sm">
+				<p class="text-gray-300 text-sm">
 					&copy; {currentYear} {company.name}. All rights reserved.
 				</p>
 				<div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
@@ -163,10 +163,10 @@
 						class="h-12 md:h-16 w-auto"
 					/>
 					<div class="flex items-center gap-6">
-						<a href="/privacy" class="text-gray-400 hover:text-white text-sm transition-colors duration-200">
+						<a href="/privacy" class="text-gray-300 hover:text-white text-sm transition-colors duration-200">
 							Privacy Policy
 						</a>
-						<a href="/terms" class="text-gray-400 hover:text-white text-sm transition-colors duration-200">
+						<a href="/terms" class="text-gray-300 hover:text-white text-sm transition-colors duration-200">
 							Terms of Use
 						</a>
 					</div>
@@ -174,7 +174,7 @@
 			</div>
 
 			<!-- Company details -->
-			<p class="mt-6 text-center md:text-left text-gray-400 text-xs leading-relaxed">
+			<p class="mt-6 text-center md:text-left text-gray-300 text-[0.8125rem] leading-relaxed">
 				{company.name} · Company no. {company.number} · Registered office: {company.registeredOffice} · ICO reg. {company.icoRegistrationNumber} · AQA Unit Award Scheme registered centre no. {company.aqaCentreNumber}
 			</p>
 		</div>

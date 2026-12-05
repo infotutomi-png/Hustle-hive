@@ -68,7 +68,7 @@
 </script>
 
 {#snippet icon(name: string, comingSoon: boolean)}
-	<svg class="w-8 h-8 flex-shrink-0 {comingSoon ? 'text-gray-400' : 'text-brand-orange'}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+	<svg class="w-8 h-8 flex-shrink-0 {comingSoon ? 'text-gray-300' : 'text-brand-orange'}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 		{#if name === 'pencil'}
 			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
 		{:else if name === 'tent'}
@@ -98,7 +98,7 @@
 <main class="bg-black min-h-screen pt-32 pb-20">
 	<!-- Header -->
 	<section class="max-w-6xl mx-auto px-5 mb-12">
-		<div class="text-sm text-gray-400 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Community &amp; Youth</div>
+		<div class="text-sm text-gray-300 mb-3"><a href="/" class="hover:text-brand-orange">Home</a> / Community &amp; Youth</div>
 		<h1 class="text-4xl md:text-5xl font-bold text-white mb-4">{programmesContent.communityTitle}</h1>
 		<p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-8">
 			{programmesContent.communityIntro}
@@ -139,7 +139,7 @@
 									<span class="block text-white font-semibold text-lg leading-snug group-hover:text-brand-orange transition-colors duration-200">{a.title}</span>
 									<span class="block text-gray-300 leading-snug mt-0.5">{a.text}</span>
 								</span>
-								<svg class="w-5 h-5 text-gray-400 group-hover:text-brand-orange flex-shrink-0 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<svg class="w-5 h-5 text-gray-300 group-hover:text-brand-orange flex-shrink-0 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 								</svg>
 							</a>

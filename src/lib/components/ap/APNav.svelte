@@ -12,7 +12,7 @@
 </script>
 
 <nav aria-label="Alternative Provision" class="max-w-6xl mx-auto px-5 mb-10">
-	<div class="text-sm text-gray-400 mb-3">
+	<div class="text-sm text-gray-300 mb-3">
 		<a href="/" class="hover:text-brand-orange">Home</a> / <a href={AP_URL} class="hover:text-brand-orange">Alternative Provision</a>
 	</div>
 	<!-- 2x2 grid on phones so every link is visible without sideways scrolling; one row (wrapping if needed) on wider screens -->

@@ -42,7 +42,7 @@
 						<h2 class="text-xl font-bold text-white mb-1">
 							{product.name}
 						</h2>
-						<p class="text-gray-400 text-sm mb-4">
+						<p class="text-gray-300 text-sm mb-4">
 							Made by {product.maker}
 						</p>
 
