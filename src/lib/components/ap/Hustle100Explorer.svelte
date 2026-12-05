@@ -27,7 +27,8 @@
 </script>
 
 <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6">
-	<div class="grid grid-cols-2 md:grid-cols-1 gap-2" role="tablist" aria-label="Hustle 100 areas">
+	<!-- One column on the narrowest phones (under 360px), where long names like "Communication & Relationships" don't fit two across -->
+	<div class="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-1 gap-2" role="tablist" aria-label="Hustle 100 areas">
 		{#each areas as area, i}
 			<button
 				bind:this={tabs[i]}

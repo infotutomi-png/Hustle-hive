@@ -25,10 +25,10 @@
 		/>
 	{/if}
 
-	<!-- Phones: a swipeable row (the next card peeks in). Wider screens: 2 × 2 grid. -->
-	<ul class="flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none]" aria-label="Kit at Hustle HQ">
+	<!-- Phones: the cards stacked one under another. Wider screens: 2 × 2 grid. Nothing scrolls sideways. -->
+	<ul class="grid sm:grid-cols-2 gap-4 md:gap-6" aria-label="Kit at Hustle HQ">
 		{#each hq.cards as card}
-			<li class="snap-start flex-shrink-0 w-[82%] sm:w-[60%] md:w-auto">
+			<li>
 			<article class="bg-stone-900/50 border border-stone-700/50 rounded-2xl overflow-hidden flex flex-col h-full">
 				{#if card.image}
 					<img width="1200" height="800" src={card.image} alt={card.title} loading="lazy" class="w-full h-40 md:h-56 object-cover" />
@@ -62,7 +62,6 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="md:hidden text-sm text-gray-300 text-center mt-3" aria-hidden="true">Swipe to see more &rarr;</p>
 
 	<div class="text-center mt-10">
 		<p class="text-gray-300 text-lg mb-6">{hq.outro}</p>

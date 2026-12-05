@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ImageCarousel from '$lib/components/ImageCarousel.svelte';
+	import PhotoGrid from '$lib/components/PhotoGrid.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { contactHref } from '$lib/links';
 
@@ -42,7 +42,7 @@
 
 	<!-- Image Carousel -->
 	<section class="max-w-4xl mx-auto px-8 md:px-12 mb-12">
-		<ImageCarousel images={outdoorImages} alt="Outdoor Education & Wellbeing programme" />
+		<PhotoGrid images={outdoorImages} alt="Outdoor Education & Wellbeing programme" />
 	</section>
 
 	<!-- Content -->
